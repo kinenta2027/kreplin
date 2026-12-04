@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Asesmen Kraepelin — Kinenta Recruitment</title>
+  <link rel="icon" href="LOGO KI BULAT.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg-black: #040812;
+      --bg-navy: #0a1428;
+      --surface-navy: #0e1b34;
+      --sky: #0ea5e9;
+      --sky-light: #38bdf8;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+      --paper-bg: #e6ecf2;
+      --paper-active-col: #eef3f8;
+      --row-h: 42px;
+      --visible-rows: 6;
+      --visible-cols: 5;
+    }
+
+    @media (max-height: 700px) {
+      :root {
+        --row-h: 35px;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 100%, rgba(30, 58, 138, 0.25) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-black) 100%);
+      color: var(--text-white);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* =====================================================
+       TOPBAR CORPORATE (LOGO + NAMA + TOKEN)
+       ===================================================== */
+    .topbar {
+      flex-shrink: 0;
+      background: rgba(4, 8, 18, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.45), 0 4px 12px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0a1428;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 1px;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: 0.15px;
+    }
+
+    .user-meta {
+      font-size: 11.5px;
+      color: var(--sky-light);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .status-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .pill-online {
+      background: rgba(14, 165, 233, 0.14);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-offline {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    /* =====================================================
+       MAIN CONTAINER (FIT PORTRAIT 100DVH)
+       ===================================================== */
+    .main-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, rgba(16, 30, 58, 0.96) 0%, rgba(8, 15, 31, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow:
+        0 24px 50px -12px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      max-height: 100%;
+      overflow-y: auto;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Layar tes: kunci fit 1 layar tanpa scroll */
+    #screenTest.active {
+      height: 100%;
+      max-height: 690px;
+      overflow: hidden;
+      padding: 14px 12px 12px;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* BUTTONS */
+    .btn {
+      width: 100%;
+      padding: 12.5px 16px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border: none;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: transform 0.08s, box-shadow 0.18s, background 0.18s, border-color 0.18s;
+    }
+
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #030916;
+      box-shadow: 0 8px 22px -6px rgba(14, 165, 233, 0.55);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 10px 26px -4px rgba(56, 189, 248, 0.65);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      color: var(--text-white);
+      border-color: rgba(148, 163, 184, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* =====================================================
+       SCREEN 1: BRIEFING EKSEKUTIF (RINGKAS & FIT MOBILE)
+       ===================================================== */
+    .intro-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-logo-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      margin-bottom: 10px;
+      box-shadow:
+        0 0 0 3px rgba(14, 165, 233, 0.22),
+        0 0 24px rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .corp-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--sky-light);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 9px;
+    }
+
+    .intro-title {
+      font-size: 19.5px;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .intro-lead {
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      max-width: 360px;
+    }
+
+    .intro-lead strong {
+      color: var(--sky-light);
+      font-weight: 700;
+    }
+
+    .guide-card {
+      background: rgba(4, 9, 20, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .guide-heading {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--sky-light);
+      margin-bottom: 10px;
+    }
+
+    .guide-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .guide-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.6px;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--sky-light);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .guide-steps strong {
+      color: var(--text-white);
+    }
+
+    /* Blok Ilustrasi Contoh Vertikal (Rapi & Anti-Tabrak) */
+    .example-visual {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      width: fit-content;
+    }
+
+    .ex-pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text-white);
+      background: rgba(230, 236, 242, 0.12);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 7px;
+      padding: 4px 10px;
+    }
+
+    .ex-calc {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ex-sum {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .ex-tens {
+      color: #64748b;
+      text-decoration: line-through;
+      margin-right: 1px;
+    }
+
+    .ex-unit {
+      color: var(--sky-light);
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .ex-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
+      color: #030916;
+      background: var(--sky-light);
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .readiness-note {
+      font-size: 11.8px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    /* =====================================================
+       SCREEN 2: COUNTDOWN BAR TEBAL (CLEAN HEADER)
+       ===================================================== */
+    .countdown-wrap {
+      flex-shrink: 0;
+      padding: 2px 0;
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 13px;
+      background: #050b18;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+    }
+
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+      transition: width 0.1s linear, background 0.2s, box-shadow 0.2s;
+    }
+
+    .timer-fill.danger {
+      background: linear-gradient(90deg, #b91c1c 0%, #ef4444 65%, #f87171 100%);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.7);
+    }
+
+    /* =====================================================
+       LEMBAR SOAL ABU MUDA (GERAK SERENTAK VERTIKAL + HORIZONTAL)
+       ===================================================== */
+    .paper-stage {
+      flex-shrink: 0;
+      position: relative;
+      width: 100%;
+      background: var(--paper-bg);
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      padding: 8px 4px;
+      overflow: hidden;
+      user-select: none;
+      box-shadow:
+        inset 0 2px 8px rgba(15, 23, 42, 0.12),
+        0 10px 24px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .paper-viewport {
+      position: relative;
+      width: 100%;
+      height: calc(var(--visible-rows) * var(--row-h));
+      overflow: hidden;
+    }
+
+    /* Garis panduan horizontal netral tipis (tanpa kotak biru & tanpa tanda +) */
+    .row-guide {
+      position: absolute;
+      top: 0;
+      left: 6px;
+      right: 6px;
+      height: calc(2 * var(--row-h));
+      border-top: 1px dashed rgba(15, 23, 42, 0.22);
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.22);
+      pointer-events: none;
+      z-index: 3;
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .row-guide.no-anim {
+      transition: none;
+    }
+
+    /* Lapisan gerak vertikal seluruh kolom secara serentak */
+    .sheet-y {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      will-change: transform;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-y.no-anim {
+      transition: none;
+    }
+
+    /* Lapisan gerak horizontal seluruh kolom secara serentak */
+    .sheet-x {
+      display: flex;
+      width: 100%;
+      will-change: transform;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sheet-x.no-anim {
+      transition: none;
+    }
+
+    /* Satu Kolom Angka (tanpa header K1/K2/K3) */
+    .kraepelin-col {
+      flex: 0 0 calc(100% / var(--visible-cols));
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(15, 23, 42, 0.06);
+      transition: opacity 0.22s ease, background-color 0.22s ease;
+    }
+
+    .kraepelin-col:last-child {
+      border-right: none;
+    }
+
+    .kraepelin-col.is-upcoming {
+      opacity: 0.44;
+    }
+
+    .kraepelin-col.is-done {
+      opacity: 0.56;
+    }
+
+    .kraepelin-col.is-current {
+      opacity: 1;
+      background: var(--paper-active-col);
+    }
+
+    /* Setiap baris tepat 1 angka */
+    .digit-row {
+      position: relative;
+      height: var(--row-h);
+      width: 100%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .digit-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 24px;
+      font-weight: 500;
+      color: #475569;
+      transform: translateX(-6px);
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    /* Fokus 2 angka aktif: dicetak lebih tebal + zoom halus */
+    .kraepelin-col.is-current .digit-row.is-active .digit-num {
+      font-weight: 900;
+      color: #020617;
+      transform: translateX(-6px) scale(1.24);
+    }
+
+    /* Mode seragam murni (jika HIGHLIGHT_ACTIVE_PAIR = false) */
+    .paper-stage.pure-mode .digit-num {
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .paper-stage.pure-mode .kraepelin-col.is-current .digit-row.is-active .digit-num {
+      font-weight: 600;
+      transform: translateX(-6px);
+    }
+
+    /* Angka jawaban peserta tercetak kecil di sela kanan antara 2 angka */
+    .ans-mark {
+      position: absolute;
+      top: 100%;
+      right: 6px;
+      transform: translateY(-50%);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ans-mark.filled {
+      opacity: 1;
+    }
+
+    /* OVERLAY GOOD! + COUNTDOWN (Pengaman jika selesai sebelum timer habis) */
+    .good-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 15, 32, 0.9);
+      backdrop-filter: blur(4px);
+      z-index: 10;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 5px;
+    }
+
+    .good-overlay.show {
+      display: flex;
+    }
+
+    .good-thumb {
+      font-size: 46px;
+      line-height: 1;
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      0%   { transform: scale(0.5); opacity: 0; }
+      80%  { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .good-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--sky-light);
+      letter-spacing: 0.4px;
+    }
+
+    .good-sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      max-width: 260px;
+    }
+
+    .good-countdown {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--text-white);
+      background: rgba(14, 165, 233, 0.14);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 4px 20px;
+      margin-top: 4px;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.22);
+    }
+
+    /* =====================================================
+       ON-SCREEN NUMPAD (DARK NAVY CORPORATE)
+       ===================================================== */
+    .numpad-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .num-btn {
+      height: clamp(46px, 7.4dvh, 56px);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(180deg, #162849 0%, #0d1a33 100%);
+      color: var(--text-white);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition: background 0.08s, border-color 0.08s, transform 0.06s, color 0.08s;
+      touch-action: manipulation;
+    }
+
+    .num-btn:hover:not(:disabled) {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(180deg, #1b3159 0%, #10203e 100%);
+    }
+
+    .num-btn:active:not(:disabled),
+    .num-btn.pressed {
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      color: #030916;
+      border-color: #38bdf8;
+      transform: scale(0.96);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+    }
+
+    .num-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .num-btn-zero {
+      grid-column: 1 / -1;
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 7px;
+      letter-spacing: 0.2px;
+    }
+
+    /* =====================================================
+       SCREEN 3: SELESAI (CORPORATE DARK)
+       ===================================================== */
+    .finish-hero {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .finish-badge {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.14);
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      color: var(--sky-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 0 24px rgba(14, 165, 233, 0.25);
+    }
+
+    .finish-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 4px;
+    }
+
+    .finish-sub {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .save-status {
+      text-align: center;
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 14px 0 16px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .save-pending {
+      background: rgba(14, 165, 233, 0.12);
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .save-success {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .save-error {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      background: rgba(4, 9, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .summary-card .num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .summary-card .lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .c-green { color: #34d399; }
+    .c-red   { color: #f87171; }
+    .c-amber { color: #fbbf24; }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR: LOGO POJOK KIRI ATAS + NAMA + TOKEN -->
+  <header class="topbar">
+    <div class="brand-user">
+      <div class="logo-wrap">
+        <img
+          src="LOGO KI BULAT.ico"
+          alt="Logo Kinenta"
+          class="logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <span class="logo-fallback">K</span>
+      </div>
+      <div class="user-info">
+        <span id="displayNama" class="user-name">-</span>
+        <span id="displayToken" class="user-meta">Token : ----</span>
+      </div>
+    </div>
+    <span id="modeBadge" class="status-pill pill-offline">
+      <span class="status-dot"></span>
+      <span id="modeText">Memuat</span>
+    </span>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- SCREEN 1: BRIEFING AWAL (RINGKAS, PROFESIONAL & FIT PORTRAIT) -->
+    <section id="screenIntro" class="screen active">
+      <div class="intro-hero">
+        <div class="hero-logo-ring">
+          <img
+            src="LOGO KI BULAT.ico"
+            alt="Kinenta"
+            class="logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <span class="logo-fallback" style="font-size: 24px;">K</span>
+        </div>
+        <span class="corp-tag">Kinenta Recruitment Assessment</span>
+        <h1 class="intro-title">Tes Ketelitian &amp; Konsentrasi Kerja</h1>
+        <p class="intro-lead">
+          Selamat datang, <strong id="introUserName">Peserta</strong>. Asesmen ini dirancang untuk mengukur kecepatan, ketelitian, serta kestabilan fokus Anda secara objektif.
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-heading">Panduan Singkat Pengerjaan</div>
+        <ol class="guide-steps">
+          <li>
+            <span class="step-num">1</span>
+            <span>Pengerjaan dimulai dari <strong>kolom paling kiri</strong>. Perpindahan ke kolom berikutnya berlangsung otomatis saat indikator waktu di atas layar habis.</span>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <span>Jumlahkan <strong>2 angka yang dicetak tebal</strong>. Jika hasilnya 2 digit, cukup masukkan <strong>angka satuannya</strong> saja.</span>
+              <div class="example-visual">
+                <div class="ex-pair">
+                  <span>7</span>
+                  <span>8</span>
+                </div>
+                <div class="ex-calc">
+                  <span class="ex-sum">7 + 8 = <span class="ex-tens">1</span><span class="ex-unit">5</span></span>
+                  <span class="ex-badge">Tekan angka 5</span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <span>Input jawaban menggunakan tombol angka di layar atau <strong>keyboard / numpad</strong>. Setiap jawaban langsung tercatat dan tidak dapat dikoreksi kembali.</span>
+          </li>
+        </ol>
+      </div>
+
+      <p class="readiness-note">
+        Pastikan posisi duduk nyaman, gangguan sekitar minim, dan koneksi internet stabil sebelum memulai.
+      </p>
+
+      <button id="btnStartTest" class="btn btn-primary">Mulai Asesmen Sekarang</button>
+      <button id="btnBackLogin" class="btn btn-ghost">Kembali ke Halaman Login</button>
+    </section>
+
+    <!-- SCREEN 2: RUANG TES AKTIF (CLEAN + FIT PORTRAIT) -->
+    <section id="screenTest" class="screen">
+      <!-- Baris countdown tebal tanpa info kolom/soal -->
+      <div class="countdown-wrap">
+        <div class="timer-track">
+          <div id="timerFill" class="timer-fill"></div>
+        </div>
+      </div>
+
+      <!-- Lembar Soal Abu Muda (seluruh kolom bergerak serentak vertikal & horizontal) -->
+      <div id="paperStage" class="paper-stage">
+        <div class="paper-viewport">
+          <div id="rowGuide" class="row-guide"></div>
+          <div id="sheetY" class="sheet-y">
+            <div id="sheetX" class="sheet-x"></div>
+          </div>
+        </div>
+
+        <!-- Overlay Good! + Countdown (pengaman jika selesai sebelum waktu habis) -->
+        <div id="goodOverlay" class="good-overlay">
+          <div class="good-thumb">&#128077;</div>
+          <div class="good-title">Good!</div>
+          <div id="goodSubtitle" class="good-sub">Kolom ini selesai. Bersiap untuk kolom berikutnya dalam:</div>
+          <div id="goodCountdown" class="good-countdown">00</div>
+        </div>
+      </div>
+
+      <!-- Numpad Dark Navy -->
+      <div class="numpad-wrap">
+        <div id="numpad" class="numpad">
+          <button type="button" class="num-btn" data-num="1">1</button>
+          <button type="button" class="num-btn" data-num="2">2</button>
+          <button type="button" class="num-btn" data-num="3">3</button>
+          <button type="button" class="num-btn" data-num="4">4</button>
+          <button type="button" class="num-btn" data-num="5">5</button>
+          <button type="button" class="num-btn" data-num="6">6</button>
+          <button type="button" class="num-btn" data-num="7">7</button>
+          <button type="button" class="num-btn" data-num="8">8</button>
+          <button type="button" class="num-btn" data-num="9">9</button>
+          <button type="button" class="num-btn num-btn-zero" data-num="0">0</button>
+        </div>
+        <p class="kbd-hint">Jumlahkan 2 angka tebal &bull; masukkan angka satuan (0–9)</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: SELESAI & SIMPAN HASIL -->
+    <section id="screenFinish" class="screen">
+      <div class="finish-hero">
+        <div class="finish-badge">&#10003;</div>
+        <h2 class="finish-title">Asesmen Selesai</h2>
+        <p class="finish-sub" id="finishUserInfo">Terima kasih atas partisipasi Anda.</p>
+      </div>
+
+      <div id="saveStatusBox" class="save-status save-pending">
+        Menyimpan hasil asesmen ke server...
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div id="resBenar" class="num c-green">0</div>
+          <div class="lbl">Benar</div>
+        </div>
+        <div class="summary-card">
+          <div id="resSalah" class="num c-red">0</div>
+          <div class="lbl">Salah</div>
+        </div>
+        <div class="summary-card">
+          <div id="resKosong" class="num c-amber">0</div>
+          <div class="lbl">Tidak Dijawab</div>
+        </div>
+      </div>
+
+      <button id="btnRetrySave" class="btn btn-primary" style="display: none; margin-bottom: 8px;">
+        Kirim Ulang ke Server
+      </button>
+      <button id="btnFinishLogout" class="btn btn-ghost">Selesai &amp; Kembali ke Login</button>
+    </section>
+
+  </main>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <!-- Konfigurasi, Master Data 50 Kolom, Analyzer 5 Aspek & Adapter DB -->
+  <script src="config.js"></script>
+
+  <script>
+    // =========================================================
+    // 1. VALIDASI SESI PESERTA & SETTING VISUAL
+    // =========================================================
+    const rawSession = sessionStorage.getItem("krp_participant");
+    if (!rawSession) {
+      window.location.replace("index.html");
+    }
+
+    let participant = null;
+    try {
+      participant = JSON.parse(rawSession);
+      if (!participant || !participant.nama || !participant.token) {
+        window.location.replace("index.html");
+      }
+    } catch {
+      window.location.replace("index.html");
+    }
+
+    // Sakelar Visual: true = 2 angka aktif lebih tebal & zoom; false = semua angka seragam
+    const HIGHLIGHT_ACTIVE_PAIR = true;
+
+    // Parameter Tes dari config.js (Data Asli: 50 kolom x 27 soal x 30 detik)
+    const USE_MASTER_DATA = APP_CONFIG.TEST.useMasterData !== false;
+    const SOAL_PER_BATCH = APP_CONFIG.TEST.soalPerSesi;
+    const DETIK_PER_BATCH = APP_CONFIG.TEST.detikPerSesi;
+    const TOTAL_BATCH = APP_CONFIG.TEST.jumlahSesi;
+
+    const DIGITS_PER_COL = SOAL_PER_BATCH + 1; // 28 angka untuk 27 penjumlahan
+    const VISIBLE_ROWS = Math.min(6, DIGITS_PER_COL);
+    const VISIBLE_COLS = Math.min(5, TOTAL_BATCH);
+    const CENTER_ROW_OFFSET = Math.floor((VISIBLE_ROWS - 2) / 2); // 6 baris -> slot 2 & 3 (tengah)
+    const CENTER_COL_OFFSET = Math.floor(VISIBLE_COLS / 2);       // 5 kolom -> slot 2 (tengah)
+
+    document.documentElement.style.setProperty("--visible-rows", VISIBLE_ROWS);
+    document.documentElement.style.setProperty("--visible-cols", VISIBLE_COLS);
+
+    // Elemen DOM
+    const screenIntro = document.getElementById("screenIntro");
+    const screenTest = document.getElementById("screenTest");
+    const screenFinish = document.getElementById("screenFinish");
+
+    const modeBadge = document.getElementById("modeBadge");
+    const modeText = document.getElementById("modeText");
+    const displayNama = document.getElementById("displayNama");
+    const displayToken = document.getElementById("displayToken");
+    const introUserName = document.getElementById("introUserName");
+
+    const timerFill = document.getElementById("timerFill");
+    const paperStage = document.getElementById("paperStage");
+    const rowGuide = document.getElementById("rowGuide");
+    const sheetY = document.getElementById("sheetY");
+    const sheetX = document.getElementById("sheetX");
+
+    const goodOverlay = document.getElementById("goodOverlay");
+    const goodSubtitle = document.getElementById("goodSubtitle");
+    const goodCountdown = document.getElementById("goodCountdown");
+
+    const numButtons = Array.from(document.querySelectorAll(".num-btn"));
+    const saveStatusBox = document.getElementById("saveStatusBox");
+    const btnRetrySave = document.getElementById("btnRetrySave");
+
+    if (!HIGHLIGHT_ACTIVE_PAIR) {
+      paperStage.classList.add("pure-mode");
+    }
+
+    // Isi info peserta
+    displayNama.textContent = participant.nama;
+    displayToken.textContent = `Token : ${participant.token}`;
+    introUserName.textContent = participant.nama;
+
+    if (AppDB.isOnline()) {
+      modeBadge.className = "status-pill pill-online";
+      modeText.textContent = "Online";
+    } else {
+      modeBadge.className = "status-pill pill-offline";
+      modeText.textContent = "Offline";
+    }
+
+    // =========================================================
+    // 2. AUDIO BEEP RINGAN (WEB AUDIO API - 100% OFFLINE)
+    // =========================================================
+    let audioCtx = null;
+
+    function initAudio() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass && !audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+      } catch {
+        // Abaikan jika browser memblokir audio
+      }
+    }
+
+    function playBeep(freq = 660, durationMs = 100) {
+      if (!audioCtx) return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durationMs / 1000);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + durationMs / 1000);
+      } catch {
+        // Abaikan
+      }
+    }
+
+    // =========================================================
+    // 3. ENGINE LEMBAR KORAN TERPADU (50 KOLOM MASTER ASLI)
+    // =========================================================
+    let testState = "INTRO"; // INTRO | ACTIVE | WAITING_NEXT | FINISHED
+    let currentBatchIdx = 0; // 0 .. TOTAL_BATCH - 1
+    let currentIndex = 0;    // 0 .. SOAL_PER_BATCH - 1
+
+    let allColumnsData = []; // { digits[], colEl, rowEls[], ansEls[] }
+    let batchCorrect = 0;
+    let batchWrong = 0;
+    let batchEndTime = 0;
+    let timerInterval = null;
+
+    const sesiDetail = [];
+    let finalPayload = null;
+
+    function beforeUnloadHandler(e) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+
+    function switchScreen(target) {
+      [screenIntro, screenTest, screenFinish].forEach((el) => el.classList.remove("active"));
+      target.classList.add("active");
+    }
+
+    function setNumpadDisabled(disabled) {
+      numButtons.forEach((btn) => {
+        btn.disabled = disabled;
+      });
+    }
+
+    // Ambil angka kolom ke-b dari Master Excel (fallback acak jika jumlah/panjang melebihi Master)
+    function getDigitsForColumn(colIdx, count) {
+      if (
+        USE_MASTER_DATA &&
+        typeof MASTER_KRAEPELIN_COLUMNS !== "undefined" &&
+        MASTER_KRAEPELIN_COLUMNS[colIdx]
+      ) {
+        const masterArr = MASTER_KRAEPELIN_COLUMNS[colIdx].split("").map(Number);
+        while (masterArr.length < count) {
+          masterArr.push(Math.floor(Math.random() * 9) + 1);
+        }
+        return masterArr.slice(0, count);
+      }
+
+      const arr = [];
+      for (let i = 0; i < count; i++) {
+        arr.push(Math.floor(Math.random() * 9) + 1);
+      }
+      return arr;
+    }
+
+    // Bangun seluruh lembar koran 1 kali (semua kolom terisi penuh sejak awal)
+    function buildFullPaperSheet() {
+      sheetX.innerHTML = "";
+      allColumnsData = [];
+
+      for (let b = 0; b < TOTAL_BATCH; b++) {
+        const digits = getDigitsForColumn(b, DIGITS_PER_COL);
+
+        const colEl = document.createElement("div");
+        colEl.className = "kraepelin-col is-upcoming";
+
+        const rowEls = [];
+        const ansEls = [];
+
+        digits.forEach((num, idx) => {
+          const rowEl = document.createElement("div");
+          rowEl.className = "digit-row";
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "digit-num";
+          numSpan.textContent = num;
+          rowEl.appendChild(numSpan);
+
+          // Slot jawaban kecil tercetak di sela kanan antara angka idx dan idx+1
+          if (idx < SOAL_PER_BATCH) {
+            const ansSpan = document.createElement("span");
+            ansSpan.className = "ans-mark";
+            rowEl.appendChild(ansSpan);
+            ansEls.push(ansSpan);
+          }
+
+          colEl.appendChild(rowEl);
+          rowEls.push(rowEl);
+        });
+
+        sheetX.appendChild(colEl);
+
+        allColumnsData.push({
+          digits,
+          colEl,
+          rowEls,
+          ansEls
+        });
+      }
+    }
+
+    // Pergeseran Horizontal seluruh lembar (Kiri -> Kunci Tengah -> Kanan)
+    function updateHorizontalPosition(instant = false) {
+      if (instant) sheetX.classList.add("no-anim");
+      else sheetX.classList.remove("no-anim");
+
+      const maxColScroll = Math.max(0, TOTAL_BATCH - VISIBLE_COLS);
+      const colScrollOffset = Math.max(0, Math.min(currentBatchIdx - CENTER_COL_OFFSET, maxColScroll));
+      const shiftPercent = colScrollOffset * (100 / VISIBLE_COLS);
+      sheetX.style.transform = `translateX(-${shiftPercent}%)`;
+
+      allColumnsData.forEach((col, idx) => {
+        col.colEl.classList.toggle("is-done", idx < currentBatchIdx);
+        col.colEl.classList.toggle("is-current", idx === currentBatchIdx);
+        col.colEl.classList.toggle("is-upcoming", idx > currentBatchIdx);
+
+        if (idx !== currentBatchIdx) {
+          col.rowEls.forEach((r) => r.classList.remove("is-active"));
+        }
+      });
+
+      if (instant) {
+        void sheetX.offsetWidth;
+        sheetX.classList.remove("no-anim");
+      }
+    }
+
+    // Pergeseran Vertikal SERENTAK seluruh lembar (Atas -> Kunci Tengah -> Bawah)
+    function updateVerticalPosition(instant = false) {
+      const col = allColumnsData[currentBatchIdx];
+      if (!col) return;
+
+      if (instant) {
+        sheetY.classList.add("no-anim");
+        rowGuide.classList.add("no-anim");
+      } else {
+        sheetY.classList.remove("no-anim");
+        rowGuide.classList.remove("no-anim");
+      }
+
+      const maxRowScroll = Math.max(0, DIGITS_PER_COL - VISIBLE_ROWS);
+      const rowScrollOffset = Math.max(0, Math.min(currentIndex - CENTER_ROW_OFFSET, maxRowScroll));
+      const guideVisualRow = currentIndex - rowScrollOffset;
+
+      sheetY.style.transform = `translateY(calc(-${rowScrollOffset} * var(--row-h)))`;
+      rowGuide.style.transform = `translateY(calc(${guideVisualRow} * var(--row-h)))`;
+
+      col.rowEls.forEach((rowEl, idx) => {
+        const isActive = idx === currentIndex || idx === currentIndex + 1;
+        rowEl.classList.toggle("is-active", isActive);
+      });
+
+      if (instant) {
+        void sheetY.offsetHeight;
+        sheetY.classList.remove("no-anim");
+        rowGuide.classList.remove("no-anim");
+      }
+    }
+
+    function startBatch(batchIdx) {
+      currentBatchIdx = batchIdx;
+      currentIndex = 0;
+      batchCorrect = 0;
+      batchWrong = 0;
+
+      testState = "ACTIVE";
+      goodOverlay.classList.remove("show");
+      rowGuide.style.opacity = "1";
+      setNumpadDisabled(false);
+
+      updateHorizontalPosition(batchIdx === 0);
+      updateVerticalPosition(batchIdx === 0);
+      playBeep(700, 95);
+
+      const durationMs = DETIK_PER_BATCH * 1000;
+      batchEndTime = Date.now() + durationMs;
+      updateTimerDisplay(durationMs, durationMs);
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const remainingMs = batchEndTime - Date.now();
+        if (remainingMs <= 0) {
+          clearInterval(timerInterval);
+          updateTimerDisplay(0, durationMs);
+          finalizeBatch();
+        } else {
+          updateTimerDisplay(remainingMs, durationMs);
+        }
+      }, 80);
+    }
+
+    function updateTimerDisplay(remainingMs, totalMs) {
+      const secs = Math.max(0, Math.ceil(remainingMs / 1000));
+      const pct = Math.max(0, Math.min(100, (remainingMs / totalMs) * 100));
+
+      timerFill.style.width = `${pct}%`;
+
+      const isUrgent = secs <= 5 && testState === "ACTIVE";
+      timerFill.classList.toggle("danger", isUrgent);
+
+      if (testState === "WAITING_NEXT") {
+        goodCountdown.textContent = String(secs).padStart(2, "0");
+      }
+    }
+
+    function handleAnswerInput(digit) {
+      if (testState !== "ACTIVE") return;
+
+      const col = allColumnsData[currentBatchIdx];
+      const firstVal = col.digits[currentIndex];
+      const secondVal = col.digits[currentIndex + 1];
+      const expectedUnit = (firstVal + secondVal) % 10;
+
+      if (digit === expectedUnit) {
+        batchCorrect++;
+      } else {
+        batchWrong++;
+      }
+
+      // Cetak jawaban kecil di sela kanan antara 2 angka (netral tanpa warna benar/salah)
+      const ansNode = col.ansEls[currentIndex];
+      if (ansNode) {
+        ansNode.textContent = digit;
+        ansNode.classList.add("filled");
+      }
+
+      currentIndex++;
+
+      if (currentIndex >= SOAL_PER_BATCH) {
+        enterGoodWaitingScreen();
+      } else {
+        updateVerticalPosition(false);
+      }
+    }
+
+    function enterGoodWaitingScreen() {
+      testState = "WAITING_NEXT";
+      setNumpadDisabled(true);
+
+      const col = allColumnsData[currentBatchIdx];
+      if (col) {
+        col.rowEls.forEach((r) => r.classList.remove("is-active"));
+      }
+      rowGuide.style.opacity = "0";
+
+      if (currentBatchIdx + 1 < TOTAL_BATCH) {
+        goodSubtitle.textContent = "Kolom ini selesai lebih cepat. Bersiap melanjutkan dalam:";
+      } else {
+        goodSubtitle.textContent = "Seluruh soal telah diselesaikan. Menyelesaikan asesmen dalam:";
+      }
+
+      const secsLeft = Math.max(0, Math.ceil((batchEndTime - Date.now()) / 1000));
+      goodCountdown.textContent = String(secsLeft).padStart(2, "0");
+      goodOverlay.classList.add("show");
+      playBeep(880, 130);
+    }
+
+    function finalizeBatch() {
+      const answered = batchCorrect + batchWrong;
+      const unanswered = Math.max(0, SOAL_PER_BATCH - answered);
+
+      sesiDetail.push({
+        sesi: currentBatchIdx + 1,
+        benar: batchCorrect,
+        salah: batchWrong,
+        tidakDijawab: unanswered
+      });
+
+      if (currentBatchIdx + 1 < TOTAL_BATCH) {
+        startBatch(currentBatchIdx + 1);
+      } else {
+        finishTest();
+      }
+    }
+
+    // =========================================================
+    // 4. SELESAI TES & SIMPAN 5 ASPEK KRAEPELIN LANGSUNG KE FIREBASE
+    // =========================================================
+    async function finishTest() {
+      testState = "FINISHED";
+      clearInterval(timerInterval);
+      setNumpadDisabled(true);
+      goodOverlay.classList.remove("show");
+      window.removeEventListener("beforeunload", beforeUnloadHandler);
+      playBeep(520, 210);
+
+      const totalBenar = sesiDetail.reduce((sum, s) => sum + s.benar, 0);
+      const totalSalah = sesiDetail.reduce((sum, s) => sum + s.salah, 0);
+      const totalTidakDijawab = sesiDetail.reduce((sum, s) => sum + s.tidakDijawab, 0);
+      const totalSoal = TOTAL_BATCH * SOAL_PER_BATCH;
+
+      const configSnapshot = {
+        useMasterData: USE_MASTER_DATA,
+        soalPerSesi: SOAL_PER_BATCH,
+        detikPerSesi: DETIK_PER_BATCH,
+        jumlahSesi: TOTAL_BATCH
+      };
+
+      // Hitung langsung 5 aspek Kraepelin sebelum disimpan ke Firebase
+      const hasilAnalisis = KraepelinAnalyzer.calculate(sesiDetail, configSnapshot);
+      const nowTs = Date.now();
+
+      document.getElementById("finishUserInfo").textContent =
+        `${participant.nama} • Token : ${participant.token}`;
+      document.getElementById("resBenar").textContent = totalBenar;
+      document.getElementById("resSalah").textContent = totalSalah;
+      document.getElementById("resKosong").textContent = totalTidakDijawab;
+
+      finalPayload = {
+        nama: participant.nama,
+        token: participant.token,
+        submittedAt: nowTs,
+        waktuSelesai: new Date(nowTs).toLocaleString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        }),
+        totalBenar,
+        totalSalah,
+        totalTidakDijawab,
+        totalSoal,
+        akurasiPersen: hasilAnalisis.akurasiPersen,
+        penilaian: hasilAnalisis.penilaian,
+        configSnapshot,
+        sesiDetail
+      };
+
+      switchScreen(screenFinish);
+      await submitResultToServer();
+    }
+
+    async function submitResultToServer() {
+      btnRetrySave.style.display = "none";
+      saveStatusBox.className = "save-status save-pending";
+      saveStatusBox.textContent = "Menyimpan hasil asesmen ke server...";
+
+      try {
+        await AppDB.saveResult(finalPayload);
+        saveStatusBox.className = "save-status save-success";
+        saveStatusBox.textContent = AppDB.isOnline()
+          ? "Hasil asesmen berhasil tersimpan di sistem HR Kinenta."
+          : "Hasil asesmen tersimpan di penyimpanan lokal (Mode Offline Trial).";
+
+        sessionStorage.removeItem("krp_participant");
+      } catch (err) {
+        saveStatusBox.className = "save-status save-error";
+        saveStatusBox.textContent = "Gagal menyimpan hasil: " + err.message;
+        btnRetrySave.style.display = "block";
+      }
+    }
+
+    // =========================================================
+    // 5. EVENT LISTENER (TOMBOL, NUMPAD, & KEYBOARD)
+    // =========================================================
+    document.getElementById("btnStartTest").addEventListener("click", () => {
+      initAudio();
+      window.addEventListener("beforeunload", beforeUnloadHandler);
+      buildFullPaperSheet();
+      switchScreen(screenTest);
+      startBatch(0);
+    });
+
+    document.getElementById("btnBackLogin").addEventListener("click", () => {
+      sessionStorage.removeItem("krp_participant");
+      window.location.href = "index.html";
+    });
+
+    btnRetrySave.addEventListener("click", submitResultToServer);
+
+    document.getElementById("btnFinishLogout").addEventListener("click", () => {
+      sessionStorage.removeItem("krp_participant");
+      window.location.href = "index.html";
+    });
+
+    // Klik On-Screen Numpad
+    numButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const digit = parseInt(btn.dataset.num, 10);
+        if (!isNaN(digit)) {
+          handleAnswerInput(digit);
+        }
+      });
+    });
+
+    // Input Keyboard / Numpad Laptop (anti key-hold)
+    document.addEventListener("keydown", (e) => {
+      if (testState !== "ACTIVE") return;
+      if (e.repeat) return;
+
+      if (e.key >= "0" && e.key <= "9") {
+        e.preventDefault();
+        const digit = parseInt(e.key, 10);
+
+        const matchedBtn = numButtons.find((b) => b.dataset.num === e.key);
+        if (matchedBtn) {
+          matchedBtn.classList.add("pressed");
+          setTimeout(() => matchedBtn.classList.remove("pressed"), 110);
+        }
+
+        handleAnswerInput(digit);
+      }
+    });
+  </script>
+</body>
+</html>

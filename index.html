@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Login — Tes Kraepelin Online | Kinenta</title>
+  <link rel="icon" href="LOGO KI BULAT.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg-black: #040812;
+      --bg-navy: #0a1428;
+      --surface-card-top: rgba(16, 30, 58, 0.96);
+      --surface-card-bottom: rgba(8, 15, 31, 0.98);
+      --input-bg: rgba(4, 9, 20, 0.72);
+      --sky: #0ea5e9;
+      --sky-light: #38bdf8;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 100%, rgba(30, 58, 138, 0.26) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-black) 100%);
+      color: var(--text-white);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 14px 24px;
+    }
+
+    /* =====================================================
+       KARTU LOGIN CORPORATE
+       ===================================================== */
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(165deg, var(--surface-card-top) 0%, var(--surface-card-bottom) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 18px;
+      padding: 24px 20px 20px;
+      box-shadow:
+        0 24px 50px -12px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* HEADER & LOGO */
+    .header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .logo-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      margin-bottom: 11px;
+      box-shadow:
+        0 0 0 3px rgba(14, 165, 233, 0.22),
+        0 0 26px rgba(56, 189, 248, 0.26);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      font-size: 24px;
+      font-weight: 900;
+      color: #0a1428;
+    }
+
+    .corp-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--sky-light);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 9px;
+    }
+
+    .header h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-white);
+      letter-spacing: 0.15px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      max-width: 340px;
+    }
+
+    /* INDIKATOR SISTEM (TANPA ISTILAH RTDB) */
+    .status-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin: 0 auto 18px;
+      border: 1px solid transparent;
+    }
+
+    .status-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .status-ready {
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .status-local {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    /* ALERT ERROR */
+    .alert {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .alert-show {
+      display: block;
+    }
+
+    /* FORM INPUT */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px; /* Cegah auto-zoom pada browser HP */
+      color: var(--text-white);
+      background: var(--input-bg);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 11px;
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s, background 0.16s;
+    }
+
+    input::placeholder {
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    input:focus {
+      border-color: var(--sky-light);
+      background: rgba(6, 13, 28, 0.92);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+
+    .token-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 9px;
+      font-weight: 800;
+      font-size: 20px !important;
+      text-align: center;
+      padding-left: 22px; /* Seimbangkan visual letter-spacing */
+    }
+
+    .token-input::placeholder {
+      letter-spacing: 6px;
+      font-size: 16px;
+    }
+
+    /* TOMBOL MASUK */
+    .btn-submit {
+      width: 100%;
+      padding: 13px 16px;
+      margin-top: 4px;
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #030916;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      border: none;
+      border-radius: 11px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px -6px rgba(14, 165, 233, 0.55);
+      transition: transform 0.08s, box-shadow 0.18s, opacity 0.18s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      box-shadow: 0 10px 26px -4px rgba(56, 189, 248, 0.68);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* =====================================================
+       BARIS CEK KONEKSI (SEJAJAR KIRI-KANAN DI BAWAH MASUK)
+       ===================================================== */
+    .conn-bar {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .conn-note {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+    .btn-speed-trigger {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky-light);
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    .btn-speed-trigger:hover:not(:disabled) {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: var(--sky-light);
+    }
+
+    .btn-speed-trigger:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn-speed-trigger:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    .btn-speed-trigger svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* =====================================================
+       PANEL VISUALISASI UJI KONEKSI (EXPANDABLE DI BAWAH)
+       ===================================================== */
+    .speed-panel {
+      display: none;
+      margin-top: 14px;
+      background: rgba(4, 9, 20, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 13px;
+      padding: 14px;
+      animation: panelSlideIn 0.22s ease-out;
+    }
+
+    .speed-panel.open {
+      display: block;
+    }
+
+    @keyframes panelSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .speed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .speed-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--sky-light);
+    }
+
+    .btn-close-panel {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      padding: 2px 5px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .btn-close-panel:hover {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* FASE TESTING */
+    .testing-state {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 4px 0 2px;
+    }
+
+    .testing-state.active {
+      display: flex;
+    }
+
+    .testing-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      background: var(--sky-light);
+      border-radius: 999px;
+      animation: waveBounce 0.9s infinite ease-in-out;
+    }
+
+    .wave-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .wave-bars span:nth-child(2) { height: 14px; animation-delay: 0.18s; }
+    .wave-bars span:nth-child(3) { height: 10px; animation-delay: 0.36s; }
+
+    @keyframes waveBounce {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.5; }
+      50%      { transform: scaleY(1.1); opacity: 1; }
+    }
+
+    .testing-label {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transition: width 0.25s ease-out;
+    }
+
+    /* FASE HASIL */
+    .result-state {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .result-state.active {
+      display: flex;
+    }
+
+    .verdict-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .verdict-good {
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .verdict-fair {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .verdict-bad {
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--red);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .verdict-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .metrics-grid.three-cols {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .metric-item {
+      background: rgba(14, 27, 52, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 10px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .metric-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .speed-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .btn-retest {
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-retest:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-white);
+    }
+
+    .link-google-speed {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky-light);
+      text-decoration: none;
+      padding: 6px 4px;
+    }
+
+    .link-google-speed:hover {
+      text-decoration: underline;
+    }
+
+    /* FOOTER HAK CIPTA RINGKAS */
+    .corp-footer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    @media (max-height: 640px) {
+      .login-card {
+        padding: 18px 16px 16px;
+      }
+      .logo-ring {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 8px;
+      }
+      .header {
+        margin-bottom: 14px;
+      }
+      .status-bar {
+        margin-bottom: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="login-card" id="loginCard">
+    <div class="header">
+      <div class="logo-ring">
+        <img
+          src="LOGO KI BULAT.ico"
+          alt="Logo Kinenta"
+          class="logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <span class="logo-fallback">K</span>
+      </div>
+      <span class="corp-tag">Kinenta HR-Recruitment</span>
+      <h1>Tes Kraepelin Online</h1>
+      <p>Silakan masukkan nama lengkap dan token akses yang telah diberikan oleh tim HR-Recruitment untuk memulai.</p>
+    </div>
+
+    <div class="status-wrap">
+      <div id="modeBadge" class="status-bar status-local">
+        <span class="dot"></span>
+        <span id="modeText">Memeriksa layanan...</span>
+      </div>
+    </div>
+
+    <div id="errorBox" class="alert alert-error"></div>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="form-group">
+        <label for="inputNama">Nama Lengkap</label>
+        <input
+          type="text"
+          id="inputNama"
+          placeholder="Masukkan nama sesuai identitas"
+          maxlength="60"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="inputToken">Token Akses (4 Digit Angka)</label>
+        <input
+          type="tel"
+          id="inputToken"
+          class="token-input"
+          placeholder="••••"
+          inputmode="numeric"
+          maxlength="4"
+          required
+        />
+      </div>
+
+      <button type="submit" id="btnSubmit" class="btn-submit">Masuk</button>
+    </form>
+
+    <!-- BARIS CEK KONEKSI -->
+    <div class="conn-bar">
+      <p class="conn-note">Pastikan koneksi stabil sebelum memulai tes.</p>
+      <button type="button" id="btnCheckSpeed" class="btn-speed-trigger" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+          <line x1="12" y1="20" x2="12.01" y2="20"></line>
+        </svg>
+        <span>Tes</span>
+      </button>
+    </div>
+
+    <!-- PANEL VISUALISASI UJI KONEKSI (TERBUKA SAAT TOMBOL TES DIKLIK) -->
+    <section id="speedPanel" class="speed-panel" aria-live="polite">
+      <div class="speed-head">
+        <span class="speed-title">Pemeriksaan Koneksi Jaringan</span>
+        <button type="button" id="btnCloseSpeed" class="btn-close-panel" title="Tutup panel">&times;</button>
+      </div>
+
+      <!-- Fase Berjalan -->
+      <div id="speedTestingState" class="testing-state">
+        <div class="testing-row">
+          <div class="wave-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span id="testingStatusText" class="testing-label">Menguji respons jaringan...</span>
+        </div>
+        <div class="progress-track">
+          <div id="speedProgressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Fase Hasil -->
+      <div id="speedResultState" class="result-state">
+        <div class="verdict-box">
+          <span id="verdictPill" class="verdict-pill verdict-good">● Koneksi Optimal</span>
+          <p id="verdictDesc" class="verdict-desc">Jaringan stabil dan siap digunakan untuk memulai asesmen.</p>
+        </div>
+
+        <div id="metricsGrid" class="metrics-grid">
+          <div class="metric-item">
+            <div id="metricLatency" class="metric-val">-- ms</div>
+            <div class="metric-lbl">Latensi</div>
+          </div>
+          <div class="metric-item">
+            <div id="metricStability" class="metric-val">--</div>
+            <div class="metric-lbl">Kestabilan</div>
+          </div>
+          <div class="metric-item" id="metricDownlinkBox" style="display: none;">
+            <div id="metricDownlink" class="metric-val">-- Mbps</div>
+            <div class="metric-lbl">Est. Jaringan</div>
+          </div>
+        </div>
+
+        <div class="speed-actions">
+          <button type="button" id="btnRetest" class="btn-retest">Uji Ulang</button>
+          <a
+            href="https://www.google.com/search?q=cek+kecepatan+internet"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-google-speed"
+          >
+            Uji Lengkap via Google &#8599;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="corp-footer">
+    &copy; Kinenta HR-Recruitment Assessment System
+  </footer>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <!-- Konfigurasi & Adapter Database -->
+  <script src="config.js"></script>
+
+  <script>
+    const modeBadge = document.getElementById("modeBadge");
+    const modeText = document.getElementById("modeText");
+    const errorBox = document.getElementById("errorBox");
+    const loginForm = document.getElementById("loginForm");
+    const inputNama = document.getElementById("inputNama");
+    const inputToken = document.getElementById("inputToken");
+    const btnSubmit = document.getElementById("btnSubmit");
+
+    // Elemen Uji Koneksi
+    const btnCheckSpeed = document.getElementById("btnCheckSpeed");
+    const btnCloseSpeed = document.getElementById("btnCloseSpeed");
+    const btnRetest = document.getElementById("btnRetest");
+    const speedPanel = document.getElementById("speedPanel");
+    const speedTestingState = document.getElementById("speedTestingState");
+    const speedResultState = document.getElementById("speedResultState");
+    const testingStatusText = document.getElementById("testingStatusText");
+    const speedProgressFill = document.getElementById("speedProgressFill");
+    const verdictPill = document.getElementById("verdictPill");
+    const verdictDesc = document.getElementById("verdictDesc");
+    const metricsGrid = document.getElementById("metricsGrid");
+    const metricLatency = document.getElementById("metricLatency");
+    const metricStability = document.getElementById("metricStability");
+    const metricDownlinkBox = document.getElementById("metricDownlinkBox");
+    const metricDownlink = document.getElementById("metricDownlink");
+
+    // =========================================================
+    // 1. STATUS SISTEM (BERSIH TANPA ISTILAH TEKNIS RTDB)
+    // =========================================================
+    if (typeof AppDB !== "undefined" && AppDB.isOnline()) {
+      modeBadge.className = "status-bar status-ready";
+      modeText.textContent = "Sistem Siap";
+    } else {
+      modeBadge.className = "status-bar status-local";
+      modeText.textContent = "Mode Lokal";
+    }
+
+    // =========================================================
+    // 2. VALIDASI INPUT & LOGIN SATU PINTU (PESERTA + ADMIN)
+    // =========================================================
+    inputToken.addEventListener("input", () => {
+      inputToken.value = inputToken.value.replace(/\D/g, "").slice(0, 4);
+      hideError();
+    });
+
+    inputNama.addEventListener("input", hideError);
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add("alert-show");
+    }
+
+    function hideError() {
+      errorBox.classList.remove("alert-show");
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const nama = inputNama.value.trim();
+      const token = inputToken.value.trim();
+
+      if (nama.length < 2) {
+        showError("Nama lengkap minimal terdiri dari 2 karakter.");
+        return;
+      }
+
+      if (!/^\d{4}$/.test(token)) {
+        showError("Token akses harus terdiri dari tepat 4 digit angka.");
+        return;
+      }
+
+      // --- CEK LOGIN ADMIN ---
+      if (nama.toLowerCase() === APP_CONFIG.ADMIN.username.toLowerCase()) {
+        if (token === APP_CONFIG.ADMIN.token) {
+          sessionStorage.setItem("krp_admin_auth", "true");
+          window.location.href = "admin.html";
+          return;
+        } else {
+          showError("Token akses tidak sesuai.");
+          return;
+        }
+      }
+
+      // Cegah peserta memakai token khusus admin
+      if (token === APP_CONFIG.ADMIN.token) {
+        showError("Token akses tidak valid. Silakan periksa kembali kode dari tim HR-Recruitment.");
+        return;
+      }
+
+      // --- CEK LOGIN PESERTA ---
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Memverifikasi token...";
+
+      try {
+        const tokenData = await AppDB.getToken(token);
+
+        if (!tokenData) {
+          showError("Token tidak ditemukan. Periksa kembali kode 4 digit dari tim HR-Recruitment.");
+          return;
+        }
+
+        if (Date.now() > tokenData.expiresAt) {
+          showError("Token sudah kedaluwarsa. Silakan hubungi tim HR-Recruitment untuk token aktif.");
+          return;
+        }
+
+        const participantSession = {
+          nama: nama,
+          token: token,
+          loginAt: Date.now(),
+          expiresAt: tokenData.expiresAt
+        };
+        sessionStorage.setItem("krp_participant", JSON.stringify(participantSession));
+        window.location.href = "test.html";
+
+      } catch (err) {
+        showError("Gagal terhubung ke server. Periksa koneksi internet Anda lalu coba kembali.");
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Masuk";
+      }
+    });
+
+    // =========================================================
+    // 3. ENGINE UJI KONEKSI CEPAT (PING 3X + JITTER + PINTASAN GOOGLE)
+    // =========================================================
+    let isSpeedTesting = false;
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function measureSinglePing(timeoutMs = 4500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      const url = `https://www.gstatic.com/generate_204?t=${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const start = performance.now();
+
+      try {
+        await fetch(url, {
+          mode: "no-cors",
+          cache: "no-store",
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        return Math.max(1, Math.round(performance.now() - start));
+      } catch (err) {
+        clearTimeout(timer);
+        return null;
+      }
+    }
+
+    function readBrowserDownlink() {
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && typeof conn.downlink === "number" && conn.downlink > 0) {
+        return conn.downlink;
+      }
+      return null;
+    }
+
+    async function runConnectionTest() {
+      if (isSpeedTesting) return;
+      isSpeedTesting = true;
+
+      btnCheckSpeed.disabled = true;
+      btnCheckSpeed.setAttribute("aria-expanded", "true");
+      speedPanel.classList.add("open");
+
+      speedResultState.classList.remove("active");
+      speedTestingState.classList.add("active");
+      speedProgressFill.style.width = "10%";
+      testingStatusText.textContent = "Menghubungi server uji...";
+
+      // Gulir halus agar panel uji langsung terlihat penuh di layar HP
+      setTimeout(() => {
+        speedPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }, 60);
+
+      // Cek status offline browser secara instan
+      if (!navigator.onLine) {
+        await sleep(350);
+        speedProgressFill.style.width = "100%";
+        await sleep(180);
+        renderSpeedResult({ offline: true });
+        return;
+      }
+
+      const samples = [];
+      const totalRounds = 3;
+
+      for (let i = 1; i <= totalRounds; i++) {
+        testingStatusText.textContent = `Mengukur respons jaringan (${i}/${totalRounds})...`;
+        const pingMs = await measureSinglePing();
+        if (pingMs !== null) {
+          samples.push(pingMs);
+        }
+        speedProgressFill.style.width = `${Math.round((i / totalRounds) * 92)}%`;
+        if (i < totalRounds) await sleep(220);
+      }
+
+      speedProgressFill.style.width = "100%";
+      await sleep(220);
+
+      if (samples.length === 0) {
+        renderSpeedResult({ offline: true });
+        return;
+      }
+
+      const avgMs = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
+      const jitterMs = samples.length > 1
+        ? Math.max(...samples) - Math.min(...samples)
+        : 0;
+      const downlink = readBrowserDownlink();
+
+      renderSpeedResult({
+        offline: false,
+        avgMs,
+        jitterMs,
+        packetLoss: totalRounds - samples.length,
+        downlink
+      });
+    }
+
+    function renderSpeedResult(res) {
+      speedTestingState.classList.remove("active");
+      speedResultState.classList.add("active");
+      btnCheckSpeed.disabled = false;
+      isSpeedTesting = false;
+
+      if (res.offline) {
+        verdictPill.className = "verdict-pill verdict-bad";
+        verdictPill.textContent = "● Tidak Terhubung";
+        verdictDesc.textContent = "Perangkat tidak terdeteksi memiliki akses internet. Aktifkan Wi-Fi atau data seluler lalu uji ulang.";
+        metricLatency.textContent = "—";
+        metricStability.textContent = "Terputus";
+        metricDownlinkBox.style.display = "none";
+        metricsGrid.classList.remove("three-cols");
+        return;
+      }
+
+      // Evaluasi kualitas untuk kebutuhan asesmen online
+      let statusClass = "verdict-good";
+      let statusLabel = "● Koneksi Optimal";
+      let statusNote = "Jaringan sangat responsif dan siap digunakan. Silakan lanjutkan login di atas.";
+      let stabilityText = "Sangat Stabil";
+
+      if (res.packetLoss > 0 || res.avgMs > 320 || res.jitterMs > 180) {
+        statusClass = "verdict-bad";
+        statusLabel = "● Koneksi Lemah";
+        statusNote = "Respons jaringan lambat atau tidak stabil. Disarankan pindah ke jaringan lebih baik sebelum memulai tes.";
+        stabilityText = "Kurang Stabil";
+      } else if (res.avgMs > 140 || res.jitterMs > 70) {
+        statusClass = "verdict-fair";
+        statusLabel = "● Cukup Stabil";
+        statusNote = "Jaringan dapat digunakan untuk asesmen. Pastikan tidak ada unduhan berat di perangkat Anda.";
+        stabilityText = "Cukup Stabil";
+      }
+
+      verdictPill.className = `verdict-pill ${statusClass}`;
+      verdictPill.textContent = statusLabel;
+      verdictDesc.textContent = statusNote;
+      metricLatency.textContent = `${res.avgMs} ms`;
+      metricStability.textContent = stabilityText;
+
+      if (res.downlink !== null) {
+        metricDownlink.textContent = `${res.downlink} Mbps`;
+        metricDownlinkBox.style.display = "block";
+        metricsGrid.classList.add("three-cols");
+      } else {
+        metricDownlinkBox.style.display = "none";
+        metricsGrid.classList.remove("three-cols");
+      }
+    }
+
+    btnCheckSpeed.addEventListener("click", runConnectionTest);
+    btnRetest.addEventListener("click", runConnectionTest);
+
+    btnCloseSpeed.addEventListener("click", () => {
+      speedPanel.classList.remove("open");
+      btnCheckSpeed.setAttribute("aria-expanded", "false");
+    });
+  </script>
+</body>
+</html>
