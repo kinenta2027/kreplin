@@ -287,13 +287,13 @@
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(239, 68, 68, 0.12);
       color: var(--red);
-      border-color: rgba(248, 113, 113, 0.36);
+      border-color: rgba(248, 113, 113, 0.32);
     }
 
     .btn-danger:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.24);
+      background: rgba(239, 68, 68, 0.22);
     }
 
     .btn-danger-solid {
@@ -316,6 +316,32 @@
       padding: 6px 10px;
       font-size: 11.5px;
       border-radius: 7px;
+    }
+
+    .btn-icon-del {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      background: rgba(239, 68, 68, 0.08);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .btn-icon-del:hover {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border-color: rgba(248, 113, 113, 0.45);
+    }
+
+    .btn-icon-del svg {
+      width: 14px;
+      height: 14px;
     }
 
     .form-input,
@@ -380,7 +406,7 @@
 
     .token-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 10px;
     }
 
@@ -392,7 +418,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: border-color 0.15s;
     }
 
     .token-item.is-active {
@@ -400,7 +425,7 @@
     }
 
     .token-item.is-expired {
-      opacity: 0.62;
+      opacity: 0.6;
       border-style: dashed;
     }
 
@@ -413,7 +438,7 @@
 
     .token-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       letter-spacing: 3px;
       color: var(--sky-light);
@@ -449,7 +474,7 @@
     }
 
     /* =====================================================
-       FILTER BAR & RESULTS TABLE
+       FILTER BAR & CLEAN EXECUTIVE RESULTS TABLE
        ===================================================== */
     .toolbar {
       display: flex;
@@ -480,23 +505,23 @@
       overflow-x: auto;
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      background: rgba(4, 9, 20, 0.55);
+      background: rgba(4, 9, 20, 0.52);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1040px;
+      min-width: 920px;
       font-size: 12.5px;
     }
 
     thead th {
-      background: rgba(14, 27, 52, 0.9);
+      background: rgba(14, 27, 52, 0.92);
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       text-align: left;
       padding: 11px 12px;
       border-bottom: 1px solid var(--border-subtle);
@@ -505,7 +530,7 @@
 
     tbody td {
       padding: 11px 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.09);
       vertical-align: middle;
       color: var(--text-soft);
     }
@@ -515,63 +540,97 @@
     }
 
     tbody tr:hover {
-      background: rgba(14, 165, 233, 0.06);
+      background: rgba(14, 165, 233, 0.055);
     }
 
+    /* Kolom Token (bersih tanpa kotak tebal) */
+    .token-plain {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--sky-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* Kolom Nama */
     .cand-name {
       font-weight: 700;
       color: var(--text-white);
       font-size: 13px;
+      line-height: 1.25;
     }
 
     .cand-time {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #64748b;
       margin-top: 2px;
+      white-space: nowrap;
     }
 
-    .token-tag {
+    /* Kolom Skor B / S / K (simpel & jelas tanpa 3 kotak pil) */
+    .score-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 800;
       font-size: 12.5px;
-      color: var(--sky-light);
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
-    }
-
-    .score-pills {
-      display: flex;
-      gap: 5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
-      font-size: 11.5px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    .sp {
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.05);
+    .score-sep {
+      color: #475569;
+      font-weight: 400;
     }
-    .sp-g { color: var(--green); }
-    .sp-r { color: var(--red); }
-    .sp-a { color: var(--amber); }
 
-    .aspect-cell {
+    .c-g { color: var(--green); }
+    .c-r { color: var(--red); }
+    .c-a { color: #94a3b8; }
+
+    /* Kolom 5 Aspek Minimalis (Angka + Dot Status Halus) */
+    .metric-cell {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
+      white-space: nowrap;
     }
 
-    .aspect-num {
+    .metric-primary {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-white);
       font-size: 12.5px;
     }
 
+    .metric-unit {
+      font-weight: 500;
+      color: #64748b;
+      font-size: 11px;
+    }
+
+    .status-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .s-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-green { background: var(--green); }
+    .dot-sky   { background: var(--sky-light); }
+    .dot-amber { background: var(--amber); }
+    .dot-red   { background: var(--red); }
+    .dot-slate { background: #64748b; }
+
+    /* Badge (khusus dipakai di Kartu Token & Modal Profil) */
     .badge {
       display: inline-block;
       width: fit-content;
@@ -616,8 +675,13 @@
     .row-actions {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
       gap: 6px;
       white-space: nowrap;
+    }
+
+    .th-right {
+      text-align: right;
     }
 
     .empty-state {
@@ -660,7 +724,7 @@
     }
 
     .modal-box.modal-wide {
-      max-width: 880px;
+      max-width: 900px;
     }
 
     .modal-head {
@@ -670,7 +734,7 @@
       gap: 12px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-head h3 {
@@ -716,19 +780,19 @@
       display: none;
     }
 
-    /* KONTEN LAPORAN KANDIDAT */
+    /* 4 KARTU RINGKASAN: SELALU 1 BARIS 4 KOLOM HORIZONTAL */
     .report-summary-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .strip-item {
       background: var(--surface-dark);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 10px 8px;
       text-align: center;
     }
 
@@ -736,6 +800,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 20px;
       font-weight: 800;
+      line-height: 1.2;
     }
 
     .strip-item .lbl {
@@ -749,8 +814,8 @@
       background: var(--surface-dark);
       border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
     }
 
     .chart-head {
@@ -759,11 +824,11 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .chart-title {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -784,12 +849,16 @@
       gap: 5px;
     }
 
-    .legend-line {
-      width: 14px;
-      height: 3px;
-      border-radius: 2px;
+    /* Gunakan border-top agar warna garis tetap tercetak tajam saat Print PDF */
+    .legend-swatch {
+      width: 15px;
+      height: 0;
       display: inline-block;
     }
+
+    .sw-curve { border-top: 2.5px solid #38bdf8; }
+    .sw-avg   { border-top: 2px dashed #34d399; }
+    .sw-trend { border-top: 2.5px solid #fbbf24; }
 
     .chart-svg-wrap {
       width: 100%;
@@ -802,48 +871,50 @@
       height: auto;
     }
 
-    /* 5 ASPEK GRID */
+    /* 5 ASPEK GRID (5 KOLOM SEJAJAR DI DESKTOP & PRINT) */
     .aspects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     .aspect-card {
       background: var(--surface-dark);
       border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 10px 10px;
       display: flex;
       flex-direction: column;
       gap: 5px;
+      min-width: 0;
     }
 
     .aspect-card .ac-title {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.45px;
       color: var(--text-muted);
     }
 
     .aspect-card .ac-main {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text-white);
+      line-height: 1.2;
     }
 
     .aspect-card .ac-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       line-height: 1.35;
     }
 
     /* RINCIAN PER KOLOM */
     .session-detail-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.7px;
@@ -853,32 +924,48 @@
 
     .session-chips {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      grid-template-columns: repeat(5, 1fr);
       gap: 7px;
+    }
+
+    .session-chips.many-cols {
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
     }
 
     .session-chip {
       background: rgba(14, 27, 52, 0.7);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 8px;
-      padding: 7px 9px;
-      font-size: 11.5px;
+      padding: 6px 8px;
+      font-size: 11px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .session-chip .sc-k {
       font-weight: 800;
       color: var(--text-white);
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
     .session-chip .sc-v {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       display: flex;
-      gap: 6px;
+      gap: 5px;
+    }
+
+    .session-chips.many-cols .session-chip {
+      padding: 4px 5px;
+      text-align: center;
+      align-items: center;
+    }
+
+    .session-chips.many-cols .sc-v {
+      font-size: 9.5px;
+      gap: 3px;
     }
 
     /* FORM MODAL KONFIRMASI */
@@ -951,48 +1038,169 @@
     }
 
     /* =====================================================
-       RESPONSIF MOBILE
+       RESPONSIF TABLET & MOBILE / HP
        ===================================================== */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .report-summary-strip {
+      .aspects-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .session-chips {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .session-chips.many-cols {
+        grid-template-columns: repeat(5, 1fr);
       }
     }
 
-    @media (max-width: 600px) {
+    /* KHUSUS LAYAR HP: TABEL HANYA TAMPILKAN TOKEN, NAMA, SKOR (B/S/K), DAN AKSI */
+    @media (max-width: 768px) {
       .topbar {
         padding: 10px 14px;
       }
+      .brand-title h1 {
+        font-size: 14.5px;
+      }
+      .pill-config {
+        display: none;
+      }
       .container {
-        padding: 14px 12px 28px;
+        padding: 12px 10px 28px;
+        gap: 14px;
       }
       .card {
-        padding: 14px;
+        padding: 14px 12px;
+      }
+      .kpi-card {
+        padding: 12px;
       }
       .kpi-val {
-        font-size: 22px;
+        font-size: 21px;
+      }
+
+      /* Form Token & Toolbar Fit Mobile */
+      .token-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .token-controls .field {
+        width: 100% !important;
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .filter-group,
+      .action-group {
+        width: 100%;
+      }
+      .filter-group .form-select,
+      .filter-group .form-input {
+        width: 100%;
+        min-width: 0 !important;
+      }
+      .action-group .btn {
+        flex: 1;
+      }
+
+      /* Tabel Fit 100% Layar HP Tanpa Horizontal Scroll */
+      .col-desktop-only {
+        display: none !important;
+      }
+      table {
+        min-width: 0;
+        width: 100%;
+        font-size: 12px;
+      }
+      thead th {
+        padding: 9px 7px;
+        font-size: 10px;
+      }
+      tbody td {
+        padding: 9px 7px;
+      }
+      .token-plain {
+        font-size: 11.5px;
+      }
+      .cand-name {
+        font-size: 12.5px;
+        max-width: 115px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cand-time {
+        font-size: 10px;
+      }
+      .score-inline {
+        font-size: 11.5px;
+        gap: 2px;
+      }
+      .row-actions {
+        gap: 4px;
+      }
+      .row-actions .btn-sm {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+      .btn-icon-del {
+        width: 27px;
+        height: 27px;
+      }
+
+      /* Modal di Layar HP: 4 Card Ringkasan Tetap 1 Baris 4 Kolom */
+      .modal-backdrop {
+        padding: 10px;
       }
       .modal-box {
-        padding: 15px;
+        padding: 14px;
+      }
+      .modal-head {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .modal-head-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .report-summary-strip {
+        gap: 6px;
+      }
+      .strip-item {
+        padding: 8px 4px;
+      }
+      .strip-item .val {
+        font-size: 15px;
+      }
+      .strip-item .lbl {
+        font-size: 9.5px;
+      }
+      .session-chips {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     /* =====================================================
-       MODE CETAK / SIMPAN PDF (KERTAS A4 PUTIH BERSIH)
+       MODE CETAK / SIMPAN PDF — FIT 1 LEMBAR A4 PENUH
        ===================================================== */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm;
+        margin: 8mm 10mm;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
 
       body {
         background: #ffffff !important;
         color: #0f172a !important;
         min-height: auto !important;
+        line-height: 1.3 !important;
       }
 
       .topbar,
@@ -1025,95 +1233,216 @@
         display: none !important;
       }
 
+      /* Kop Dokumen Ringkas */
       .print-only-header {
         display: flex !important;
         align-items: center;
         justify-content: space-between;
         border-bottom: 2px solid #0f172a;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
+        padding-bottom: 7px;
+        margin-bottom: 10px;
       }
 
       .print-brand {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 9px;
       }
 
       .print-brand img {
-        width: 42px;
-        height: 42px;
+        width: 34px;
+        height: 34px;
         object-fit: contain;
       }
 
       .print-brand h2 {
-        font-size: 16px;
+        font-size: 14px;
         color: #0f172a;
         margin: 0;
       }
 
       .print-brand p {
-        font-size: 11px;
+        font-size: 10px;
         color: #475569;
-        margin: 2px 0 0;
+        margin: 1px 0 0;
       }
 
       .print-doc-meta {
         text-align: right;
-        font-size: 11px;
+        font-size: 10px;
         color: #475569;
       }
 
+      /* Identitas Kandidat */
       .modal-head {
+        flex-direction: row !important;
         border-bottom: 1px solid #cbd5e1 !important;
-        margin-bottom: 12px !important;
-        padding-bottom: 10px !important;
+        margin-bottom: 10px !important;
+        padding-bottom: 7px !important;
       }
 
       .modal-head h3 {
         color: #0f172a !important;
-        font-size: 16px !important;
+        font-size: 15px !important;
       }
 
       .modal-head p {
         color: #334155 !important;
+        font-size: 10.5px !important;
       }
 
-      .strip-item,
-      .chart-card,
-      .aspect-card,
-      .session-chip {
+      /* 4 KARTU RINGKASAN WAJIB 1 BARIS x 4 KOLOM HORIZONTAL */
+      .report-summary-strip {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 8px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .strip-item {
         background: #f8fafc !important;
         border: 1px solid #cbd5e1 !important;
-        color: #0f172a !important;
-        break-inside: avoid;
+        border-radius: 8px !important;
+        padding: 7px 6px !important;
       }
 
-      .strip-item .val,
-      .aspect-card .ac-main,
-      .session-chip .sc-k {
+      .strip-item .val {
+        font-size: 16px !important;
         color: #0f172a !important;
       }
 
-      .strip-item .lbl,
-      .aspect-card .ac-title,
-      .aspect-card .ac-sub,
-      .chart-legend {
+      .strip-item .lbl {
+        font-size: 9.5px !important;
         color: #475569 !important;
       }
 
-      .chart-title,
-      .session-detail-title {
+      /* GRAFIK KURVA RINGKAS & TAJAM */
+      .chart-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 9px !important;
+        padding: 9px 11px !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+      }
+
+      .chart-head {
+        margin-bottom: 5px !important;
+      }
+
+      .chart-title {
+        font-size: 10px !important;
         color: #0369a1 !important;
       }
 
+      .chart-legend {
+        font-size: 9.5px !important;
+        color: #475569 !important;
+        gap: 10px !important;
+      }
+
+      .sw-curve { border-top-color: #0284c7 !important; }
+      .sw-avg   { border-top-color: #059669 !important; }
+      .sw-trend { border-top-color: #d97706 !important; }
+
+      .chart-svg-wrap svg {
+        max-height: 175px !important;
+      }
+
+      /* 5 ASPEK WAJIB 1 BARIS x 5 KOLOM HORIZONTAL */
+      .aspects-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 7px !important;
+        margin-bottom: 10px !important;
+        break-inside: avoid;
+      }
+
+      .aspect-card {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        padding: 7px 7px !important;
+        gap: 3px !important;
+        break-inside: avoid;
+      }
+
+      .aspect-card .ac-title {
+        font-size: 8.5px !important;
+        color: #475569 !important;
+      }
+
+      .aspect-card .ac-main {
+        font-size: 12.5px !important;
+        color: #0f172a !important;
+      }
+
+      .aspect-card .ac-sub {
+        font-size: 8.5px !important;
+        color: #475569 !important;
+        line-height: 1.25 !important;
+      }
+
       .badge {
+        font-size: 8.5px !important;
+        padding: 1.5px 5px !important;
         border: 1px solid #94a3b8 !important;
         background: #ffffff !important;
         color: #0f172a !important;
       }
 
-      /* Warna teks SVG agar kontras tajam di kertas putih */
+      /* RINCIAN PER KOLOM RINGKAS (5 ATAU 10 KOLOM SEJAJAR) */
+      .session-detail-title {
+        font-size: 10px !important;
+        color: #0369a1 !important;
+        margin-bottom: 6px !important;
+      }
+
+      .session-chips {
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 5px !important;
+        break-inside: avoid;
+      }
+
+      .session-chips.many-cols {
+        grid-template-columns: repeat(10, 1fr) !important;
+        gap: 4px !important;
+      }
+
+      .session-chip {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
+        padding: 4px 6px !important;
+        break-inside: avoid;
+      }
+
+      .session-chip .sc-k {
+        font-size: 9px !important;
+        color: #0f172a !important;
+      }
+
+      .session-chip .sc-v {
+        font-size: 9px !important;
+        gap: 4px !important;
+      }
+
+      .session-chips.many-cols .session-chip {
+        padding: 3px 3px !important;
+      }
+
+      .session-chips.many-cols .sc-k {
+        font-size: 8px !important;
+      }
+
+      .session-chips.many-cols .sc-v {
+        font-size: 7.5px !important;
+        gap: 2px !important;
+      }
+
+      .c-g { color: #047857 !important; }
+      .c-r { color: #b91c1c !important; }
+      .c-a { color: #64748b !important; }
+
+      /* Kontras SVG pada Kertas Putih */
       svg text {
         fill: #334155 !important;
       }
@@ -1245,7 +1574,7 @@
       <div class="card-header">
         <div class="card-title-group">
           <h2>Hasil Asesmen &amp; Profil 5 Aspek Kraepelin</h2>
-          <p>Data masuk secara real-time dari Firebase RTDB. Klik <strong>Grafik &amp; Profil</strong> untuk melihat kurva &amp; cetak PDF.</p>
+          <p>Data masuk secara real-time dari Firebase RTDB. Klik <strong>Profil</strong> untuk melihat grafik kurva &amp; cetak PDF.</p>
         </div>
       </div>
 
@@ -1258,7 +1587,7 @@
             type="search"
             id="searchNama"
             class="form-input"
-            placeholder="Cari nama kandidat..."
+            placeholder="Cari nama peserta..."
             style="min-width: 210px;"
           />
         </div>
@@ -1276,15 +1605,15 @@
         <table>
           <thead>
             <tr>
-              <th>Kandidat</th>
               <th>Token</th>
-              <th>Skor (B / S / K)</th>
-              <th>Panker (Kecepatan)</th>
-              <th>Tianker (Ketelitian)</th>
-              <th>Janker (Keajegan)</th>
-              <th>Hanker (Ketahanan)</th>
-              <th>Adaptasi (Kurva)</th>
-              <th>Aksi</th>
+              <th>Nama</th>
+              <th>Skor (B/S/K)</th>
+              <th class="col-desktop-only">Panker</th>
+              <th class="col-desktop-only">Tianker</th>
+              <th class="col-desktop-only">Janker</th>
+              <th class="col-desktop-only">Hanker</th>
+              <th class="col-desktop-only">Adaptasi</th>
+              <th class="th-right">Aksi</th>
             </tr>
           </thead>
           <tbody id="resultsBody">
@@ -1299,7 +1628,7 @@
   </main>
 
   <!-- =====================================================
-       MODAL 1: PROFIL & GRAFIK KURVA KRAEPELIN (+ PRINT PDF)
+       MODAL 1: PROFIL & GRAFIK KURVA KRAEPELIN (+ PRINT 1 LEMBAR PDF)
        ===================================================== -->
   <div id="modalProfile" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box modal-wide">
@@ -1320,8 +1649,8 @@
 
       <div class="modal-head">
         <div>
-          <h3 id="profNama">Nama Kandidat</h3>
-          <p id="profMeta">Token: ---- • Waktu Selesai: -</p>
+          <h3 id="profNama">Nama Peserta</h3>
+          <p id="profMeta">Token: ---- • Selesai: -</p>
         </div>
         <div class="modal-head-actions no-print">
           <button type="button" id="btnPrintPdf" class="btn btn-primary btn-sm">
@@ -1331,7 +1660,7 @@
         </div>
       </div>
 
-      <!-- Strip Skor Inti -->
+      <!-- 4 Kartu Skor Inti (Selalu 1 Baris x 4 Kolom Horizontal) -->
       <div class="report-summary-strip">
         <div class="strip-item">
           <div id="profBenar" class="val" style="color: var(--green);">0</div>
@@ -1356,15 +1685,15 @@
         <div class="chart-head">
           <span class="chart-title">Grafik Kurva Kerja Kraepelin (Jawaban Benar per Kolom)</span>
           <div class="chart-legend">
-            <span class="legend-item"><span class="legend-line" style="background: #38bdf8;"></span>Performa Kolom</span>
-            <span class="legend-item"><span class="legend-line" style="background: #34d399; border-top: 2px dashed #34d399; height: 0;"></span>Rata-rata (Panker)</span>
-            <span class="legend-item"><span class="legend-line" style="background: #fbbf24;"></span>Garis Tren (Hanker)</span>
+            <span class="legend-item"><span class="legend-swatch sw-curve"></span>Performa Kolom</span>
+            <span class="legend-item"><span class="legend-swatch sw-avg"></span>Rata-rata (Panker)</span>
+            <span class="legend-item"><span class="legend-swatch sw-trend"></span>Garis Tren (Hanker)</span>
           </div>
         </div>
         <div id="profChartWrap" class="chart-svg-wrap"></div>
       </div>
 
-      <!-- 5 Kartu Aspek Penilaian -->
+      <!-- 5 Kartu Aspek Penilaian (Sejajar 1 Baris di Desktop & PDF) -->
       <div id="profAspectsGrid" class="aspects-grid"></div>
 
       <!-- Rincian Per Kolom -->
@@ -1389,7 +1718,7 @@
       </div>
 
       <div class="warn-box" id="deleteOneInfo">
-        Apakah Anda yakin ingin menghapus data kandidat ini?
+        Apakah Anda yakin ingin menghapus data peserta ini?
       </div>
 
       <div class="modal-footer">
@@ -1568,24 +1897,24 @@
       return `Sisa ${mins} menit`;
     }
 
-    function badgeClassForCategory(text = "") {
+    function getToneKey(text = "") {
       const t = String(text).toLowerCase();
       if (
         t.includes("sangat cepat") ||
-        t.includes("cepat") && !t.includes("lelah") && !t.includes("panas") ||
-        t.includes("tinggi") && !t.includes("start") ||
+        (t.includes("cepat") && !t.includes("lelah") && !t.includes("panas")) ||
+        (t.includes("tinggi") && !t.includes("start")) ||
         t.includes("sangat teliti") ||
-        t.includes("teliti") && !t.includes("kurang") && !t.includes("cukup") ||
+        (t.includes("teliti") && !t.includes("kurang") && !t.includes("cukup")) ||
         t.includes("sangat stabil") ||
         t === "stabil" ||
         t.includes("daya tahan sangat baik") ||
         t.includes("daya tahan stabil") ||
         t.includes("adaptasi stabil")
       ) {
-        return "b-green";
+        return "green";
       }
       if (t.includes("cepat panas")) {
-        return "b-sky";
+        return "sky";
       }
       if (
         t.includes("sedang") ||
@@ -1593,7 +1922,7 @@
         t.includes("mulai lelah") ||
         t.includes("lambat panas")
       ) {
-        return "b-amber";
+        return "amber";
       }
       if (
         t.includes("lambat") ||
@@ -1602,9 +1931,34 @@
         t.includes("fluktuatif") ||
         t.includes("cepat lelah")
       ) {
-        return "b-red";
+        return "red";
       }
-      return "b-slate";
+      return "slate";
+    }
+
+    function badgeClassForCategory(text = "") {
+      return "b-" + getToneKey(text);
+    }
+
+    function dotClassForCategory(text = "") {
+      return "dot-" + getToneKey(text);
+    }
+
+    // Ringkas label khusus untuk tabel utama agar 1 baris rapi (label lengkap tetap di Modal, PDF & Excel)
+    function shortCategoryLabel(text = "") {
+      const map = {
+        "Tinggi (Skala Trial)": "Tinggi",
+        "Cukup (Skala Trial)": "Cukup",
+        "Rendah (Skala Trial)": "Rendah",
+        "Sangat Stabil (Ajeg)": "Sangat Stabil",
+        "Daya Tahan Sangat Baik": "Sangat Baik",
+        "Daya Tahan Stabil": "Stabil",
+        "Cepat Panas (Start Tinggi)": "Cepat Panas",
+        "Lambat Panas (Warm-up)": "Lambat Panas",
+        "Adaptasi Stabil": "Stabil",
+        "Tidak Ada Jawaban": "Kosong"
+      };
+      return map[text] || text || "-";
     }
 
     // Normalisasi hasil (otomatis hitung 5 aspek bila data lama belum punya field penilaian)
@@ -1659,7 +2013,6 @@
       };
     }
 
-    // Helper refresh manual khusus mode offline (LocalStorage tidak trigger event di tab yang sama)
     function refreshOfflineIfNeeded() {
       if (!AppDB.isOnline()) {
         try {
@@ -1735,7 +2088,6 @@
         ...val
       }));
 
-      // Urutkan: aktif di atas, terbaru lebih dulu
       const now = Date.now();
       entries.sort((a, b) => {
         const aActive = a.expiresAt > now ? 1 : 0;
@@ -1805,7 +2157,7 @@
     });
 
     // =========================================================
-    // 4. LISTENER & RENDER TABEL HASIL + 5 ASPEK
+    // 4. LISTENER & RENDER TABEL HASIL (SIMPEL & FIT MOBILE)
     // =========================================================
     function handleResultsSnapshot(rawObj) {
       const arr = Object.entries(rawObj || {}).map(([id, val]) => normalizeResult(id, val));
@@ -1846,6 +2198,16 @@
       });
     }
 
+    const trashIconSvg = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+      </svg>
+    `;
+
     function renderResultsTable() {
       const filtered = getFilteredResults();
 
@@ -1876,57 +2238,76 @@
 
       resultsBody.innerHTML = filtered.map((r) => {
         const p = r.penilaian;
+        const trenVal = p.hanker.perubahanTren >= 0 ? `+${p.hanker.perubahanTren}` : `${p.hanker.perubahanTren}`;
+
         return `
           <tr>
+            <td><span class="token-plain">${escapeHtml(r.token)}</span></td>
             <td>
-              <div class="cand-name">${escapeHtml(r.nama)}</div>
+              <div class="cand-name" title="${escapeHtml(r.nama)}">${escapeHtml(r.nama)}</div>
               <div class="cand-time">${escapeHtml(r.waktuSelesai)}</div>
             </td>
-            <td><span class="token-tag">${escapeHtml(r.token)}</span></td>
             <td>
-              <div class="score-pills" title="Benar / Salah / Tidak Dijawab">
-                <span class="sp sp-g">${r.totalBenar}</span>
-                <span class="sp sp-r">${r.totalSalah}</span>
-                <span class="sp sp-a">${r.totalTidakDijawab}</span>
+              <div class="score-inline" title="Benar: ${r.totalBenar} • Salah: ${r.totalSalah} • Kosong: ${r.totalTidakDijawab}">
+                <span class="c-g">${r.totalBenar}</span>
+                <span class="score-sep">/</span>
+                <span class="c-r">${r.totalSalah}</span>
+                <span class="score-sep">/</span>
+                <span class="c-a">${r.totalTidakDijawab}</span>
               </div>
             </td>
-            <td>
-              <div class="aspect-cell">
-                <span class="aspect-num">${p.panker.nilai} /kol</span>
-                <span class="badge ${badgeClassForCategory(p.panker.kategori)}">${escapeHtml(p.panker.kategori)}</span>
+            <td class="col-desktop-only">
+              <div class="metric-cell" title="${escapeHtml(p.panker.kategori)}">
+                <span class="metric-primary">${p.panker.nilai} <span class="metric-unit">/kol</span></span>
+                <span class="status-inline">
+                  <span class="s-dot ${dotClassForCategory(p.panker.kategori)}"></span>
+                  <span>${escapeHtml(shortCategoryLabel(p.panker.kategori))}</span>
+                </span>
               </div>
             </td>
-            <td>
-              <div class="aspect-cell">
-                <span class="aspect-num">${r.akurasiPersen}% (${r.totalSalah} slh)</span>
-                <span class="badge ${badgeClassForCategory(p.tianker.kategori)}">${escapeHtml(p.tianker.kategori)}</span>
+            <td class="col-desktop-only">
+              <div class="metric-cell" title="${escapeHtml(p.tianker.kategori)} (${r.totalSalah} salah)">
+                <span class="metric-primary">${r.akurasiPersen}%</span>
+                <span class="status-inline">
+                  <span class="s-dot ${dotClassForCategory(p.tianker.kategori)}"></span>
+                  <span>${escapeHtml(shortCategoryLabel(p.tianker.kategori))}</span>
+                </span>
               </div>
             </td>
-            <td>
-              <div class="aspect-cell">
-                <span class="aspect-num">R:${p.janker.rentang} • SD:${p.janker.standarDeviasi}</span>
-                <span class="badge ${badgeClassForCategory(p.janker.kategori)}">${escapeHtml(p.janker.kategori)}</span>
+            <td class="col-desktop-only">
+              <div class="metric-cell" title="Rentang ${p.janker.rentang} (Min ${p.janker.min}–Max ${p.janker.max})">
+                <span class="metric-primary">SD ${p.janker.standarDeviasi}</span>
+                <span class="status-inline">
+                  <span class="s-dot ${dotClassForCategory(p.janker.kategori)}"></span>
+                  <span>${escapeHtml(shortCategoryLabel(p.janker.kategori))}</span>
+                </span>
               </div>
             </td>
-            <td>
-              <div class="aspect-cell">
-                <span class="aspect-num">${escapeHtml(p.hanker.arah)} (${p.hanker.perubahanTren >= 0 ? "+" : ""}${p.hanker.perubahanTren})</span>
-                <span class="badge ${badgeClassForCategory(p.hanker.kategori)}">${escapeHtml(p.hanker.kategori)}</span>
+            <td class="col-desktop-only">
+              <div class="metric-cell" title="${escapeHtml(p.hanker.arah)} • ${escapeHtml(p.hanker.kategori)}">
+                <span class="metric-primary">${trenVal}</span>
+                <span class="status-inline">
+                  <span class="s-dot ${dotClassForCategory(p.hanker.kategori)}"></span>
+                  <span>${escapeHtml(shortCategoryLabel(p.hanker.kategori))}</span>
+                </span>
               </div>
             </td>
-            <td>
-              <div class="aspect-cell">
-                <span class="aspect-num">Awal: ${p.adaptasi.rataAwal}</span>
-                <span class="badge ${badgeClassForCategory(p.adaptasi.tipeKurva)}">${escapeHtml(p.adaptasi.tipeKurva)}</span>
+            <td class="col-desktop-only">
+              <div class="metric-cell" title="${escapeHtml(p.adaptasi.tipeKurva)} (Rata Awal: ${p.adaptasi.rataAwal})">
+                <span class="metric-primary">${p.adaptasi.rataAwal} <span class="metric-unit">awal</span></span>
+                <span class="status-inline">
+                  <span class="s-dot ${dotClassForCategory(p.adaptasi.tipeKurva)}"></span>
+                  <span>${escapeHtml(shortCategoryLabel(p.adaptasi.tipeKurva))}</span>
+                </span>
               </div>
             </td>
             <td>
               <div class="row-actions">
                 <button type="button" class="btn btn-secondary btn-sm" data-view-id="${escapeHtml(r.id)}">
-                  Grafik &amp; Profil
+                  Profil
                 </button>
-                <button type="button" class="btn btn-danger btn-sm" data-delete-id="${escapeHtml(r.id)}" title="Hapus peserta ini">
-                  Hapus
+                <button type="button" class="btn-icon-del" data-delete-id="${escapeHtml(r.id)}" title="Hapus peserta ini" aria-label="Hapus peserta">
+                  ${trashIconSvg}
                 </button>
               </div>
             </td>
@@ -1939,7 +2320,7 @@
     searchNama.addEventListener("input", renderResultsTable);
 
     // =========================================================
-    // 5. MODAL PROFIL, GRAFIK KURVA SVG, & CETAK PDF
+    // 5. MODAL PROFIL, GRAFIK KURVA SVG, & CETAK PDF 1 LEMBAR
     // =========================================================
     function buildKraepelinSVG(item) {
       const list = item.sesiDetail || [];
@@ -1954,18 +2335,17 @@
       const yMax = Math.max(soalMax, dataMax, 5);
 
       const width = 760;
-      const height = 240;
-      const padL = 42;
-      const padR = 24;
-      const padT = 22;
-      const padB = 34;
+      const height = 215;
+      const padL = 38;
+      const padR = 20;
+      const padT = 18;
+      const padB = 30;
       const plotW = width - padL - padR;
       const plotH = height - padT - padB;
 
       const xFor = (idx) => (n === 1 ? padL + plotW / 2 : padL + (idx / (n - 1)) * plotW);
       const yFor = (val) => padT + plotH - (Math.max(0, Math.min(yMax, val)) / yMax) * plotH;
 
-      // Grid horizontal (4 garis)
       const gridTicks = 4;
       let gridHtml = "";
       for (let g = 0; g <= gridTicks; g++) {
@@ -1973,20 +2353,17 @@
         const y = yFor(val);
         gridHtml += `
           <line class="svg-grid-line" x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
-          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#94a3b8" font-family="ui-monospace, monospace">${val}</text>
+          <text x="${padL - 8}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="#94a3b8" font-family="ui-monospace, monospace">${val}</text>
         `;
       }
 
-      // Titik & Kurva utama
       const pts = values.map((v, i) => ({ x: xFor(i), y: yFor(v), v, sesi: list[i].sesi || i + 1, salah: list[i].salah || 0 }));
       const polylineStr = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
       const areaStr = `${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ${polylineStr} ${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}`;
 
-      // Garis Rata-Rata (Panker)
       const meanYVal = item.penilaian.panker?.nilai || (values.reduce((a, b) => a + b, 0) / n);
       const yAvg = yFor(meanYVal);
 
-      // Garis Regresi Tren (Hanker)
       let trendHtml = "";
       if (n >= 2) {
         const slope = Number(item.penilaian.hanker?.slope || 0);
@@ -1995,25 +2372,23 @@
         const yStartVal = intercept + slope * 1;
         const yEndVal = intercept + slope * n;
         trendHtml = `
-          <line class="svg-trend" x1="${xFor(0).toFixed(1)}" y1="${yFor(yStartVal).toFixed(1)}" x2="${xFor(n - 1).toFixed(1)}" y2="${yFor(yEndVal).toFixed(1)}" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.88" />
+          <line class="svg-trend" x1="${xFor(0).toFixed(1)}" y1="${yFor(yStartVal).toFixed(1)}" x2="${xFor(n - 1).toFixed(1)}" y2="${yFor(yEndVal).toFixed(1)}" stroke="#fbbf24" stroke-width="2" stroke-opacity="0.9" />
         `;
       }
 
-      // Label X-Axis (adaptif agar tidak bertumpuk saat 50 kolom)
       const stepLabel = n <= 15 ? 1 : n <= 30 ? 2 : 5;
       let xLabelsHtml = "";
       pts.forEach((p, idx) => {
         const isEdge = idx === 0 || idx === n - 1;
         if (isEdge || p.sesi % stepLabel === 0) {
-          xLabelsHtml += `<text x="${p.x.toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="10" fill="#94a3b8" font-family="ui-monospace, monospace">K${p.sesi}</text>`;
+          xLabelsHtml += `<text x="${p.x.toFixed(1)}" y="${height - 8}" text-anchor="middle" font-size="9.5" fill="#94a3b8" font-family="ui-monospace, monospace">K${p.sesi}</text>`;
         }
       });
 
-      // Titik data (+ angka di atas titik bila jumlah kolom <= 15)
-      const dotRadius = n <= 20 ? 4.2 : 2.8;
+      const dotRadius = n <= 20 ? 4 : 2.6;
       const dotsHtml = pts.map((p) => {
         const labelVal = n <= 15
-          ? `<text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc" font-family="ui-monospace, monospace">${p.v}</text>`
+          ? `<text x="${p.x.toFixed(1)}" y="${(p.y - 7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f8fafc" font-family="ui-monospace, monospace">${p.v}</text>`
           : "";
         return `
           <circle class="svg-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${dotRadius}" fill="#38bdf8" stroke="#081226" stroke-width="1.5">
@@ -2029,7 +2404,7 @@
           <polygon class="svg-area" points="${areaStr}" fill="rgba(56,189,248,0.12)" />
           <line class="svg-avg" x1="${padL}" y1="${yAvg.toFixed(1)}" x2="${width - padR}" y2="${yAvg.toFixed(1)}" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" />
           ${trendHtml}
-          <polyline class="svg-curve" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${polylineStr}" />
+          <polyline class="svg-curve" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${polylineStr}" />
           ${dotsHtml}
           ${xLabelsHtml}
         </svg>
@@ -2057,47 +2432,55 @@
 
       document.getElementById("profAspectsGrid").innerHTML = `
         <div class="aspect-card">
-          <span class="ac-title">1. Panker (Kecepatan)</span>
-          <span class="ac-main">${p.panker.nilai} <small style="font-size:11px;font-weight:600;color:var(--text-muted)">${escapeHtml(p.panker.satuan || "bnr/kol")}</small></span>
+          <span class="ac-title">1. Panker</span>
+          <span class="ac-main">${p.panker.nilai} <small style="font-size:10px;font-weight:600;color:var(--text-muted)">/kol</small></span>
           <span class="badge ${badgeClassForCategory(p.panker.kategori)}">${escapeHtml(p.panker.kategori)}</span>
-          <span class="ac-sub">Rata-rata capaian benar per kolom kerja.</span>
+          <span class="ac-sub">Kecepatan rata-rata benar per kolom.</span>
         </div>
         <div class="aspect-card">
-          <span class="ac-title">2. Tianker (Ketelitian)</span>
+          <span class="ac-title">2. Tianker</span>
           <span class="ac-main">${item.akurasiPersen}%</span>
           <span class="badge ${badgeClassForCategory(p.tianker.kategori)}">${escapeHtml(p.tianker.kategori)}</span>
-          <span class="ac-sub">Total salah: ${item.totalSalah} dari ${item.totalBenar + item.totalSalah} soal dijawab.</span>
+          <span class="ac-sub">Salah: ${item.totalSalah} dari ${item.totalBenar + item.totalSalah} dijawab.</span>
         </div>
         <div class="aspect-card">
-          <span class="ac-title">3. Janker (Keajegan)</span>
+          <span class="ac-title">3. Janker</span>
           <span class="ac-main">SD ${p.janker.standarDeviasi}</span>
           <span class="badge ${badgeClassForCategory(p.janker.kategori)}">${escapeHtml(p.janker.kategori)}</span>
-          <span class="ac-sub">Rentang ${p.janker.rentang} (Min ${p.janker.min} – Max ${p.janker.max}).</span>
+          <span class="ac-sub">Rentang ${p.janker.rentang} (Min ${p.janker.min}–Max ${p.janker.max}).</span>
         </div>
         <div class="aspect-card">
-          <span class="ac-title">4. Hanker (Ketahanan)</span>
+          <span class="ac-title">4. Hanker</span>
           <span class="ac-main">${p.hanker.perubahanTren >= 0 ? "+" : ""}${p.hanker.perubahanTren}</span>
           <span class="badge ${badgeClassForCategory(p.hanker.kategori)}">${escapeHtml(p.hanker.kategori)}</span>
-          <span class="ac-sub">Arah: ${escapeHtml(p.hanker.arah)} (Slope ${p.hanker.slope}).</span>
+          <span class="ac-sub">${escapeHtml(p.hanker.arah)} (Slope ${p.hanker.slope}).</span>
         </div>
         <div class="aspect-card">
-          <span class="ac-title">5. Adaptasi (Kurva)</span>
+          <span class="ac-title">5. Adaptasi</span>
           <span class="ac-main">Awal ${p.adaptasi.rataAwal}</span>
           <span class="badge ${badgeClassForCategory(p.adaptasi.tipeKurva)}">${escapeHtml(p.adaptasi.tipeKurva)}</span>
-          <span class="ac-sub">Selisih fase awal vs rata total: ${p.adaptasi.selisih >= 0 ? "+" : ""}${p.adaptasi.selisih}.</span>
+          <span class="ac-sub">Selisih fase awal vs total: ${p.adaptasi.selisih >= 0 ? "+" : ""}${p.adaptasi.selisih}.</span>
         </div>
       `;
 
-      document.getElementById("profSessionChips").innerHTML = (item.sesiDetail || []).map((s, idx) => `
-        <div class="session-chip">
-          <span class="sc-k">Kolom ${s.sesi || idx + 1}</span>
-          <div class="sc-v">
-            <span class="sp-g">B:${s.benar || 0}</span>
-            <span class="sp-r">S:${s.salah || 0}</span>
-            <span class="sp-a">K:${s.tidakDijawab || 0}</span>
+      const sessionContainer = document.getElementById("profSessionChips");
+      const sessions = item.sesiDetail || [];
+      const isMany = sessions.length > 15;
+      sessionContainer.classList.toggle("many-cols", isMany);
+
+      sessionContainer.innerHTML = sessions.map((s, idx) => {
+        const kNum = s.sesi || idx + 1;
+        return `
+          <div class="session-chip">
+            <span class="sc-k">${isMany ? "K" + kNum : "Kolom " + kNum}</span>
+            <div class="sc-v">
+              <span class="c-g">${isMany ? "" : "B:"}${s.benar || 0}</span>
+              <span class="c-r">${isMany ? "" : "S:"}${s.salah || 0}</span>
+              <span class="c-a">${isMany ? "" : "K:"}${s.tidakDijawab || 0}</span>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       modalProfile.classList.add("open");
     }
@@ -2188,8 +2571,8 @@
         const p = r.penilaian;
         return {
           "No": idx + 1,
-          "Nama Lengkap": r.nama,
           "Token": r.token,
+          "Nama Lengkap": r.nama,
           "Waktu Selesai": r.waktuSelesai,
           "Total Benar": r.totalBenar,
           "Total Salah": r.totalSalah,
@@ -2217,8 +2600,8 @@
       data.forEach((r) => {
         (r.sesiDetail || []).forEach((s, i) => {
           detailRows.push({
-            "Nama Lengkap": r.nama,
             "Token": r.token,
+            "Nama Lengkap": r.nama,
             "Waktu Selesai": r.waktuSelesai,
             "Kolom": s.sesi || i + 1,
             "Benar": s.benar || 0,
@@ -2241,7 +2624,6 @@
         XLSX.writeFile(wb, `${baseName}.xlsx`);
         showToast(`Berhasil mengunduh ${baseName}.xlsx`);
       } else {
-        // Fallback CSV (mode offline tanpa internet)
         const headers = Object.keys(rekapRows[0]);
         const csvLines = [
           headers.join(","),
@@ -2328,7 +2710,6 @@
       handleResultsSnapshot(data || {});
     });
 
-    // Perbarui tampilan sisa waktu aktif token setiap 30 detik
     setInterval(renderTokens, 30000);
   </script>
 </body>
