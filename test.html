@@ -22,14 +22,20 @@
       --red: #f87171;
       --paper-bg: #e6ecf2;
       --paper-active-col: #eef3f8;
-      --row-h: 42px;
+      --row-h: 40px;
       --visible-rows: 6;
       --visible-cols: 5;
     }
 
-    @media (max-height: 700px) {
+    @media (max-height: 740px) {
       :root {
         --row-h: 35px;
+      }
+    }
+
+    @media (max-height: 650px) {
+      :root {
+        --row-h: 32px;
       }
     }
 
@@ -59,14 +65,14 @@
     }
 
     /* =====================================================
-       TOPBAR CORPORATE (LOGO + NAMA + TOKEN)
+       TOPBAR CORPORATE (LOGO + NAMA + COLLAPSIBLE '<' + BACK)
        ===================================================== */
     .topbar {
       flex-shrink: 0;
-      background: rgba(4, 8, 18, 0.85);
+      background: rgba(4, 8, 18, 0.86);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 9px 14px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -81,8 +87,8 @@
     }
 
     .logo-wrap {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
       border-radius: 50%;
       background: #ffffff;
@@ -104,7 +110,7 @@
 
     .logo-fallback {
       display: none;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       color: #0a1428;
     }
@@ -117,7 +123,7 @@
     }
 
     .user-name {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text-white);
       white-space: nowrap;
@@ -127,10 +133,39 @@
     }
 
     .user-meta {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--sky-light);
       font-weight: 600;
       letter-spacing: 0.3px;
+    }
+
+    /* Topbar Kanan Collapsible */
+    .topbar-right {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-collapsible {
+      display: flex;
+      align-items: center;
+    }
+
+    .top-drawer {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      max-width: 0;
+      opacity: 0;
+      margin-right: 0;
+      transition: max-width 0.24s ease, opacity 0.2s ease, margin-right 0.24s ease;
+    }
+
+    .top-collapsible.open .top-drawer {
+      max-width: 140px;
+      opacity: 1;
+      margin-right: 6px;
     }
 
     .status-pill {
@@ -140,9 +175,10 @@
       gap: 6px;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       border: 1px solid transparent;
+      white-space: nowrap;
     }
 
     .status-dot {
@@ -164,6 +200,44 @@
       border-color: rgba(251, 191, 36, 0.35);
     }
 
+    .top-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .top-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: var(--text-white);
+      border-color: rgba(148, 163, 184, 0.38);
+    }
+
+    .top-icon-btn svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .chevron-icon {
+      transition: transform 0.22s ease;
+    }
+
+    .top-collapsible.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .top-back-btn.hidden {
+      display: none;
+    }
+
     /* =====================================================
        MAIN CONTAINER (FIT PORTRAIT 100DVH)
        ===================================================== */
@@ -173,7 +247,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 10px 12px;
     }
 
     .screen {
@@ -183,7 +257,7 @@
       background: linear-gradient(165deg, rgba(16, 30, 58, 0.96) 0%, rgba(8, 15, 31, 0.98) 100%);
       border: 1px solid rgba(56, 189, 248, 0.2);
       border-radius: 18px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       box-shadow:
         0 24px 50px -12px rgba(0, 0, 0, 0.72),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -196,23 +270,27 @@
       flex-direction: column;
     }
 
-    /* Layar tes: kunci fit 1 layar tanpa scroll */
+    /* Layar tes: kunci fit 1 layar tanpa scroll + ruang aman bawah utk bubble Netlify */
     #screenTest.active {
       height: 100%;
-      max-height: 690px;
+      max-height: 700px;
       overflow: hidden;
-      padding: 14px 12px 12px;
+      padding: 12px 12px 26px;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* Layar countdown bioskop: tengah penuh */
+    /* Layar countdown bioskop: card vertikal luas & lega */
     #screenCountdown.active {
+      height: 100%;
+      max-height: 620px;
+      min-height: min(460px, 78dvh);
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 34px 20px;
-      gap: 20px;
+      padding: 36px 24px;
+      gap: 28px;
+      overflow: hidden;
     }
 
     /* BUTTONS */
@@ -256,57 +334,43 @@
     }
 
     /* =====================================================
-       SCREEN 1: BRIEFING EKSEKUTIF (3 POIN + CONTOH VERTIKAL)
+       SCREEN 1: BRIEFING EKSEKUTIF (FIT 1 LAYAR HP TANPA SCROLL)
        ===================================================== */
     .intro-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 14px;
-    }
-
-    .hero-logo-ring {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 3px;
-      margin-bottom: 10px;
-      box-shadow:
-        0 0 0 3px rgba(14, 165, 233, 0.22),
-        0 0 28px rgba(56, 189, 248, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      margin-bottom: 12px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
     .corp-tag {
       display: inline-block;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--sky-light);
       background: rgba(14, 165, 233, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 4px 11px;
+      padding: 3.5px 11px;
       border-radius: 999px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     .intro-title {
-      font-size: 19.5px;
+      font-size: 18.5px;
       font-weight: 800;
       color: var(--text-white);
       line-height: 1.25;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .intro-lead {
-      font-size: 12.8px;
-      line-height: 1.5;
+      font-size: 12.4px;
+      line-height: 1.45;
       color: #cbd5e1;
       max-width: 360px;
     }
@@ -320,44 +384,44 @@
       background: rgba(4, 9, 20, 0.62);
       border: 1px solid var(--border-subtle);
       border-radius: 13px;
-      padding: 13px 14px;
-      margin-bottom: 13px;
+      padding: 12px 13px;
+      margin-bottom: 11px;
     }
 
     .guide-heading {
-      font-size: 10.5px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--sky-light);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .guide-steps {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .guide-steps li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      font-size: 12.6px;
-      line-height: 1.48;
+      gap: 9px;
+      font-size: 12.2px;
+      line-height: 1.45;
       color: #cbd5e1;
     }
 
     .step-num {
       flex-shrink: 0;
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: rgba(14, 165, 233, 0.18);
       border: 1px solid rgba(56, 189, 248, 0.45);
       color: var(--sky-light);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -369,16 +433,15 @@
       color: var(--text-white);
     }
 
-    /* Ilustrasi Contoh Penjumlahan Vertikal */
     .example-visual {
-      margin-top: 8px;
+      margin-top: 7px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       background: rgba(14, 165, 233, 0.08);
       border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 10px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       width: fit-content;
     }
 
@@ -387,25 +450,25 @@
       flex-direction: column;
       align-items: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       line-height: 1.15;
       color: var(--text-white);
       background: rgba(230, 236, 242, 0.12);
       border: 1px dashed rgba(148, 163, 184, 0.35);
       border-radius: 7px;
-      padding: 4px 10px;
+      padding: 3px 9px;
     }
 
     .ex-calc {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .ex-sum {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #cbd5e1;
     }
@@ -418,55 +481,55 @@
 
     .ex-unit {
       color: var(--sky-light);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
     }
 
     .ex-badge {
       display: inline-block;
       width: fit-content;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       color: #030916;
       background: var(--sky-light);
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       letter-spacing: 0.2px;
     }
 
     .readiness-note {
-      font-size: 11.8px;
+      font-size: 11.4px;
       color: var(--text-muted);
       text-align: center;
-      line-height: 1.45;
-      margin-bottom: 13px;
+      line-height: 1.4;
+      margin-bottom: 12px;
     }
 
     /* =====================================================
-       SCREEN 2: RUANG TUNGGU SERENTAK (SELARAS LAYAR PROYEKTOR)
+       SCREEN 2: RUANG TUNGGU SERENTAK (FIT 1 LAYAR HP)
        ===================================================== */
     .wait-hero {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .wait-pulse-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.6px;
       text-transform: uppercase;
       color: var(--sky-light);
       background: rgba(14, 165, 233, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.36);
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .live-dot {
@@ -485,16 +548,16 @@
     }
 
     .wait-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: var(--text-white);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .wait-sub {
-      font-size: 12.8px;
+      font-size: 12.4px;
       color: #cbd5e1;
-      line-height: 1.5;
+      line-height: 1.45;
       max-width: 350px;
     }
 
@@ -503,11 +566,11 @@
       background: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(251, 191, 36, 0.36);
       color: #fde68a;
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.45;
-      margin-bottom: 13px;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11.8px;
+      line-height: 1.4;
+      margin-bottom: 11px;
       text-align: center;
       font-weight: 600;
     }
@@ -523,16 +586,16 @@
       background: rgba(4, 9, 20, 0.62);
       border: 1px solid var(--border-subtle);
       border-radius: 13px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
+      padding: 12px 13px;
+      margin-bottom: 12px;
     }
 
     .wait-item {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 12.4px;
-      line-height: 1.42;
+      font-size: 12px;
+      line-height: 1.4;
       color: #cbd5e1;
     }
 
@@ -558,7 +621,7 @@
     .wait-item strong {
       color: var(--text-white);
       display: block;
-      font-size: 12.6px;
+      font-size: 12.3px;
     }
 
     .wait-footer-box {
@@ -572,40 +635,41 @@
       background: rgba(14, 165, 233, 0.08);
       border: 1px dashed rgba(56, 189, 248, 0.34);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       text-align: center;
     }
 
     /* =====================================================
-       SCREEN 3: COUNTDOWN BIOSKOP (5, 4, 3, 2, 1, 0)
+       SCREEN 3: COUNTDOWN BIOSKOP (CARD VERTIKAL LEGA & GAGAH)
        ===================================================== */
     .cinema-kicker {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
-      letter-spacing: 3px;
+      letter-spacing: 3.2px;
       text-transform: uppercase;
       color: var(--sky-light);
     }
 
     .cinema-circle {
       position: relative;
-      width: 205px;
-      height: 205px;
+      width: clamp(220px, 56vw, 260px);
+      height: clamp(220px, 56vw, 260px);
       border-radius: 50%;
       background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, rgba(4, 10, 22, 0.88) 72%);
-      border: 3px solid rgba(56, 189, 248, 0.48);
+      border: 3px solid rgba(56, 189, 248, 0.5);
       box-shadow:
-        0 0 0 12px rgba(14, 165, 233, 0.07),
-        0 0 60px rgba(14, 165, 233, 0.35);
+        0 0 0 14px rgba(14, 165, 233, 0.07),
+        0 0 65px rgba(14, 165, 233, 0.36);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .cinema-circle::before {
       content: "";
       position: absolute;
-      inset: 12px;
+      inset: 14px;
       border-radius: 50%;
       border: 1.5px dashed rgba(56, 189, 248, 0.35);
     }
@@ -613,7 +677,7 @@
     .cinema-circle::after {
       content: "";
       position: absolute;
-      inset: -10px;
+      inset: -12px;
       border-radius: 50%;
       border: 2px solid rgba(56, 189, 248, 0.55);
       opacity: 0;
@@ -631,32 +695,34 @@
 
     .cinema-number {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 112px;
+      font-size: clamp(118px, 30vw, 144px);
       font-weight: 900;
       line-height: 1;
       color: var(--text-white);
-      text-shadow: 0 0 36px rgba(56, 189, 248, 0.65);
+      text-shadow: 0 0 38px rgba(56, 189, 248, 0.65);
     }
 
     .cinema-number.pop {
-      animation: cinemaPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cinemaPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .cinema-number.is-zero {
       color: var(--green);
-      text-shadow: 0 0 42px rgba(52, 211, 153, 0.72);
+      text-shadow: 0 0 44px rgba(52, 211, 153, 0.72);
     }
 
     @keyframes cinemaPop {
-      0%   { transform: scale(1.42); opacity: 0.25; }
+      0%   { transform: scale(1.38); opacity: 0.25; }
       65%  { transform: scale(0.96); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     .cinema-sub {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       color: #cbd5e1;
+      max-width: 290px;
+      line-height: 1.45;
     }
 
     /* =====================================================
@@ -664,7 +730,7 @@
        ===================================================== */
     .countdown-wrap {
       flex-shrink: 0;
-      padding: 2px 0;
+      padding: 1px 0;
     }
 
     .timer-track {
@@ -702,21 +768,16 @@
       background: var(--paper-bg);
       border: 1.5px solid rgba(148, 163, 184, 0.35);
       border-radius: 14px;
-      padding: 8px 4px;
+      padding: 7px 4px;
       overflow: hidden;
       user-select: none;
       box-shadow:
         inset 0 2px 8px rgba(15, 23, 42, 0.12),
         0 10px 24px -10px rgba(0, 0, 0, 0.65);
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    /* Sinyal visual halus saat auto-switch kolom (jeda 0,3 dtk) */
     .paper-stage.col-switching {
       border-color: rgba(56, 189, 248, 0.85);
-      box-shadow:
-        inset 0 2px 8px rgba(15, 23, 42, 0.12),
-        0 0 22px rgba(56, 189, 248, 0.38);
     }
 
     .paper-viewport {
@@ -726,7 +787,6 @@
       overflow: hidden;
     }
 
-    /* Garis panduan horizontal netral tipis */
     .row-guide {
       position: absolute;
       top: 0;
@@ -738,46 +798,42 @@
       pointer-events: none;
       z-index: 3;
       will-change: transform;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .row-guide.no-anim {
       transition: none;
     }
 
-    /* Lapisan gerak vertikal seluruh kolom secara serentak */
     .sheet-y {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       will-change: transform;
-      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .sheet-y.no-anim {
       transition: none;
     }
 
-    /* Lapisan gerak horizontal seluruh kolom secara serentak */
     .sheet-x {
       display: flex;
       width: 100%;
       will-change: transform;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .sheet-x.no-anim {
       transition: none;
     }
 
-    /* Satu Kolom Angka */
     .kraepelin-col {
       flex: 0 0 calc(100% / var(--visible-cols));
       display: flex;
       flex-direction: column;
       border-right: 1px solid rgba(15, 23, 42, 0.06);
-      transition: opacity 0.22s ease, background-color 0.22s ease;
     }
 
     .kraepelin-col:last-child {
@@ -797,7 +853,6 @@
       background: var(--paper-active-col);
     }
 
-    /* Setiap baris tepat 1 angka */
     .digit-row {
       position: relative;
       height: var(--row-h);
@@ -811,21 +866,18 @@
 
     .digit-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 500;
       color: #475569;
       transform: translateX(-6px);
-      transition: transform 0.12s ease, color 0.12s ease;
     }
 
-    /* Fokus 2 angka aktif: dicetak lebih tebal + zoom halus */
     .kraepelin-col.is-current .digit-row.is-active .digit-num {
       font-weight: 900;
       color: #020617;
-      transform: translateX(-6px) scale(1.24);
+      transform: translateX(-6px) scale(1.22);
     }
 
-    /* Mode seragam murni (jika HIGHLIGHT_ACTIVE_PAIR = false) */
     .paper-stage.pure-mode .digit-num {
       color: #0f172a;
       font-weight: 600;
@@ -835,7 +887,6 @@
       transform: translateX(-6px);
     }
 
-    /* Angka jawaban peserta tercetak kecil di sela kanan antara 2 angka */
     .ans-mark {
       position: absolute;
       top: 100%;
@@ -875,19 +926,12 @@
     }
 
     .good-thumb {
-      font-size: 46px;
+      font-size: 44px;
       line-height: 1;
-      animation: popIn 0.22s ease-out;
-    }
-
-    @keyframes popIn {
-      0%   { transform: scale(0.5); opacity: 0; }
-      80%  { transform: scale(1.1); opacity: 1; }
-      100% { transform: scale(1); }
     }
 
     .good-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       color: var(--sky-light);
       letter-spacing: 0.4px;
@@ -901,7 +945,7 @@
 
     .good-countdown {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 800;
       color: var(--text-white);
       background: rgba(14, 165, 233, 0.14);
@@ -909,66 +953,52 @@
       border-radius: 12px;
       padding: 4px 20px;
       margin-top: 4px;
-      box-shadow: 0 0 18px rgba(14, 165, 233, 0.22);
     }
 
     /* =====================================================
-       ON-SCREEN NUMPAD (DARK NAVY CORPORATE + INPUT GUARD)
+       ON-SCREEN NUMPAD (NAIK AMAN DARI NETLIFY + NOL ANIMASI LAG)
        ===================================================== */
     .numpad-wrap {
       flex: 1;
       min-height: 0;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: center;
+      padding-bottom: 18px;
     }
 
     .numpad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 7px;
       user-select: none;
       touch-action: manipulation;
-      transition: opacity 0.12s ease;
     }
 
-    /* Redup halus selama 0,3 detik saat perpindahan kolom */
+    /* Redup singkat selama 0,3 detik saat perpindahan kolom */
     .numpad.is-transitioning {
-      opacity: 0.45;
+      opacity: 0.48;
       pointer-events: none;
     }
 
+    /* Tanpa transition / hover / active animation -> respon jari 0ms */
     .num-btn {
-      height: clamp(46px, 7.4dvh, 56px);
+      height: clamp(44px, 7dvh, 54px);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 22px;
       font-weight: 800;
-      background: linear-gradient(180deg, #162849 0%, #0d1a33 100%);
+      background: #122240;
       color: var(--text-white);
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      border: 1px solid rgba(148, 163, 184, 0.26);
       border-radius: 11px;
       cursor: pointer;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      transition: background 0.08s, border-color 0.08s, transform 0.06s, color 0.08s;
       touch-action: manipulation;
-    }
-
-    .num-btn:hover:not(:disabled) {
-      border-color: rgba(56, 189, 248, 0.55);
-      background: linear-gradient(180deg, #1b3159 0%, #10203e 100%);
-    }
-
-    .num-btn:active:not(:disabled),
-    .num-btn.pressed {
-      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-      color: #030916;
-      border-color: #38bdf8;
-      transform: scale(0.96);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.55);
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .num-btn:disabled {
-      opacity: 0.32;
+      opacity: 0.34;
       cursor: not-allowed;
     }
 
@@ -980,43 +1010,44 @@
       text-align: center;
       font-size: 11px;
       color: #64748b;
-      margin-top: 7px;
+      margin-top: 8px;
       letter-spacing: 0.2px;
     }
 
     /* =====================================================
-       SCREEN 5: SELESAI (CORPORATE DARK)
+       SCREEN 5: SELESAI (TANPA SKOR — MENJAGA PERCAYA DIRI)
        ===================================================== */
     .finish-hero {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .finish-badge {
-      width: 58px;
-      height: 58px;
-      margin: 0 auto 12px;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
       border-radius: 50%;
-      background: rgba(14, 165, 233, 0.14);
-      border: 2px solid rgba(56, 189, 248, 0.5);
-      color: var(--sky-light);
+      background: rgba(16, 185, 129, 0.14);
+      border: 2px solid rgba(52, 211, 153, 0.5);
+      color: var(--green);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
-      box-shadow: 0 0 24px rgba(14, 165, 233, 0.25);
+      font-size: 30px;
+      box-shadow: 0 0 26px rgba(52, 211, 153, 0.24);
     }
 
     .finish-title {
       font-size: 21px;
       font-weight: 800;
       color: var(--text-white);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .finish-sub {
       font-size: 13px;
-      color: #94a3b8;
+      color: var(--sky-light);
+      font-weight: 600;
     }
 
     .save-status {
@@ -1024,7 +1055,7 @@
       font-size: 12.5px;
       padding: 10px 12px;
       border-radius: 10px;
-      margin: 14px 0 16px;
+      margin: 14px 0;
       font-weight: 600;
       border: 1px solid transparent;
     }
@@ -1047,42 +1078,52 @@
       border-color: rgba(248, 113, 113, 0.35);
     }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    .finish-message-box {
+      background: rgba(4, 9, 20, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: #cbd5e1;
       margin-bottom: 18px;
     }
 
-    .summary-card {
-      background: rgba(4, 9, 20, 0.65);
-      border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 12px 6px;
-      text-align: center;
+    .finish-message-box strong {
+      color: var(--text-white);
     }
 
-    .summary-card .num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 24px;
-      font-weight: 800;
+    @media (max-height: 670px) {
+      .screen {
+        padding: 14px 14px;
+      }
+      .intro-hero {
+        margin-bottom: 9px;
+        padding-bottom: 8px;
+      }
+      .intro-title {
+        font-size: 17px;
+      }
+      .guide-card {
+        padding: 10px 11px;
+        margin-bottom: 9px;
+      }
+      .guide-steps {
+        gap: 7px;
+      }
+      .guide-steps li {
+        font-size: 11.8px;
+      }
+      .readiness-note {
+        margin-bottom: 9px;
+      }
     }
-
-    .summary-card .lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-top: 3px;
-    }
-
-    .c-green { color: var(--green); }
-    .c-red   { color: var(--red); }
-    .c-amber { color: var(--amber); }
   </style>
 </head>
 <body>
 
-  <!-- TOPBAR: LOGO POJOK KIRI ATAS + NAMA + TOKEN -->
+  <!-- TOPBAR: LOGO KIRI + COLLAPSIBLE '<' + IKON KEMBALI KANAN -->
   <header class="topbar">
     <div class="brand-user">
       <div class="logo-wrap">
@@ -1099,32 +1140,56 @@
         <span id="displayToken" class="user-meta">Token : ----</span>
       </div>
     </div>
-    <span id="modeBadge" class="status-pill pill-offline">
-      <span class="status-dot"></span>
-      <span id="modeText">Memuat</span>
-    </span>
+
+    <div class="topbar-right">
+      <div id="topCollapsible" class="top-collapsible">
+        <div class="top-drawer">
+          <span id="modeBadge" class="status-pill pill-offline">
+            <span class="status-dot"></span>
+            <span id="modeText">Memuat</span>
+          </span>
+        </div>
+        <button
+          type="button"
+          id="btnToggleDrawer"
+          class="top-icon-btn"
+          title="Tampilkan status layanan"
+          aria-expanded="false"
+          aria-label="Buka atau tutup status layanan"
+        >
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="btnTopBack"
+        class="top-icon-btn top-back-btn"
+        title="Kembali ke halaman login"
+        aria-label="Kembali ke halaman login"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <main class="main-wrap">
 
     <!-- =====================================================
-         SCREEN 1: BRIEFING AWAL (3 POIN + CONTOH VERTIKAL)
+         SCREEN 1: BRIEFING AWAL (FIT 1 LAYAR HP, TANPA LOGO DOBEL)
          ===================================================== -->
     <section id="screenIntro" class="screen active">
       <div class="intro-hero">
-        <div class="hero-logo-ring">
-          <img
-            src="LOGO KI BULAT.ico"
-            alt="Kinenta"
-            class="logo-img"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <span class="logo-fallback" style="font-size: 24px;">K</span>
-        </div>
         <span class="corp-tag">Kinenta Recruitment Assessment</span>
         <h1 class="intro-title">Tes Ketelitian &amp; Konsentrasi Kerja</h1>
         <p class="intro-lead">
-          Selamat datang, <strong id="introUserName">Peserta</strong>. Asesmen ini dirancang untuk mengukur kecepatan, ketelitian, serta kestabilan fokus Anda secara objektif.
+          Selamat datang, <strong id="introUserName">Peserta</strong>. Asesmen ini mengukur kecepatan, ketelitian, serta kestabilan fokus Anda secara objektif.
         </p>
       </div>
 
@@ -1163,11 +1228,10 @@
       </p>
 
       <button id="btnStartTest" class="btn btn-primary">Mulai Asesmen Sekarang</button>
-      <button id="btnBackLogin" class="btn btn-ghost">Kembali ke Halaman Login</button>
     </section>
 
     <!-- =====================================================
-         SCREEN 2: RUANG TUNGGU SERENTAK (SELARAS LAYAR PROYEKTOR)
+         SCREEN 2: RUANG TUNGGU SERENTAK (FIT 1 LAYAR HP)
          ===================================================== -->
     <section id="screenWaiting" class="screen">
       <div class="wait-hero">
@@ -1177,7 +1241,7 @@
         </span>
         <h2 class="wait-title">Bersiap Memulai Asesmen</h2>
         <p class="wait-sub">
-          Anda telah terhubung dengan sesi tes. Layar ini akan otomatis memulai hitungan mundur begitu tim HR-Recruitment menekan tombol <strong>Mulai</strong>.
+          Anda telah terhubung dengan sesi tes. Layar ini otomatis memulai hitungan mundur begitu tim HR-Recruitment menekan tombol <strong>Mulai</strong>.
         </p>
       </div>
 
@@ -1235,12 +1299,10 @@
       <button id="btnWaitStartMandiri" class="btn btn-primary" style="display: none; margin-top: 12px;">
         Mode Mandiri Aktif — Mulai Sekarang
       </button>
-
-      <button id="btnLeaveWaiting" class="btn btn-ghost">Kembali ke Halaman Login</button>
     </section>
 
     <!-- =====================================================
-         SCREEN 3: COUNTDOWN BIOSKOP (5, 4, 3, 2, 1, 0)
+         SCREEN 3: COUNTDOWN BIOSKOP (5, 4, 3, 2, 1, 0 — LEGA)
          ===================================================== -->
     <section id="screenCountdown" class="screen">
       <div class="cinema-kicker">Bersiap — Tes Dimulai Dalam</div>
@@ -1251,17 +1313,15 @@
     </section>
 
     <!-- =====================================================
-         SCREEN 4: RUANG TES AKTIF (CLEAN + FIT PORTRAIT)
+         SCREEN 4: RUANG TES AKTIF (CLEAN + NUMPAD INSTAN)
          ===================================================== -->
     <section id="screenTest" class="screen">
-      <!-- Hanya baris countdown tebal, tanpa info kolom/soal -->
       <div class="countdown-wrap">
         <div class="timer-track">
           <div id="timerFill" class="timer-fill"></div>
         </div>
       </div>
 
-      <!-- Lembar Soal Abu Muda (seluruh kolom bergerak serentak vertikal & horizontal) -->
       <div id="paperStage" class="paper-stage">
         <div class="paper-viewport">
           <div id="rowGuide" class="row-guide"></div>
@@ -1270,7 +1330,6 @@
           </div>
         </div>
 
-        <!-- Overlay Good! + Countdown -->
         <div id="goodOverlay" class="good-overlay">
           <div class="good-thumb">&#128077;</div>
           <div class="good-title">Good!</div>
@@ -1279,7 +1338,6 @@
         </div>
       </div>
 
-      <!-- Numpad Dark Navy -->
       <div class="numpad-wrap">
         <div id="numpad" class="numpad">
           <button type="button" class="num-btn" data-num="1">1</button>
@@ -1298,32 +1356,22 @@
     </section>
 
     <!-- =====================================================
-         SCREEN 5: SELESAI & SIMPAN HASIL
+         SCREEN 5: SELESAI & SIMPAN HASIL (TANPA MENAMPILKAN SKOR)
          ===================================================== -->
     <section id="screenFinish" class="screen">
       <div class="finish-hero">
         <div class="finish-badge">&#10003;</div>
-        <h2 class="finish-title">Asesmen Selesai</h2>
-        <p class="finish-sub" id="finishUserInfo">Terima kasih atas partisipasi Anda.</p>
+        <h2 class="finish-title">Asesmen Telah Selesai</h2>
+        <p class="finish-sub" id="finishUserInfo">-</p>
       </div>
 
       <div id="saveStatusBox" class="save-status save-pending">
         Menyimpan hasil asesmen ke server...
       </div>
 
-      <div class="summary-grid">
-        <div class="summary-card">
-          <div id="resBenar" class="num c-green">0</div>
-          <div class="lbl">Benar</div>
-        </div>
-        <div class="summary-card">
-          <div id="resSalah" class="num c-red">0</div>
-          <div class="lbl">Salah</div>
-        </div>
-        <div class="summary-card">
-          <div id="resKosong" class="num c-amber">0</div>
-          <div class="lbl">Tidak Dijawab</div>
-        </div>
+      <div class="finish-message-box">
+        Terima kasih atas fokus dan partisipasi Anda dalam mengikuti <strong>Tes Kraepelin Online</strong>.<br /><br />
+        Seluruh hasil pengerjaan Anda akan ditinjau oleh tim <strong>HR-Recruitment Kinenta</strong>. Anda dapat menutup halaman ini atau kembali ke halaman awal setelah status penyimpanan selesai.
       </div>
 
       <button id="btnRetrySave" class="btn btn-primary" style="display: none; margin-bottom: 8px;">
@@ -1337,7 +1385,7 @@
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-  <!-- Konfigurasi & Adapter Database -->
+  <!-- Konfigurasi & Adapter Database V2.1 -->
   <script src="config.js"></script>
 
   <script>
@@ -1359,10 +1407,8 @@
       window.location.replace("index.html");
     }
 
-    // Sakelar Visual: true = 2 angka aktif lebih tebal & zoom; false = semua angka seragam
     const HIGHLIGHT_ACTIVE_PAIR = true;
 
-    // Parameter Tes dari config.js
     const SOAL_PER_BATCH = Number(APP_CONFIG.TEST.soalPerSesi || 27);
     const DETIK_PER_BATCH = Number(APP_CONFIG.TEST.detikPerSesi || 30);
     const TOTAL_BATCH = Number(APP_CONFIG.TEST.jumlahSesi || 50);
@@ -1385,6 +1431,10 @@
     const screenCountdown = document.getElementById("screenCountdown");
     const screenTest = document.getElementById("screenTest");
     const screenFinish = document.getElementById("screenFinish");
+
+    const topCollapsible = document.getElementById("topCollapsible");
+    const btnToggleDrawer = document.getElementById("btnToggleDrawer");
+    const btnTopBack = document.getElementById("btnTopBack");
 
     const modeBadge = document.getElementById("modeBadge");
     const modeText = document.getElementById("modeText");
@@ -1435,6 +1485,12 @@
       modeBadge.className = "status-pill pill-offline";
       modeText.textContent = "Mode Lokal";
     }
+
+    // Toggle Topbar Drawer ('<' <-> '>')
+    btnToggleDrawer.addEventListener("click", () => {
+      const isOpen = topCollapsible.classList.toggle("open");
+      btnToggleDrawer.setAttribute("aria-expanded", String(isOpen));
+    });
 
     // =========================================================
     // 2. AUDIO & SCREEN WAKE LOCK
@@ -1497,32 +1553,28 @@
     // =========================================================
     // 3. STATE ENGINE (SERENTAK, MANDIRI, SUSULAN, & TRANSITION GUARD)
     // =========================================================
-    // INTRO | WAITING_ADMIN | COUNTDOWN | ACTIVE | WAITING_NEXT | FINISHED
-    let testState = "INTRO";
+    let testState = "INTRO"; // INTRO | WAITING_ADMIN | COUNTDOWN | ACTIVE | WAITING_NEXT | FINISHED
     let currentTokenData = null;
-    let unsubTokenListener = null;
 
-    // Metadata sesi yang sedang berjalan
-    let runMode = "serentak";          // "serentak" | "mandiri" | "serentak-susulan"
-    let isSyncedRun = false;           // true jika mulai bareng countdown proyektor
-    let activeRunResetNonce = null;    // mendeteksi sinyal reset / switch toggle admin
-    let runStartTime = 0;              // timestamp server (ms) awal Kolom 1
+    let runMode = "serentak";
+    let isSyncedRun = false;
+    let activeRunResetNonce = null;
+    let runStartTime = 0;
 
-    // State countdown bioskop 5..0
     let countdownTargetStartAt = 0;
     let countdownMaxSec = Number(APP_CONFIG.TEST.stageCountdownSec || 5);
     let countdownTimer = null;
     let lastCinemaTick = null;
 
-    // State lembar koran
     let currentBatchIdx = 0;
     let currentIndex = 0;
+    let prevHighlightRowA = null;
+    let prevHighlightRowB = null;
     let allColumnsData = [];
     let batchCorrect = 0;
     let batchWrong = 0;
     let timerInterval = null;
 
-    // Pengunci transisi 0,3 detik saat auto-switch kolom
     let isTransitionLocked = false;
     let transitionLockTimer = null;
 
@@ -1534,17 +1586,23 @@
       e.returnValue = "";
     }
 
+    function updateTopBackVisibility() {
+      const canGoBack = testState === "INTRO" || testState === "WAITING_ADMIN";
+      btnTopBack.classList.toggle("hidden", !canGoBack);
+    }
+
     function switchScreen(target) {
       [screenIntro, screenWaiting, screenCountdown, screenTest, screenFinish].forEach((el) => {
         el.classList.remove("active");
       });
       target.classList.add("active");
+      updateTopBackVisibility();
     }
 
     function setNumpadDisabled(disabled) {
-      numButtons.forEach((btn) => {
-        btn.disabled = disabled;
-      });
+      for (let i = 0; i < numButtons.length; i++) {
+        numButtons[i].disabled = disabled;
+      }
     }
 
     function clearTransitionLock() {
@@ -1572,17 +1630,20 @@
     }
 
     function generateDigits(count) {
-      const arr = [];
+      const arr = new Array(count);
       for (let i = 0; i < count; i++) {
-        arr.push(Math.floor(Math.random() * 9) + 1);
+        arr[i] = Math.floor(Math.random() * 9) + 1;
       }
       return arr;
     }
 
-    // Bangun seluruh lembar koran 1 kali (semua kolom terisi penuh)
     function buildFullPaperSheet() {
       sheetX.innerHTML = "";
       allColumnsData = [];
+      prevHighlightRowA = null;
+      prevHighlightRowB = null;
+
+      const frag = document.createDocumentFragment();
 
       for (let b = 0; b < TOTAL_BATCH; b++) {
         const digits = generateDigits(DIGITS_PER_COL);
@@ -1593,13 +1654,13 @@
         const rowEls = [];
         const ansEls = [];
 
-        digits.forEach((num, idx) => {
+        for (let idx = 0; idx < digits.length; idx++) {
           const rowEl = document.createElement("div");
           rowEl.className = "digit-row";
 
           const numSpan = document.createElement("span");
           numSpan.className = "digit-num";
-          numSpan.textContent = num;
+          numSpan.textContent = digits[idx];
           rowEl.appendChild(numSpan);
 
           if (idx < SOAL_PER_BATCH) {
@@ -1611,11 +1672,20 @@
 
           colEl.appendChild(rowEl);
           rowEls.push(rowEl);
-        });
+        }
 
-        sheetX.appendChild(colEl);
+        frag.appendChild(colEl);
         allColumnsData.push({ digits, colEl, rowEls, ansEls });
       }
+
+      sheetX.appendChild(frag);
+    }
+
+    function clearRowHighlights() {
+      if (prevHighlightRowA) prevHighlightRowA.classList.remove("is-active");
+      if (prevHighlightRowB) prevHighlightRowB.classList.remove("is-active");
+      prevHighlightRowA = null;
+      prevHighlightRowB = null;
     }
 
     function updateHorizontalPosition(instant = false) {
@@ -1627,15 +1697,14 @@
       const shiftPercent = colScrollOffset * (100 / VISIBLE_COLS);
       sheetX.style.transform = `translateX(-${shiftPercent}%)`;
 
-      allColumnsData.forEach((col, idx) => {
+      clearRowHighlights();
+
+      for (let idx = 0; idx < allColumnsData.length; idx++) {
+        const col = allColumnsData[idx];
         col.colEl.classList.toggle("is-done", idx < currentBatchIdx);
         col.colEl.classList.toggle("is-current", idx === currentBatchIdx);
         col.colEl.classList.toggle("is-upcoming", idx > currentBatchIdx);
-
-        if (idx !== currentBatchIdx) {
-          col.rowEls.forEach((r) => r.classList.remove("is-active"));
-        }
-      });
+      }
 
       if (instant) {
         void sheetX.offsetWidth;
@@ -1643,6 +1712,7 @@
       }
     }
 
+    // Dioptimalkan: hanya ubah kelas 2 baris lama & 2 baris baru agar respon jari instan
     function updateVerticalPosition(instant = false) {
       const col = allColumnsData[currentBatchIdx];
       if (!col) return;
@@ -1662,10 +1732,17 @@
       sheetY.style.transform = `translateY(calc(-${rowScrollOffset} * var(--row-h)))`;
       rowGuide.style.transform = `translateY(calc(${guideVisualRow} * var(--row-h)))`;
 
-      col.rowEls.forEach((rowEl, idx) => {
-        const isActive = idx === currentIndex || idx === currentIndex + 1;
-        rowEl.classList.toggle("is-active", isActive);
-      });
+      clearRowHighlights();
+      const rowA = col.rowEls[currentIndex];
+      const rowB = col.rowEls[currentIndex + 1];
+      if (rowA) {
+        rowA.classList.add("is-active");
+        prevHighlightRowA = rowA;
+      }
+      if (rowB) {
+        rowB.classList.add("is-active");
+        prevHighlightRowB = rowB;
+      }
 
       if (instant) {
         void sheetY.offsetHeight;
@@ -1678,14 +1755,12 @@
     // 4. ALUR RUANG TUNGGU, COUNTDOWN 5..0, & MULAI TES
     // =========================================================
     function enterWaitingRoom(pulledBack = false) {
-      // Hentikan seluruh timer jika sebelumnya sempat berjalan
       clearInterval(timerInterval);
       clearInterval(countdownTimer);
       clearTransitionLock();
       goodOverlay.classList.remove("show");
       window.removeEventListener("beforeunload", beforeUnloadHandler);
 
-      // Reset progres sementara
       sesiDetail = [];
       currentBatchIdx = 0;
       currentIndex = 0;
@@ -1778,9 +1853,9 @@
       window.addEventListener("beforeunload", beforeUnloadHandler);
       acquireWakeLock();
       buildFullPaperSheet();
+      testState = "ACTIVE";
       switchScreen(screenTest);
 
-      // Tandai status "testing" (kunci anti-login ganda tetap bertahan walau tab ditutup)
       AppDB.setParticipantStatus(participant.token, participant.nama, "testing", {
         runMode: modeLabel
       }).catch(() => {});
@@ -1803,7 +1878,6 @@
       updateVerticalPosition(batchIdx === 0);
       playBeep(700, 95);
 
-      // Jeda pengunci input 0,3 detik saat berpindah kolom otomatis (Kolom 2..50)
       if (withTransitionLock && batchIdx > 0) {
         triggerTransitionLock();
       } else {
@@ -1844,8 +1918,7 @@
     }
 
     function handleAnswerInput(digit) {
-      if (testState !== "ACTIVE") return;
-      if (isTransitionLocked) return; // Tahan input refleks selama 0,3 detik saat pindah kolom
+      if (testState !== "ACTIVE" || isTransitionLocked) return;
 
       const col = allColumnsData[currentBatchIdx];
       if (!col) return;
@@ -1879,11 +1952,7 @@
       testState = "WAITING_NEXT";
       clearTransitionLock();
       setNumpadDisabled(true);
-
-      const col = allColumnsData[currentBatchIdx];
-      if (col) {
-        col.rowEls.forEach((r) => r.classList.remove("is-active"));
-      }
+      clearRowHighlights();
       rowGuide.style.opacity = "0";
 
       if (currentBatchIdx + 1 < TOTAL_BATCH) {
@@ -1899,7 +1968,6 @@
       playBeep(880, 130);
     }
 
-    // Finalisasi kolom aktif + tangani kolom terlewat jika layar HP sempat terkunci
     function finalizeBatchAndAdvance(nowTs) {
       const answered = batchCorrect + batchWrong;
       const unanswered = Math.max(0, SOAL_PER_BATCH - answered);
@@ -1917,7 +1985,6 @@
         Math.floor((nowTs - runStartTime) / durationMs)
       );
 
-      // Jika beberapa kolom terlewat (misal HP sempat terkunci), catat sebagai kosong agar durasi tetap 25 mnt presisi
       const skipLimit = Math.min(expectedIdx, TOTAL_BATCH);
       for (let skipped = currentBatchIdx + 1; skipped < skipLimit; skipped++) {
         sesiDetail.push({
@@ -1929,7 +1996,7 @@
       }
 
       if (expectedIdx < TOTAL_BATCH) {
-        startBatch(expectedIdx, true); // Aktifkan jeda pengunci transisi 0,3 dtk
+        startBatch(expectedIdx, true);
       } else {
         finishTest();
       }
@@ -1946,9 +2013,7 @@
       const stage = AppUtils.getTokenStage(tokenData);
       const now = AppDB.now();
 
-      // A. Saat peserta berada di RUANG TUNGGU
       if (testState === "WAITING_ADMIN") {
-        // Jika admin mengalihkan mode dari Serentak -> Mandiri saat peserta menunggu
         if (mode === "mandiri") {
           waitStatusBox.textContent = "Mode Mandiri aktif. Anda dapat langsung memulai asesmen.";
           btnWaitStartMandiri.style.display = "block";
@@ -1958,12 +2023,10 @@
         btnWaitStartMandiri.style.display = "none";
         waitStatusBox.textContent = "Menunggu aba-aba mulai dari tim HR-Recruitment...";
 
-        // Admin menekan tombol MULAI di layar proyektor!
         if (stage.status === "running" && stage.testStartAt) {
           if (now < stage.testStartAt) {
             enterCinemaCountdown(stage);
           } else {
-            // Jika sinyal masuk tepat setelah 0, langsung mulai sinkron
             beginTestEngine({
               synced: true,
               modeLabel: "serentak",
@@ -1975,10 +2038,7 @@
         return;
       }
 
-      // B. Saat peserta sedang COUNTDOWN atau MENGERJAKAN TES
       if (testState === "COUNTDOWN" || testState === "ACTIVE" || testState === "WAITING_NEXT") {
-        // Skenario 1: Admin switch toggle dari MANDIRI -> SERENTAK saat peserta sudah telanjur mulai
-        // Skenario 2: Admin menekan Reset Sesi ke Standby di layar proyektor
         if (mode === "serentak" && stage.status === "idle") {
           const isFromMandiri = runMode === "mandiri";
           const isResetSignal = (stage.resetNonce || 0) !== activeRunResetNonce;
@@ -1988,18 +2048,16 @@
           }
         }
 
-        // Jika masih dalam countdown tapi admin klik Reset Sesi
         if (testState === "COUNTDOWN" && stage.status !== "running") {
           enterWaitingRoom(true);
         }
       }
     }
 
-    // Aktifkan listener token sejak halaman dibuka
-    unsubTokenListener = AppDB.listenToken(participant.token, handleTokenUpdate);
+    AppDB.listenToken(participant.token, handleTokenUpdate);
 
     // =========================================================
-    // 6. SELESAI TES & SIMPAN 1X KE FIREBASE (LENGKAP 5 ASPEK)
+    // 6. SELESAI TES & SIMPAN 1X KE FIREBASE (TANPA TAMPILKAN SKOR)
     // =========================================================
     async function finishTest() {
       if (testState === "FINISHED") return;
@@ -2030,9 +2088,6 @@
 
       document.getElementById("finishUserInfo").textContent =
         `${participant.nama} • Token : ${participant.token}`;
-      document.getElementById("resBenar").textContent = totalBenar;
-      document.getElementById("resSalah").textContent = totalSalah;
-      document.getElementById("resKosong").textContent = totalTidakDijawab;
 
       finalPayload = {
         nama: participant.nama,
@@ -2081,7 +2136,7 @@
     }
 
     // =========================================================
-    // 7. EVENT LISTENERS (MULAI, RUANG TUNGGU, NUMPAD, KEYBOARD)
+    // 7. EVENT LISTENERS (MULAI, KEMBALI, NUMPAD INSTAN, KEYBOARD)
     // =========================================================
     btnStartTest.addEventListener("click", async () => {
       initAudio();
@@ -2102,7 +2157,6 @@
         const stage = AppUtils.getTokenStage(tokenData);
         const now = AppDB.now();
 
-        // Kasus 1: Mode Mandiri -> langsung mulai durasi penuh 25 menit
         if (mode === "mandiri") {
           beginTestEngine({
             synced: false,
@@ -2113,20 +2167,17 @@
           return;
         }
 
-        // Kasus 2: Mode Serentak & Admin BELUM menekan Mulai -> masuk Ruang Tunggu
         if (!stage || stage.status === "idle" || !stage.testStartAt) {
           enterWaitingRoom(false);
           return;
         }
 
-        // Kasus 3: Mode Serentak & Admin BARU SAJA menekan Mulai (masih fase countdown 5..0)
         if (stage.status === "running" && now < stage.testStartAt) {
           enterCinemaCountdown(stage);
           return;
         }
 
-        // Kasus 4: Peserta TELAT masuk saat sesi serentak sudah berjalan / selesai
-        // -> Bypass ruang tunggu, tetap dapat durasi penuh 25 menit agar fair!
+        // Peserta telat masuk -> bypass ruang tunggu, durasi tetap 25 menit penuh
         beginTestEngine({
           synced: false,
           modeLabel: "serentak-susulan",
@@ -2151,6 +2202,7 @@
     });
 
     async function leaveToLogin() {
+      if (testState !== "INTRO" && testState !== "WAITING_ADMIN") return;
       releaseWakeLock();
       if (testState === "WAITING_ADMIN") {
         await AppDB.removeParticipantStatus(participant.token, participant.nama).catch(() => {});
@@ -2159,8 +2211,7 @@
       window.location.href = "index.html";
     }
 
-    document.getElementById("btnBackLogin").addEventListener("click", leaveToLogin);
-    document.getElementById("btnLeaveWaiting").addEventListener("click", leaveToLogin);
+    btnTopBack.addEventListener("click", leaveToLogin);
     btnRetrySave.addEventListener("click", submitResultToServer);
 
     document.getElementById("btnFinishLogout").addEventListener("click", () => {
@@ -2169,9 +2220,11 @@
       window.location.href = "index.html";
     });
 
-    // Klik On-Screen Numpad
+    // Input Numpad On-Screen Instan via pointerdown (0ms delay, nol animasi lag)
     numButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("pointerdown", (e) => {
+        if (testState !== "ACTIVE" || isTransitionLocked || btn.disabled) return;
+        e.preventDefault();
         const digit = parseInt(btn.dataset.num, 10);
         if (!isNaN(digit)) {
           handleAnswerInput(digit);
@@ -2179,24 +2232,17 @@
       });
     });
 
-    // Input Keyboard / Numpad Laptop (anti key-hold + ikuti pengunci transisi 0,3 dtk)
+    // Input Keyboard / Numpad Laptop (instan tanpa efek visual tombol)
     document.addEventListener("keydown", (e) => {
-      if (testState !== "ACTIVE" || isTransitionLocked) return;
-      if (e.repeat) return;
+      if (testState !== "ACTIVE" || isTransitionLocked || e.repeat) return;
 
       if (e.key >= "0" && e.key <= "9") {
         e.preventDefault();
-        const digit = parseInt(e.key, 10);
-
-        const matchedBtn = numButtons.find((b) => b.dataset.num === e.key);
-        if (matchedBtn) {
-          matchedBtn.classList.add("pressed");
-          setTimeout(() => matchedBtn.classList.remove("pressed"), 110);
-        }
-
-        handleAnswerInput(digit);
+        handleAnswerInput(parseInt(e.key, 10));
       }
     });
+
+    updateTopBackVisibility();
   </script>
 </body>
 </html>
