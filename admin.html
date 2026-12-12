@@ -286,6 +286,16 @@
       background: rgba(16, 185, 129, 0.24);
     }
 
+    .btn-indigo {
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+
+    .btn-indigo:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.26);
+    }
+
     .btn-danger {
       background: rgba(239, 68, 68, 0.12);
       color: var(--red);
@@ -316,6 +326,12 @@
       padding: 6px 10px;
       font-size: 11.5px;
       border-radius: 7px;
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
 
     .btn-icon-del {
@@ -372,7 +388,7 @@
     }
 
     /* =====================================================
-       TOKEN GENERATOR & LIST
+       TOKEN GENERATOR & CARDS (TOGGLE SERENTAK/MANDIRI + PROYEKTOR)
        ===================================================== */
     .token-controls {
       display: flex;
@@ -406,22 +422,23 @@
 
     .token-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 11px;
     }
 
     .token-item {
-      background: rgba(4, 9, 20, 0.65);
+      background: rgba(4, 9, 20, 0.68);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px 13px;
+      border-radius: 13px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      transition: border-color 0.15s;
     }
 
     .token-item.is-active {
-      border-color: rgba(56, 189, 248, 0.34);
+      border-color: rgba(56, 189, 248, 0.32);
     }
 
     .token-item.is-expired {
@@ -438,7 +455,7 @@
 
     .token-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 900;
       letter-spacing: 3px;
       color: var(--sky-light);
@@ -450,7 +467,7 @@
     }
 
     .token-meta {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-soft);
       display: flex;
       flex-direction: column;
@@ -462,15 +479,114 @@
       color: var(--text-muted);
     }
 
-    .token-actions {
+    .token-live-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
-      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(14, 27, 52, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    .token-actions .btn {
-      flex: 1;
+    .token-live-row strong {
+      color: var(--text-white);
+    }
+
+    /* TOGGLE SWITCH BAR (SERENTAK <-> MANDIRI) */
+    .mode-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(10, 20, 40, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 9px;
+      padding: 7px 10px;
+    }
+
+    .mode-switch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .mode-switch-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--sky-light);
+    }
+
+    .mode-switch-label.is-mandiri {
+      color: var(--amber);
+    }
+
+    .mode-switch-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 23px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: rgba(245, 158, 11, 0.28);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 999px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      height: 17px;
+      width: 17px;
+      left: 2px;
+      bottom: 2px;
+      background: #fbbf24;
+      border-radius: 50%;
+      transition: transform 0.2s, background 0.2s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    .switch input:checked + .switch-slider {
+      background: rgba(14, 165, 233, 0.3);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .switch input:checked + .switch-slider::before {
+      transform: translateX(19px);
+      background: #38bdf8;
+    }
+
+    .switch input:disabled + .switch-slider {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .token-actions {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr auto;
+      gap: 6px;
+      margin-top: 2px;
     }
 
     /* =====================================================
@@ -543,7 +659,6 @@
       background: rgba(14, 165, 233, 0.055);
     }
 
-    /* Kolom Token (bersih tanpa kotak tebal) */
     .token-plain {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
@@ -552,7 +667,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Kolom Nama */
     .cand-name {
       font-weight: 700;
       color: var(--text-white);
@@ -567,7 +681,6 @@
       white-space: nowrap;
     }
 
-    /* Kolom Skor B / S / K (simpel & jelas tanpa 3 kotak pil) */
     .score-inline {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
@@ -587,7 +700,6 @@
     .c-r { color: var(--red); }
     .c-a { color: #94a3b8; }
 
-    /* Kolom 5 Aspek Minimalis (Angka + Dot Status Halus) */
     .metric-cell {
       display: flex;
       flex-direction: column;
@@ -630,7 +742,6 @@
     .dot-red   { background: var(--red); }
     .dot-slate { background: #64748b; }
 
-    /* Badge (khusus dipakai di Kartu Token & Modal Profil) */
     .badge {
       display: inline-block;
       width: fit-content;
@@ -692,7 +803,7 @@
     }
 
     /* =====================================================
-       MODALS (PROFIL GRAFIK, HAPUS SATUAN, CLEAR FIREBASE)
+       MODALS (PROFIL GRAFIK, ZIP PICKER, HAPUS SATUAN, CLEAR FIREBASE)
        ===================================================== */
     .modal-backdrop {
       display: none;
@@ -752,8 +863,9 @@
     .modal-head-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .btn-close {
@@ -775,7 +887,6 @@
       color: var(--text-white);
     }
 
-    /* PRINT HEADER (TERSEMBUNYI DI LAYAR, TAMPIL SAAT CETAK PDF) */
     .print-only-header {
       display: none;
     }
@@ -849,7 +960,6 @@
       gap: 5px;
     }
 
-    /* Gunakan border-top agar warna garis tetap tercetak tajam saat Print PDF */
     .legend-swatch {
       width: 15px;
       height: 0;
@@ -871,7 +981,7 @@
       height: auto;
     }
 
-    /* 5 ASPEK GRID (5 KOLOM SEJAJAR DI DESKTOP & PRINT) */
+    /* 5 ASPEK GRID */
     .aspects-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -968,6 +1078,75 @@
       gap: 3px;
     }
 
+    /* ZIP TOKEN PICKER LIST & PROGRESS */
+    .zip-token-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .zip-token-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      background: var(--surface-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      text-align: left;
+      width: 100%;
+      color: var(--text-white);
+    }
+
+    .zip-token-option:hover {
+      border-color: var(--sky-light);
+      background: rgba(14, 165, 233, 0.12);
+    }
+
+    .zip-opt-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--sky-light);
+    }
+
+    .zip-opt-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .zip-progress-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .zip-progress-box.active {
+      display: flex;
+    }
+
+    .zip-progress-track {
+      width: 100%;
+      height: 9px;
+      background: rgba(148, 163, 184, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .zip-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
     /* FORM MODAL KONFIRMASI */
     .warn-box {
       background: rgba(239, 68, 68, 0.12);
@@ -1030,6 +1209,7 @@
       transform: translateY(10px);
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
+      max-width: 380px;
     }
 
     .toast.show {
@@ -1080,7 +1260,6 @@
         font-size: 21px;
       }
 
-      /* Form Token & Toolbar Fit Mobile */
       .token-controls {
         flex-direction: column;
         align-items: stretch;
@@ -1150,7 +1329,6 @@
         height: 27px;
       }
 
-      /* Modal di Layar HP: 4 Card Ringkasan Tetap 1 Baris 4 Kolom */
       .modal-backdrop {
         padding: 10px;
       }
@@ -1163,7 +1341,7 @@
       }
       .modal-head-actions {
         width: 100%;
-        justify-content: space-between;
+        justify-content: flex-start;
       }
       .report-summary-strip {
         gap: 6px;
@@ -1183,7 +1361,7 @@
     }
 
     /* =====================================================
-       MODE CETAK / SIMPAN PDF — FIT 1 LEMBAR A4 PENUH
+       MODE CETAK BROWSER — FIT 1 LEMBAR A4 PENUH
        ===================================================== */
     @media print {
       @page {
@@ -1207,7 +1385,8 @@
       .container,
       .toast,
       #modalDeleteOne,
-      #modalClearAll {
+      #modalClearAll,
+      #modalZip {
         display: none !important;
       }
 
@@ -1233,7 +1412,6 @@
         display: none !important;
       }
 
-      /* Kop Dokumen Ringkas */
       .print-only-header {
         display: flex !important;
         align-items: center;
@@ -1273,7 +1451,6 @@
         color: #475569;
       }
 
-      /* Identitas Kandidat */
       .modal-head {
         flex-direction: row !important;
         border-bottom: 1px solid #cbd5e1 !important;
@@ -1291,7 +1468,6 @@
         font-size: 10.5px !important;
       }
 
-      /* 4 KARTU RINGKASAN WAJIB 1 BARIS x 4 KOLOM HORIZONTAL */
       .report-summary-strip {
         grid-template-columns: repeat(4, 1fr) !important;
         gap: 8px !important;
@@ -1315,7 +1491,6 @@
         color: #475569 !important;
       }
 
-      /* GRAFIK KURVA RINGKAS & TAJAM */
       .chart-card {
         background: #f8fafc !important;
         border: 1px solid #cbd5e1 !important;
@@ -1348,7 +1523,6 @@
         max-height: 175px !important;
       }
 
-      /* 5 ASPEK WAJIB 1 BARIS x 5 KOLOM HORIZONTAL */
       .aspects-grid {
         grid-template-columns: repeat(5, 1fr) !important;
         gap: 7px !important;
@@ -1389,7 +1563,6 @@
         color: #0f172a !important;
       }
 
-      /* RINCIAN PER KOLOM RINGKAS (5 ATAU 10 KOLOM SEJAJAR) */
       .session-detail-title {
         font-size: 10px !important;
         color: #0369a1 !important;
@@ -1442,29 +1615,13 @@
       .c-r { color: #b91c1c !important; }
       .c-a { color: #64748b !important; }
 
-      /* Kontras SVG pada Kertas Putih */
-      svg text {
-        fill: #334155 !important;
-      }
-      svg .svg-grid-line {
-        stroke: #cbd5e1 !important;
-      }
-      svg .svg-curve {
-        stroke: #0284c7 !important;
-      }
-      svg .svg-dot {
-        fill: #0284c7 !important;
-        stroke: #ffffff !important;
-      }
-      svg .svg-avg {
-        stroke: #059669 !important;
-      }
-      svg .svg-trend {
-        stroke: #d97706 !important;
-      }
-      svg .svg-area {
-        fill: rgba(2, 132, 199, 0.1) !important;
-      }
+      svg text { fill: #334155 !important; }
+      svg .svg-grid-line { stroke: #cbd5e1 !important; }
+      svg .svg-curve { stroke: #0284c7 !important; }
+      svg .svg-dot { fill: #0284c7 !important; stroke: #ffffff !important; }
+      svg .svg-avg { stroke: #059669 !important; }
+      svg .svg-trend { stroke: #d97706 !important; }
+      svg .svg-area { fill: rgba(2, 132, 199, 0.1) !important; }
     }
   </style>
 </head>
@@ -1524,12 +1681,12 @@
       </div>
     </section>
 
-    <!-- MANAJEMEN TOKEN BATCH 4 DIGIT -->
+    <!-- MANAJEMEN TOKEN BATCH 4 DIGIT (DEFAULT SERENTAK + TOGGLE + PROYEKTOR) -->
     <section class="card">
       <div class="card-header">
         <div class="card-title-group">
           <h2>Manajemen Token Akses (Batch 4 Digit)</h2>
-          <p>Buat token rombongan untuk peserta. Token yang kedaluwarsa otomatis ditolak di halaman login.</p>
+          <p>Default token adalah <strong>Mode Serentak</strong> (kontrol via Layar Proyektor). Geser toggle bila ingin mengalihkan ke <strong>Mode Mandiri</strong>.</p>
         </div>
         <button type="button" id="btnClearExpired" class="btn btn-ghost btn-sm">
           Bersihkan Token Expired
@@ -1574,7 +1731,7 @@
       <div class="card-header">
         <div class="card-title-group">
           <h2>Hasil Asesmen &amp; Profil 5 Aspek Kraepelin</h2>
-          <p>Data masuk secara real-time dari Firebase RTDB. Klik <strong>Profil</strong> untuk melihat grafik kurva &amp; cetak PDF.</p>
+          <p>Data masuk real-time dari Firebase RTDB. Unduh PDF satuan lewat <strong>Profil</strong> atau sekaligus per token lewat <strong>Download ZIP PDF</strong>.</p>
         </div>
       </div>
 
@@ -1592,6 +1749,14 @@
           />
         </div>
         <div class="action-group">
+          <button type="button" id="btnDownloadZip" class="btn btn-indigo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download ZIP PDF</span>
+          </button>
           <button type="button" id="btnExportExcel" class="btn btn-success">
             Export Excel (.xlsx)
           </button>
@@ -1628,11 +1793,10 @@
   </main>
 
   <!-- =====================================================
-       MODAL 1: PROFIL & GRAFIK KURVA KRAEPELIN (+ PRINT 1 LEMBAR PDF)
+       MODAL 1: PROFIL & GRAFIK KURVA KRAEPELIN (+ PDF AUTO-RENAME)
        ===================================================== -->
   <div id="modalProfile" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box modal-wide">
-      <!-- Kop Laporan Khusus Saat Cetak PDF -->
       <div class="print-only-header">
         <div class="print-brand">
           <img src="LOGO KI BULAT.ico" alt="Kinenta" onerror="this.style.display='none';" />
@@ -1653,8 +1817,11 @@
           <p id="profMeta">Token: ---- • Selesai: -</p>
         </div>
         <div class="modal-head-actions no-print">
-          <button type="button" id="btnPrintPdf" class="btn btn-primary btn-sm">
-            Cetak / Simpan PDF
+          <button type="button" id="btnDownloadSinglePdf" class="btn btn-primary btn-sm">
+            Download PDF
+          </button>
+          <button type="button" id="btnPrintPdf" class="btn btn-ghost btn-sm" title="Cetak langsung ke printer / Save PDF browser">
+            Cetak
           </button>
           <button type="button" id="btnCloseProfile" class="btn-close" title="Tutup">&times;</button>
         </div>
@@ -1693,7 +1860,7 @@
         <div id="profChartWrap" class="chart-svg-wrap"></div>
       </div>
 
-      <!-- 5 Kartu Aspek Penilaian (Sejajar 1 Baris di Desktop & PDF) -->
+      <!-- 5 Kartu Aspek Penilaian -->
       <div id="profAspectsGrid" class="aspects-grid"></div>
 
       <!-- Rincian Per Kolom -->
@@ -1705,14 +1872,43 @@
   </div>
 
   <!-- =====================================================
-       MODAL 2: KONFIRMASI HAPUS 1 PESERTA
+       MODAL 2: DOWNLOAD ZIP PDF PER TOKEN (+ PROGRESS)
+       ===================================================== -->
+  <div id="modalZip" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="zipModalTitle">Download ZIP PDF per Token</h3>
+          <p id="zipModalSubtitle">Pilih token batch untuk mengunduh seluruh laporan PDF dalam 1 file ZIP.</p>
+        </div>
+        <button type="button" id="btnCloseZip" class="btn-close">&times;</button>
+      </div>
+
+      <div id="zipTokenPicker" class="zip-token-list"></div>
+
+      <div id="zipProgressBox" class="zip-progress-box">
+        <div id="zipProgressLabel" style="font-size: 13px; font-weight: 600; color: var(--sky-light);">
+          Menyiapkan dokumen PDF...
+        </div>
+        <div class="zip-progress-track">
+          <div id="zipProgressFill" class="zip-progress-fill"></div>
+        </div>
+        <div id="zipProgressSub" style="font-size: 11.5px; color: var(--text-muted);">
+          Mohon tunggu sebentar, proses berjalan lokal di browser Anda.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL 3: KONFIRMASI HAPUS 1 PESERTA
        ===================================================== -->
   <div id="modalDeleteOne" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
         <div>
           <h3>Hapus Data Peserta</h3>
-          <p>Tindakan ini menghapus 1 data peserta dari database secara permanen.</p>
+          <p>Menghapus 1 hasil peserta sekaligus membuka kembali kunci namanya untuk login ulang.</p>
         </div>
         <button type="button" id="btnCloseDeleteOne" class="btn-close">&times;</button>
       </div>
@@ -1729,14 +1925,14 @@
   </div>
 
   <!-- =====================================================
-       MODAL 3: CLEAR SEMUA DATA FIREBASE (VERIFIKASI BERLAPIS)
+       MODAL 4: CLEAR SEMUA DATA FIREBASE (VERIFIKASI BERLAPIS)
        ===================================================== -->
   <div id="modalClearAll" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
         <div>
           <h3>Clear Semua Data Hasil Firebase</h3>
-          <p>Pastikan data sudah di-export ke Excel sebelum dikosongkan.</p>
+          <p>Pastikan data sudah di-export ke Excel atau ZIP PDF sebelum dikosongkan.</p>
         </div>
         <button type="button" id="btnCloseClearAll" class="btn-close">&times;</button>
       </div>
@@ -1747,7 +1943,7 @@
 
       <label class="check-row">
         <input type="checkbox" id="chkConfirmClear" />
-        <span>Saya sudah melakukan Export Excel dan memahami seluruh hasil peserta akan dihapus permanen.</span>
+        <span>Saya sudah melakukan backup data dan memahami seluruh hasil peserta akan dihapus permanen.</span>
       </label>
 
       <div class="field">
@@ -1775,9 +1971,12 @@
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-  <!-- SheetJS untuk Export Excel .xlsx (otomatis fallback .csv jika offline) -->
+  <!-- SheetJS untuk Export Excel .xlsx -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-  <!-- Konfigurasi & Analyzer -->
+  <!-- jsPDF & JSZip untuk Auto-Rename PDF Satuan & Bulk ZIP per Token -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <!-- Konfigurasi & Analyzer V2.0 -->
   <script src="config.js"></script>
 
   <script>
@@ -1787,6 +1986,8 @@
     if (sessionStorage.getItem("krp_admin_auth") !== "true") {
       window.location.replace("index.html");
     }
+
+    const DEFAULT_PAGE_TITLE = document.title;
 
     // Elemen DOM Utama
     const configBadge = document.getElementById("configBadge");
@@ -1810,14 +2011,27 @@
 
     const filterToken = document.getElementById("filterToken");
     const searchNama = document.getElementById("searchNama");
+    const btnDownloadZip = document.getElementById("btnDownloadZip");
     const btnExportExcel = document.getElementById("btnExportExcel");
     const btnOpenClearModal = document.getElementById("btnOpenClearModal");
     const resultsBody = document.getElementById("resultsBody");
 
     // Modal Profil & Grafik
     const modalProfile = document.getElementById("modalProfile");
+    const btnDownloadSinglePdf = document.getElementById("btnDownloadSinglePdf");
     const btnPrintPdf = document.getElementById("btnPrintPdf");
     const btnCloseProfile = document.getElementById("btnCloseProfile");
+
+    // Modal ZIP
+    const modalZip = document.getElementById("modalZip");
+    const zipModalTitle = document.getElementById("zipModalTitle");
+    const zipModalSubtitle = document.getElementById("zipModalSubtitle");
+    const zipTokenPicker = document.getElementById("zipTokenPicker");
+    const zipProgressBox = document.getElementById("zipProgressBox");
+    const zipProgressLabel = document.getElementById("zipProgressLabel");
+    const zipProgressFill = document.getElementById("zipProgressFill");
+    const zipProgressSub = document.getElementById("zipProgressSub");
+    const btnCloseZip = document.getElementById("btnCloseZip");
 
     // Modal Hapus Satuan
     const modalDeleteOne = document.getElementById("modalDeleteOne");
@@ -1840,7 +2054,10 @@
     // State Global
     let tokensMap = {};
     let resultsList = [];
-    let pendingDeleteId = null;
+    let activeProfileItem = null;
+    let pendingDeleteItem = null;
+    let isGeneratingZip = false;
+    let cachedLogoDataUrl = undefined; // undefined = belum dicoba, null = fallback vektor
     let toastTimer = null;
 
     // =========================================================
@@ -1850,7 +2067,8 @@
 
     const cfgTest = APP_CONFIG.TEST;
     const totalMenit = Math.round(((cfgTest.jumlahSesi * cfgTest.detikPerSesi) / 60) * 10) / 10;
-    configBadge.textContent = `${cfgTest.jumlahSesi} Kolom • ${cfgTest.soalPerSesi} Soal • ${cfgTest.detikPerSesi}dtk (${totalMenit} mnt)`;
+    const lockMs = Number(cfgTest.transitionLockMs ?? 300);
+    configBadge.textContent = `${cfgTest.jumlahSesi} Kolom • ${cfgTest.soalPerSesi} Soal • ${cfgTest.detikPerSesi}dtk (${totalMenit} mnt) • Guard ${lockMs}ms`;
 
     if (AppDB.isOnline()) {
       modeBadge.className = "pill pill-online";
@@ -1873,7 +2091,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3200);
     }
 
     function formatDateTime(ts) {
@@ -1888,7 +2106,7 @@
     }
 
     function formatRemaining(expiresAt) {
-      const diff = expiresAt - Date.now();
+      const diff = expiresAt - AppDB.now();
       if (diff <= 0) return "Kedaluwarsa";
       const totalMins = Math.ceil(diff / 60000);
       const hrs = Math.floor(totalMins / 60);
@@ -1944,7 +2162,15 @@
       return "dot-" + getToneKey(text);
     }
 
-    // Ringkas label khusus untuk tabel utama agar 1 baris rapi (label lengkap tetap di Modal, PDF & Excel)
+    function rgbForTone(text = "") {
+      const key = getToneKey(text);
+      if (key === "green") return [5, 150, 105];
+      if (key === "sky") return [2, 132, 199];
+      if (key === "amber") return [217, 119, 6];
+      if (key === "red") return [220, 38, 38];
+      return [100, 116, 139];
+    }
+
     function shortCategoryLabel(text = "") {
       const map = {
         "Tinggi (Skala Trial)": "Tinggi",
@@ -1961,7 +2187,6 @@
       return map[text] || text || "-";
     }
 
-    // Normalisasi hasil (otomatis hitung 5 aspek bila data lama belum punya field penilaian)
     function normalizeResult(id, raw) {
       const sesiRaw = raw.sesiDetail || [];
       const sesiDetail = Array.isArray(sesiRaw) ? sesiRaw : Object.values(sesiRaw);
@@ -2000,6 +2225,7 @@
         id,
         nama: raw.nama || "Tanpa Nama",
         token: String(raw.token || "----"),
+        modePelaksanaan: raw.modePelaksanaan || "-",
         submittedAt: Number(raw.submittedAt || 0),
         waktuSelesai: raw.waktuSelesai || formatDateTime(raw.submittedAt),
         totalBenar,
@@ -2027,7 +2253,7 @@
     }
 
     // =========================================================
-    // 3. MANAJEMEN TOKEN (GENERATE, COPY, HAPUS, CLEAR EXPIRED)
+    // 3. MANAJEMEN TOKEN (DEFAULT SERENTAK + TOGGLE + PROYEKTOR)
     // =========================================================
     function generateUniqueTokenCode() {
       for (let attempt = 0; attempt < 200; attempt++) {
@@ -2050,10 +2276,11 @@
         return;
       }
 
-      const now = Date.now();
+      const now = AppDB.now();
       const tokenData = {
         code,
         label,
+        mode: APP_CONFIG.DEFAULT_TOKEN_MODE, // Default selalu "serentak"
         createdAt: now,
         expiresAt: now + hours * 3600 * 1000,
         durationHours: hours
@@ -2064,7 +2291,7 @@
         await AppDB.saveToken(code, tokenData);
         inputBatchLabel.value = "";
         refreshOfflineIfNeeded();
-        showToast(`Token ${code} berhasil dibuat (aktif ${hours} jam).`);
+        showToast(`Token ${code} dibuat (Mode Serentak • aktif ${hours} jam).`);
       } catch (err) {
         showToast("Gagal menyimpan token: " + err.message);
       } finally {
@@ -2082,13 +2309,40 @@
       }
     });
 
+    const projectorIconSvg = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+    `;
+
+    const trashIconSvg = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+      </svg>
+    `;
+
+    function getTokenLiveCounts(code, tokenObj) {
+      const parts = Object.values((tokenObj && tokenObj.participants) || {});
+      const waiting = parts.filter((p) => p.status === "waiting").length;
+      const testing = parts.filter((p) => p.status === "testing").length;
+      const finished = resultsList.filter((r) => r.token === String(code)).length;
+      return { waiting, testing, finished };
+    }
+
     function renderTokens() {
       const entries = Object.entries(tokensMap || {}).map(([code, val]) => ({
         code,
         ...val
       }));
 
-      const now = Date.now();
+      const now = AppDB.now();
       entries.sort((a, b) => {
         const aActive = a.expiresAt > now ? 1 : 0;
         const bActive = b.expiresAt > now ? 1 : 0;
@@ -2107,9 +2361,24 @@
 
       tokenListEl.innerHTML = entries.map((t) => {
         const isActive = t.expiresAt > now;
-        const statusBadge = isActive
+        const mode = AppUtils.getTokenMode(t);
+        const isSerentak = mode === "serentak";
+        const stage = AppUtils.getTokenStage(t);
+        const counts = getTokenLiveCounts(t.code, t);
+
+        let statusBadge = isActive
           ? `<span class="badge b-green">Aktif • ${escapeHtml(formatRemaining(t.expiresAt))}</span>`
           : `<span class="badge b-red">Kedaluwarsa</span>`;
+
+        if (isActive && isSerentak && stage.status === "running" && stage.testEndAt && now < stage.testEndAt) {
+          statusBadge = `<span class="badge b-sky">● Sedang Berjalan</span>`;
+        } else if (isActive && isSerentak && (stage.status === "finished" || (stage.testEndAt && now >= stage.testEndAt))) {
+          statusBadge = `<span class="badge b-slate">Sesi Selesai</span>`;
+        }
+
+        const modeDesc = isSerentak
+          ? "Mulai serentak via Layar Proyektor"
+          : "Peserta langsung mulai mandiri";
 
         return `
           <div class="token-item ${isActive ? "is-active" : "is-expired"}">
@@ -2117,20 +2386,99 @@
               <span class="token-code">${escapeHtml(t.code)}</span>
               ${statusBadge}
             </div>
+
             <div class="token-meta">
               <strong>${escapeHtml(t.label || "Batch Asesmen")}</strong>
               <span class="sub">Berakhir: ${escapeHtml(formatDateTime(t.expiresAt))}</span>
             </div>
+
+            <div class="token-live-row">
+              <span>Standby: <strong>${counts.waiting}</strong></span>
+              <span>Aktif: <strong>${counts.testing}</strong></span>
+              <span>Selesai: <strong style="color: var(--green);">${counts.finished}</strong></span>
+            </div>
+
+            <div class="mode-switch-row">
+              <div class="mode-switch-info">
+                <span class="mode-switch-label ${isSerentak ? "" : "is-mandiri"}">
+                  ${isSerentak ? "Mode Serentak" : "Mode Mandiri"}
+                </span>
+                <span class="mode-switch-desc">${modeDesc}</span>
+              </div>
+              <label class="switch" title="Geser untuk ubah Mode Serentak / Mandiri">
+                <input
+                  type="checkbox"
+                  data-toggle-mode="${escapeHtml(t.code)}"
+                  ${isSerentak ? "checked" : ""}
+                  ${isActive ? "" : "disabled"}
+                />
+                <span class="switch-slider"></span>
+              </label>
+            </div>
+
             <div class="token-actions">
-              <button type="button" class="btn btn-secondary btn-sm" data-copy-token="${escapeHtml(t.code)}">Salin</button>
-              <button type="button" class="btn btn-danger btn-sm" data-del-token="${escapeHtml(t.code)}">Hapus</button>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-open-stage="${escapeHtml(t.code)}"
+                ${isActive ? "" : "disabled"}
+                title="Buka Layar Proyektor Full Screen untuk Infocus"
+              >
+                ${projectorIconSvg}
+                <span>Proyektor</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-token="${escapeHtml(t.code)}">
+                Salin
+              </button>
+              <button type="button" class="btn-icon-del" data-del-token="${escapeHtml(t.code)}" title="Hapus token ini" aria-label="Hapus token">
+                ${trashIconSvg}
+              </button>
             </div>
           </div>
         `;
       }).join("");
     }
 
+    // Event Toggle Switch Mode Serentak <-> Mandiri
+    tokenListEl.addEventListener("change", async (e) => {
+      const toggleInput = e.target.closest("[data-toggle-mode]");
+      if (!toggleInput) return;
+
+      const code = toggleInput.dataset.toggleMode;
+      const targetMode = toggleInput.checked ? "serentak" : "mandiri";
+      toggleInput.disabled = true;
+
+      try {
+        await AppDB.setTokenMode(code, targetMode);
+        refreshOfflineIfNeeded();
+        if (targetMode === "serentak") {
+          showToast(`Token ${code} dialihkan ke Mode Serentak. Peserta yang telanjur mulai otomatis ditarik ke ruang tunggu.`);
+        } else {
+          showToast(`Token ${code} dialihkan ke Mode Mandiri.`);
+        }
+      } catch (err) {
+        toggleInput.checked = !toggleInput.checked;
+        showToast("Gagal mengubah mode token: " + err.message);
+      } finally {
+        toggleInput.disabled = false;
+      }
+    });
+
+    // Event Tombol Proyektor, Salin, dan Hapus pada Kartu Token
     tokenListEl.addEventListener("click", async (e) => {
+      const stageBtn = e.target.closest("[data-open-stage]");
+      if (stageBtn) {
+        const code = stageBtn.dataset.openStage;
+        // Jembatan sesi sementara (20 dtk) agar stage.html di tab baru otomatis terautentikasi
+        localStorage.setItem("krp_stage_auth_ts", String(Date.now()));
+        const url = `stage.html?token=${encodeURIComponent(code)}`;
+        const win = window.open(url, "_blank");
+        if (!win) {
+          window.location.href = url;
+        }
+        return;
+      }
+
       const copyBtn = e.target.closest("[data-copy-token]");
       if (copyBtn) {
         const code = copyBtn.dataset.copyToken;
@@ -2165,6 +2513,7 @@
       resultsList = arr;
       updateTokenFilterOptions();
       renderResultsTable();
+      renderTokens(); // Perbarui angka "Selesai" di setiap kartu token
     }
 
     function updateTokenFilterOptions() {
@@ -2198,20 +2547,9 @@
       });
     }
 
-    const trashIconSvg = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="3 6 5 6 21 6"></polyline>
-        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
-        <path d="M10 11v6"></path>
-        <path d="M14 11v6"></path>
-        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
-      </svg>
-    `;
-
     function renderResultsTable() {
       const filtered = getFilteredResults();
 
-      // Update KPI berbasis data terfilter
       kpiPeserta.textContent = filtered.length;
       kpiPesertaSub.textContent = filterToken.value === "ALL"
         ? "Semua batch tersimpan"
@@ -2320,7 +2658,7 @@
     searchNama.addEventListener("input", renderResultsTable);
 
     // =========================================================
-    // 5. MODAL PROFIL, GRAFIK KURVA SVG, & CETAK PDF 1 LEMBAR
+    // 5. MODAL PROFIL, GRAFIK KURVA SVG, & AUTO-RENAME PRINT
     // =========================================================
     function buildKraepelinSVG(item) {
       const list = item.sesiDetail || [];
@@ -2330,7 +2668,7 @@
       }
 
       const values = list.map((s) => Number(s.benar || 0));
-      const soalMax = Number(item.configSnapshot?.soalPerSesi || APP_CONFIG.TEST.soalPerSesi || 10);
+      const soalMax = Number(item.configSnapshot?.soalPerSesi || APP_CONFIG.TEST.soalPerSesi || 27);
       const dataMax = Math.max(...values, 1);
       const yMax = Math.max(soalMax, dataMax, 5);
 
@@ -2415,6 +2753,7 @@
       const item = resultsList.find((r) => r.id === resultId);
       if (!item) return;
 
+      activeProfileItem = item;
       const p = item.penilaian;
       const cfg = item.configSnapshot || APP_CONFIG.TEST;
 
@@ -2485,41 +2824,626 @@
       modalProfile.classList.add("open");
     }
 
-    btnPrintPdf.addEventListener("click", () => {
+    function triggerBrowserPrintWithAutoTitle(item) {
       document.getElementById("printTimestamp").textContent = formatDateTime(Date.now());
+      if (item) {
+        document.title = AppUtils.buildPdfFilename(item);
+      }
       window.print();
-    });
-
-    btnCloseProfile.addEventListener("click", () => modalProfile.classList.remove("open"));
-    modalProfile.addEventListener("click", (e) => {
-      if (e.target === modalProfile) modalProfile.classList.remove("open");
-    });
-
-    // =========================================================
-    // 6. HAPUS SATUAN PER PESERTA (FIREBASE & LOCALSTORAGE SAFE)
-    // =========================================================
-    async function deleteSingleResult(resultId) {
-      if (typeof AppDB.deleteResult === "function") {
-        return AppDB.deleteResult(resultId);
-      }
-      if (AppDB.isOnline() && typeof firebase !== "undefined") {
-        return firebase.database().ref("results/" + resultId).remove();
-      }
-      const all = JSON.parse(localStorage.getItem("krp_offline_results") || "{}");
-      delete all[resultId];
-      localStorage.setItem("krp_offline_results", JSON.stringify(all));
     }
 
+    window.addEventListener("afterprint", () => {
+      document.title = DEFAULT_PAGE_TITLE;
+    });
+
+    btnPrintPdf.addEventListener("click", () => {
+      triggerBrowserPrintWithAutoTitle(activeProfileItem);
+    });
+
+    btnCloseProfile.addEventListener("click", () => {
+      modalProfile.classList.remove("open");
+      activeProfileItem = null;
+    });
+
+    modalProfile.addEventListener("click", (e) => {
+      if (e.target === modalProfile) {
+        modalProfile.classList.remove("open");
+        activeProfileItem = null;
+      }
+    });
+
+    // =========================================================
+    // 6. ENGINE VEKTOR PDF (1 LEMBAR A4) + AUTO-RENAME + BULK ZIP
+    // =========================================================
+    function loadLogoDataUrl() {
+      if (cachedLogoDataUrl !== undefined) return Promise.resolve(cachedLogoDataUrl);
+
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = 128;
+            canvas.height = 128;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, 128, 128);
+            cachedLogoDataUrl = canvas.toDataURL("image/png");
+          } catch {
+            // Aman saat file:// (canvas tainted) -> fallback emblem vektor Kinenta
+            cachedLogoDataUrl = null;
+          }
+          resolve(cachedLogoDataUrl);
+        };
+        img.onerror = () => {
+          cachedLogoDataUrl = null;
+          resolve(null);
+        };
+        img.src = "LOGO KI BULAT.ico";
+      });
+    }
+
+    function buildCandidatePdfDoc(item, logoDataUrl) {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+
+      const marginX = 12;
+      const pageW = 210;
+      const contentW = pageW - marginX * 2; // 186mm
+      const p = item.penilaian;
+      const cfg = item.configSnapshot || APP_CONFIG.TEST;
+
+      // --- 1. KOP LAPORAN ---
+      if (logoDataUrl) {
+        try {
+          doc.addImage(logoDataUrl, "PNG", marginX, 9.5, 11, 11);
+        } catch {
+          drawVectorMonogram(doc, marginX + 5.5, 15);
+        }
+      } else {
+        drawVectorMonogram(doc, marginX + 5.5, 15);
+      }
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text("LAPORAN HASIL ASESMEN KRAEPELIN", marginX + 14, 14.2);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(71, 85, 105);
+      doc.text("Kinenta HR-Recruitment Assessment System", marginX + 14, 18.8);
+
+      doc.setFontSize(7.8);
+      doc.text(`Dicetak: ${formatDateTime(Date.now())}`, pageW - marginX, 14.2, { align: "right" });
+      doc.text("Dokumen Internal HR", pageW - marginX, 18.4, { align: "right" });
+
+      doc.setDrawColor(15, 23, 42);
+      doc.setLineWidth(0.55);
+      doc.line(marginX, 22.8, pageW - marginX, 22.8);
+
+      // --- 2. IDENTITAS PESERTA ---
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text(String(item.nama || "Peserta"), marginX, 29.2);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(51, 65, 85);
+      const metaLine = `Token: ${item.token}   •   Selesai: ${item.waktuSelesai}   •   Format: ${cfg.jumlahSesi} Kolom × ${cfg.soalPerSesi} Soal (${cfg.detikPerSesi} dtk)`;
+      doc.text(metaLine, marginX, 34);
+
+      doc.setDrawColor(203, 213, 225);
+      doc.setLineWidth(0.25);
+      doc.line(marginX, 37, pageW - marginX, 37);
+
+      // --- 3. 4 KARTU SKOR INTI (1 BARIS x 4 KOLOM HORIZONTAL) ---
+      const stripY = 40;
+      const stripH = 15.5;
+      const stripGap = 3;
+      const stripW = (contentW - stripGap * 3) / 4;
+      const stripCards = [
+        { val: String(item.totalBenar), lbl: "Total Benar", color: [4, 120, 87] },
+        { val: String(item.totalSalah), lbl: "Total Salah", color: [185, 28, 28] },
+        { val: String(item.totalTidakDijawab), lbl: "Tidak Dijawab", color: [100, 116, 139] },
+        { val: `${item.akurasiPersen}%`, lbl: "Akurasi Total", color: [3, 105, 161] }
+      ];
+
+      stripCards.forEach((sc, i) => {
+        const cx = marginX + i * (stripW + stripGap);
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineWidth(0.28);
+        doc.roundedRect(cx, stripY, stripW, stripH, 2, 2, "FD");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(13.5);
+        doc.setTextColor(...sc.color);
+        doc.text(sc.val, cx + stripW / 2, stripY + 7.8, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7.5);
+        doc.setTextColor(71, 85, 105);
+        doc.text(sc.lbl, cx + stripW / 2, stripY + 12.8, { align: "center" });
+      });
+
+      // --- 4. GRAFIK KURVA KRAEPELIN (VEKTOR TAJAM) ---
+      const chartY = 59;
+      const chartH = 64;
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(203, 213, 225);
+      doc.setLineWidth(0.28);
+      doc.roundedRect(marginX, chartY, contentW, chartH, 2.5, 2.5, "FD");
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      doc.setTextColor(3, 105, 161);
+      doc.text("GRAFIK KURVA KERJA KRAEPELIN (JAWABAN BENAR PER KOLOM)", marginX + 4, chartY + 5.8);
+
+      // Legenda Grafik
+      const legY = chartY + 5.2;
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(6.8);
+      doc.setTextColor(71, 85, 105);
+
+      doc.setDrawColor(2, 132, 199);
+      doc.setLineWidth(0.7);
+      doc.line(123, legY, 127.5, legY);
+      doc.text("Performa", 128.8, legY + 0.8);
+
+      doc.setDrawColor(5, 150, 105);
+      doc.setLineDashPattern([1.2, 1], 0);
+      doc.line(144.5, legY, 149, legY);
+      doc.setLineDashPattern([], 0);
+      doc.text("Rata-rata (Panker)", 150.3, legY + 0.8);
+
+      doc.setDrawColor(217, 119, 6);
+      doc.line(174.5, legY, 179, legY);
+      doc.text("Tren (Hanker)", 180.3, legY + 0.8);
+
+      // Area Plot Grafik
+      const sessions = item.sesiDetail || [];
+      const n = sessions.length;
+      const plotX = marginX + 11;
+      const plotY = chartY + 10.5;
+      const plotW = contentW - 16;
+      const plotH = 44.5;
+
+      if (n > 0) {
+        const vals = sessions.map((s) => Number(s.benar || 0));
+        const soalMax = Number(cfg.soalPerSesi || APP_CONFIG.TEST.soalPerSesi || 27);
+        const yMax = Math.max(soalMax, Math.max(...vals, 1), 5);
+
+        const xAt = (idx) => (n === 1 ? plotX + plotW / 2 : plotX + (idx / (n - 1)) * plotW);
+        const yAt = (v) => plotY + plotH - (Math.max(0, Math.min(yMax, v)) / yMax) * plotH;
+
+        // Grid Horizontal + Label Y
+        const ticks = 4;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.8);
+        for (let g = 0; g <= ticks; g++) {
+          const tickVal = Math.round((yMax / ticks) * g);
+          const gy = yAt(tickVal);
+          doc.setDrawColor(226, 232, 240);
+          doc.setLineWidth(0.2);
+          doc.line(plotX, gy, plotX + plotW, gy);
+          doc.setTextColor(100, 116, 139);
+          doc.text(String(tickVal), plotX - 2, gy + 1, { align: "right" });
+        }
+
+        // Garis Rata-Rata (Panker)
+        const meanVal = Number(p.panker?.nilai || (vals.reduce((a, b) => a + b, 0) / n));
+        const yAvg = yAt(meanVal);
+        doc.setDrawColor(5, 150, 105);
+        doc.setLineWidth(0.45);
+        doc.setLineDashPattern([1.6, 1.2], 0);
+        doc.line(plotX, yAvg, plotX + plotW, yAvg);
+        doc.setLineDashPattern([], 0);
+
+        // Garis Tren (Hanker)
+        if (n >= 2) {
+          const slope = Number(p.hanker?.slope || 0);
+          const meanX = (n + 1) / 2;
+          const intercept = meanVal - slope * meanX;
+          const yStart = yAt(intercept + slope * 1);
+          const yEnd = yAt(intercept + slope * n);
+          doc.setDrawColor(217, 119, 6);
+          doc.setLineWidth(0.55);
+          doc.line(xAt(0), yStart, xAt(n - 1), yEnd);
+        }
+
+        // Kurva Performa (Polyline Biru)
+        doc.setDrawColor(2, 132, 199);
+        doc.setLineWidth(0.65);
+        for (let i = 0; i < n - 1; i++) {
+          doc.line(xAt(i), yAt(vals[i]), xAt(i + 1), yAt(vals[i + 1]));
+        }
+
+        // Titik Data & Label Sumbu X
+        const stepX = n <= 15 ? 1 : n <= 30 ? 2 : 5;
+        const dotR = n <= 20 ? 1.05 : 0.72;
+        for (let i = 0; i < n; i++) {
+          const px = xAt(i);
+          const py = yAt(vals[i]);
+          doc.setFillColor(2, 132, 199);
+          doc.circle(px, py, dotR, "F");
+
+          if (n <= 15) {
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(6.5);
+            doc.setTextColor(15, 23, 42);
+            doc.text(String(vals[i]), px, py - 2, { align: "center" });
+          }
+
+          const colNo = sessions[i].sesi || i + 1;
+          if (i === 0 || i === n - 1 || colNo % stepX === 0) {
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(6.5);
+            doc.setTextColor(100, 116, 139);
+            doc.text(`K${colNo}`, px, plotY + plotH + 4.3, { align: "center" });
+          }
+        }
+      }
+
+      // --- 5. 5 KARTU ASPEK PENILAIAN (1 BARIS x 5 KOLOM) ---
+      const aspY = 127;
+      const aspH = 34.5;
+      const aspGap = 2.5;
+      const aspW = (contentW - aspGap * 4) / 5;
+      const trenSign = p.hanker.perubahanTren >= 0 ? `+${p.hanker.perubahanTren}` : `${p.hanker.perubahanTren}`;
+      const selisihSign = p.adaptasi.selisih >= 0 ? `+${p.adaptasi.selisih}` : `${p.adaptasi.selisih}`;
+
+      const aspectCards = [
+        {
+          title: "1. PANKER",
+          main: `${p.panker.nilai} /kol`,
+          cat: p.panker.kategori,
+          sub: "Rata-rata benar per kolom kerja."
+        },
+        {
+          title: "2. TIANKER",
+          main: `${item.akurasiPersen}%`,
+          cat: p.tianker.kategori,
+          sub: `Salah: ${item.totalSalah} dari ${item.totalBenar + item.totalSalah} dijawab.`
+        },
+        {
+          title: "3. JANKER",
+          main: `SD ${p.janker.standarDeviasi}`,
+          cat: p.janker.kategori,
+          sub: `Rentang ${p.janker.rentang} (Min ${p.janker.min}–Max ${p.janker.max}).`
+        },
+        {
+          title: "4. HANKER",
+          main: trenSign,
+          cat: p.hanker.kategori,
+          sub: `${p.hanker.arah} (Slope ${p.hanker.slope}).`
+        },
+        {
+          title: "5. ADAPTASI",
+          main: `Awal ${p.adaptasi.rataAwal}`,
+          cat: p.adaptasi.tipeKurva,
+          sub: `Selisih awal vs total: ${selisihSign}.`
+        }
+      ];
+
+      aspectCards.forEach((ac, idx) => {
+        const ax = marginX + idx * (aspW + aspGap);
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineWidth(0.28);
+        doc.roundedRect(ax, aspY, aspW, aspH, 2, 2, "FD");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7);
+        doc.setTextColor(71, 85, 105);
+        doc.text(ac.title, ax + 2.5, aspY + 5.2);
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text(ac.main, ax + 2.5, aspY + 11.4);
+
+        // Dot warna + kategori
+        const toneRgb = rgbForTone(ac.cat);
+        doc.setFillColor(...toneRgb);
+        doc.circle(ax + 3.6, aspY + 15.8, 0.95, "F");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(6.8);
+        doc.setTextColor(...toneRgb);
+        const catLines = doc.splitTextToSize(String(ac.cat || "-"), aspW - 7.5);
+        doc.text(catLines.slice(0, 2), ax + 5.6, aspY + 16.5);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.4);
+        doc.setTextColor(100, 116, 139);
+        const subLines = doc.splitTextToSize(ac.sub, aspW - 5);
+        doc.text(subLines.slice(0, 3), ax + 2.5, aspY + 23.8);
+      });
+
+      // --- 6. RINCIAN CAPAIAN PER KOLOM (FIT HINGGA 50 KOLOM DI 1 LEMBAR A4) ---
+      const secTitleY = 168.5;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      doc.setTextColor(3, 105, 161);
+      doc.text("RINCIAN CAPAIAN PER KOLOM (BENAR / SALAH / KOSONG)", marginX, secTitleY);
+
+      if (n > 0) {
+        const colsPerRow = n <= 15 ? 5 : n <= 30 ? 6 : 10;
+        const gapX = colsPerRow === 10 ? 1.6 : 2.5;
+        const gapY = colsPerRow === 10 ? 2.0 : 2.6;
+        const cellW = (contentW - gapX * (colsPerRow - 1)) / colsPerRow;
+        const rowsCount = Math.ceil(n / colsPerRow);
+        const maxAvailH = 108; // batas aman sampai y = 280mm
+        const idealCellH = colsPerRow === 10 ? 14 : 13;
+        const cellH = Math.min(idealCellH, (maxAvailH - gapY * (rowsCount - 1)) / Math.max(1, rowsCount));
+        const gridStartY = secTitleY + 3.2;
+
+        sessions.forEach((s, idx) => {
+          const rIdx = Math.floor(idx / colsPerRow);
+          const cIdx = idx % colsPerRow;
+          const x = marginX + cIdx * (cellW + gapX);
+          const y = gridStartY + rIdx * (cellH + gapY);
+
+          doc.setFillColor(248, 250, 252);
+          doc.setDrawColor(203, 213, 225);
+          doc.setLineWidth(0.22);
+          doc.roundedRect(x, y, cellW, cellH, 1.4, 1.4, "FD");
+
+          const colNo = s.sesi || idx + 1;
+          const b = s.benar || 0;
+          const sl = s.salah || 0;
+          const k = s.tidakDijawab || 0;
+
+          if (colsPerRow === 10) {
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(6.8);
+            doc.setTextColor(15, 23, 42);
+            doc.text(`K${colNo}`, x + cellW / 2, y + 4.8, { align: "center" });
+
+            doc.setFont("courier", "bold");
+            doc.setFontSize(6.5);
+            doc.setTextColor(4, 120, 87);
+            doc.text(`${b}`, x + cellW * 0.22, y + 10.2, { align: "center" });
+            doc.setTextColor(185, 28, 28);
+            doc.text(`${sl}`, x + cellW * 0.5, y + 10.2, { align: "center" });
+            doc.setTextColor(100, 116, 139);
+            doc.text(`${k}`, x + cellW * 0.78, y + 10.2, { align: "center" });
+          } else {
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(7.5);
+            doc.setTextColor(15, 23, 42);
+            doc.text(`Kolom ${colNo}`, x + 2.5, y + 4.8);
+
+            doc.setFont("courier", "bold");
+            doc.setFontSize(7.2);
+            doc.setTextColor(4, 120, 87);
+            doc.text(`B:${b}`, x + 2.5, y + 9.8);
+            doc.setTextColor(185, 28, 28);
+            doc.text(`S:${sl}`, x + cellW * 0.42, y + 9.8);
+            doc.setTextColor(100, 116, 139);
+            doc.text(`K:${k}`, x + cellW * 0.72, y + 9.8);
+          }
+        });
+      }
+
+      // --- 7. FOOTER HALAMAN ---
+      doc.setDrawColor(226, 232, 240);
+      doc.setLineWidth(0.25);
+      doc.line(marginX, 286, pageW - marginX, 286);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Kinenta HR-Recruitment Assessment System — Laporan Otomatis Tes Kraepelin Online", marginX, 290);
+      doc.text("Halaman 1 / 1", pageW - marginX, 290, { align: "right" });
+
+      return doc;
+    }
+
+    function drawVectorMonogram(doc, cx, cy) {
+      doc.setFillColor(10, 20, 40);
+      doc.setDrawColor(14, 165, 233);
+      doc.setLineWidth(0.5);
+      doc.circle(cx, cy, 5.2, "FD");
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(255, 255, 255);
+      doc.text("K", cx, cy + 1.3, { align: "center" });
+    }
+
+    // Download PDF Satuan (Auto-Rename: {Token} {SkorBenar} {Nama} {DD-MM-YYYY}.pdf)
+    btnDownloadSinglePdf.addEventListener("click", async () => {
+      if (!activeProfileItem) return;
+
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("Library PDF sedang tidak tersedia (offline). Dialihkan ke dialog Cetak Browser.");
+        triggerBrowserPrintWithAutoTitle(activeProfileItem);
+        return;
+      }
+
+      btnDownloadSinglePdf.disabled = true;
+      btnDownloadSinglePdf.textContent = "Membuat PDF...";
+      try {
+        const logoUrl = await loadLogoDataUrl();
+        const doc = buildCandidatePdfDoc(activeProfileItem, logoUrl);
+        const filename = `${AppUtils.buildPdfFilename(activeProfileItem)}.pdf`;
+        doc.save(filename);
+        showToast(`PDF tersimpan: ${filename}`);
+      } catch (err) {
+        showToast("Gagal membuat PDF: " + err.message);
+      } finally {
+        btnDownloadSinglePdf.disabled = false;
+        btnDownloadSinglePdf.textContent = "Download PDF";
+      }
+    });
+
+    // =========================================================
+    // 7. DOWNLOAD ZIP PDF PER TOKEN (Kraepelin_Token_XXXX_DD-MM-YYYY.zip)
+    // =========================================================
+    function openZipModalForPicker() {
+      const grouped = {};
+      resultsList.forEach((r) => {
+        if (!grouped[r.token]) grouped[r.token] = [];
+        grouped[r.token].push(r);
+      });
+
+      const tokenCodes = Object.keys(grouped).sort();
+      if (tokenCodes.length === 0) {
+        showToast("Belum ada data peserta untuk diunduh sebagai ZIP PDF.");
+        return;
+      }
+
+      // Jika hanya 1 token atau filter token sudah dipilih -> langsung unduh tanpa picker
+      if (filterToken.value !== "ALL") {
+        const list = grouped[filterToken.value] || [];
+        if (list.length === 0) {
+          showToast(`Belum ada hasil peserta pada Token ${filterToken.value}.`);
+          return;
+        }
+        startZipDownloadForToken(filterToken.value, list);
+        return;
+      }
+
+      if (tokenCodes.length === 1) {
+        startZipDownloadForToken(tokenCodes[0], grouped[tokenCodes[0]]);
+        return;
+      }
+
+      // Tampilkan pemilih token 1 klik
+      zipModalTitle.textContent = "Pilih Token untuk Download ZIP PDF";
+      zipModalSubtitle.textContent = "Setiap file ZIP berisi PDF 1 lembar A4 untuk seluruh peserta pada token tersebut.";
+      zipProgressBox.classList.remove("active");
+      zipTokenPicker.style.display = "flex";
+
+      zipTokenPicker.innerHTML = tokenCodes.map((code) => {
+        const count = grouped[code].length;
+        const label = tokensMap[code]?.label || "Batch Asesmen";
+        return `
+          <button type="button" class="zip-token-option" data-zip-token="${escapeHtml(code)}">
+            <div>
+              <div class="zip-opt-code">Token ${escapeHtml(code)}</div>
+              <div class="zip-opt-sub">${escapeHtml(label)}</div>
+            </div>
+            <span class="badge b-sky">${count} Peserta &darr;</span>
+          </button>
+        `;
+      }).join("");
+
+      modalZip.classList.add("open");
+    }
+
+    async function startZipDownloadForToken(tokenCode, list) {
+      if (isGeneratingZip) return;
+
+      if (!window.jspdf || !window.jspdf.jsPDF || typeof JSZip === "undefined") {
+        showToast("Fitur ZIP PDF memerlukan koneksi internet untuk memuat library jsPDF & JSZip.");
+        return;
+      }
+
+      isGeneratingZip = true;
+      btnDownloadZip.disabled = true;
+      btnCloseZip.disabled = true;
+
+      zipModalTitle.textContent = `Membuat Arsip ZIP — Token ${tokenCode}`;
+      zipModalSubtitle.textContent = `Merender ${list.length} dokumen PDF 1 lembar A4...`;
+      zipTokenPicker.style.display = "none";
+      zipProgressBox.classList.add("active");
+      zipProgressFill.style.width = "0%";
+      zipProgressLabel.textContent = `Menyiapkan PDF 0 / ${list.length}...`;
+      modalZip.classList.add("open");
+
+      try {
+        const logoUrl = await loadLogoDataUrl();
+        const zip = new JSZip();
+        const usedNames = {};
+
+        for (let i = 0; i < list.length; i++) {
+          const item = list[i];
+          zipProgressLabel.textContent = `Merender PDF ${i + 1} / ${list.length}: ${item.nama}`;
+          zipProgressFill.style.width = `${Math.round(((i + 1) / list.length) * 85)}%`;
+
+          // Beri jeda 1 frame agar UI progress tetap responsif dan tidak lag
+          await new Promise((resolve) => setTimeout(resolve, 10));
+
+          const doc = buildCandidatePdfDoc(item, logoUrl);
+          const pdfBlob = doc.output("arraybuffer");
+
+          let baseName = AppUtils.buildPdfFilename(item);
+          if (usedNames[baseName]) {
+            usedNames[baseName]++;
+            baseName = `${baseName} (${usedNames[baseName]})`;
+          } else {
+            usedNames[baseName] = 1;
+          }
+
+          zip.file(`${baseName}.pdf`, pdfBlob);
+        }
+
+        zipProgressLabel.textContent = "Mengompres file ZIP...";
+        zipProgressFill.style.width = "95%";
+
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        const latestTs = Math.max(...list.map((x) => x.submittedAt || 0), Date.now());
+        const dateTag = AppUtils.formatDateDDMMYYYY(latestTs);
+        const zipFilename = `Kraepelin_Token_${AppUtils.sanitizeFilename(tokenCode)}_${dateTag}.zip`;
+
+        zipProgressFill.style.width = "100%";
+
+        const blobUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = zipFilename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+
+        modalZip.classList.remove("open");
+        showToast(`ZIP berhasil diunduh: ${zipFilename} (${list.length} PDF).`);
+      } catch (err) {
+        showToast("Gagal membuat arsip ZIP: " + err.message);
+        modalZip.classList.remove("open");
+      } finally {
+        isGeneratingZip = false;
+        btnDownloadZip.disabled = false;
+        btnCloseZip.disabled = false;
+      }
+    }
+
+    btnDownloadZip.addEventListener("click", openZipModalForPicker);
+
+    zipTokenPicker.addEventListener("click", (e) => {
+      const opt = e.target.closest("[data-zip-token]");
+      if (!opt) return;
+      const code = opt.dataset.zipToken;
+      const list = resultsList.filter((r) => r.token === code);
+      if (list.length > 0) {
+        startZipDownloadForToken(code, list);
+      }
+    });
+
+    btnCloseZip.addEventListener("click", () => {
+      if (!isGeneratingZip) modalZip.classList.remove("open");
+    });
+
+    modalZip.addEventListener("click", (e) => {
+      if (e.target === modalZip && !isGeneratingZip) modalZip.classList.remove("open");
+    });
+
+    // =========================================================
+    // 8. HAPUS SATUAN PER PESERTA (+ AUTO UNLOCK NAMA)
+    // =========================================================
     function openDeleteOneModal(resultId) {
       const item = resultsList.find((r) => r.id === resultId);
       if (!item) return;
-      pendingDeleteId = resultId;
-      deleteOneInfo.innerHTML = `Hapus permanen hasil tes milik <strong>${escapeHtml(item.nama)}</strong> (Token <strong>${escapeHtml(item.token)}</strong>, selesai ${escapeHtml(item.waktuSelesai)})?`;
+      pendingDeleteItem = item;
+      deleteOneInfo.innerHTML = `Hapus permanen hasil tes milik <strong>${escapeHtml(item.nama)}</strong> (Token <strong>${escapeHtml(item.token)}</strong>, selesai ${escapeHtml(item.waktuSelesai)})?<br><br>Setelah dihapus, nama ini otomatis dapat digunakan login kembali pada token yang sama.`;
       modalDeleteOne.classList.add("open");
     }
 
     function closeDeleteOneModal() {
-      pendingDeleteId = null;
+      pendingDeleteItem = null;
       modalDeleteOne.classList.remove("open");
     }
 
@@ -2530,13 +3454,13 @@
     });
 
     btnConfirmDeleteOne.addEventListener("click", async () => {
-      if (!pendingDeleteId) return;
+      if (!pendingDeleteItem) return;
       btnConfirmDeleteOne.disabled = true;
       try {
-        await deleteSingleResult(pendingDeleteId);
+        await AppDB.deleteResult(pendingDeleteItem.id, pendingDeleteItem.token, pendingDeleteItem.nama);
         refreshOfflineIfNeeded();
         closeDeleteOneModal();
-        showToast("Data peserta berhasil dihapus.");
+        showToast("Data peserta dihapus & kunci nama telah dibuka kembali.");
       } catch (err) {
         showToast("Gagal menghapus peserta: " + err.message);
       } finally {
@@ -2544,7 +3468,6 @@
       }
     });
 
-    // Delegasi tombol aksi di tabel hasil
     resultsBody.addEventListener("click", (e) => {
       const viewBtn = e.target.closest("[data-view-id]");
       if (viewBtn) {
@@ -2558,7 +3481,7 @@
     });
 
     // =========================================================
-    // 7. EXPORT EXCEL (.XLSX 2 SHEET + FALLBACK .CSV OFFLINE)
+    // 9. EXPORT EXCEL (.XLSX 2 SHEET + FALLBACK .CSV OFFLINE)
     // =========================================================
     btnExportExcel.addEventListener("click", () => {
       const data = getFilteredResults();
@@ -2573,6 +3496,7 @@
           "No": idx + 1,
           "Token": r.token,
           "Nama Lengkap": r.nama,
+          "Mode Sesi": r.modePelaksanaan,
           "Waktu Selesai": r.waktuSelesai,
           "Total Benar": r.totalBenar,
           "Total Salah": r.totalSalah,
@@ -2611,9 +3535,9 @@
         });
       });
 
-      const dateTag = new Date().toISOString().slice(0, 10);
+      const dateTag = AppUtils.formatDateDDMMYYYY(Date.now());
       const batchTag = filterToken.value === "ALL" ? "SemuaBatch" : `Token_${filterToken.value}`;
-      const baseName = `Hasil_Kraepelin_Kinenta_${batchTag}_${dateTag}`;
+      const baseName = `Kraepelin_${batchTag}_${dateTag}`;
 
       if (typeof XLSX !== "undefined") {
         const wb = XLSX.utils.book_new();
@@ -2643,7 +3567,7 @@
     });
 
     // =========================================================
-    // 8. CLEAR SEMUA DATA FIREBASE (VERIFIKASI BERLAPIS)
+    // 10. CLEAR SEMUA DATA FIREBASE (VERIFIKASI BERLAPIS)
     // =========================================================
     function openClearAllModal() {
       chkConfirmClear.checked = false;
@@ -2693,7 +3617,7 @@
     });
 
     // =========================================================
-    // 9. LOGOUT & AKTIFKAN LISTENER REAL-TIME
+    // 11. LOGOUT & AKTIFKAN LISTENER REAL-TIME
     // =========================================================
     btnLogout.addEventListener("click", () => {
       sessionStorage.removeItem("krp_admin_auth");
