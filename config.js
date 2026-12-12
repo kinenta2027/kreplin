@@ -1,5 +1,5 @@
 // =========================================================
-// KONFIGURASI UTAMA SISTEM TES KRAEPELIN — KINENTA (v1.4)
+// KONFIGURASI UTAMA SISTEM TES KRAEPELIN — KINENTA V2.0
 // =========================================================
 
 const APP_CONFIG = {
@@ -12,19 +12,19 @@ const APP_CONFIG = {
     token: "2027"
   },
 
-  // Pengaturan Tes Sesuai Data Asli (Kraepelin_Dashboard_Master.xlsx)
-  // Catatan: 28 angka/kolom = 27 soal penjumlahan/kolom.
-  // 50 kolom x 30 detik = 25 menit (ubah detikPerSesi ke 15 untuk 12,5 menit).
-  // Untuk trial cepat sementara, cukup ubah jumlahSesi misal ke 3.
+  // Pengaturan Default Tes (Standar Lembar Kraepelin: 50 kolom × 27 soal × 30 dtk = 25 menit)
   TEST: {
-    useMasterData: true, // true = pakai 50 kolom asli Master Excel; false = acak
-    soalPerSesi: 27,     // 27 soal penjumlahan (dari 28 angka per kolom)
-    detikPerSesi: 30,    // 30 detik per kolom
-    jumlahSesi: 50       // 50 kolom penuh sesuai Master Data
+    soalPerSesi: 27,        // Jumlah soal penjumlahan per kolom
+    detikPerSesi: 30,       // Durasi waktu per kolom (detik)
+    jumlahSesi: 50,         // Total kolom (50 × 30 dtk = 25 menit)
+    transitionLockMs: 300,  // Jeda pengunci input saat pindah kolom (0,3 detik — fleksibel diubah)
+    stageCountdownSec: 5,   // Aba-aba bioskop sebelum mulai (5, 4, 3, 2, 1, 0)
+    stageWarningMin: 5      // Stopwatch layar proyektor berubah merah pada sisa ≤ 5 menit
   },
 
-  // Durasi aktif default token batch (jam)
+  // Pengaturan Default Token Batch
   DEFAULT_TOKEN_HOURS: 6,
+  DEFAULT_TOKEN_MODE: "serentak", // Default selalu "serentak" ("serentak" | "mandiri")
 
   // Konfigurasi Firebase RTDB
   FIREBASE: {
@@ -39,32 +39,87 @@ const APP_CONFIG = {
 };
 
 // =========================================================
-// MASTER DATA ASLI — 50 KOLOM x 28 ANGKA (POSISI 1 -> POSISI 28)
-// Sumber: Kraepelin_Dashboard_Master.xlsx (Sheet: MASTER_ANGKA)
+// SHARED UTILITIES (NORMALISASI NAMA, FORMAT TANGGAL, HELPER)
 // =========================================================
 
-const MASTER_KRAEPELIN_COLUMNS = [
-  // Kolom 01 - 05
-  "4927468929562281122966479772", "3816175862465925363591769657", "5557568195758421198963239151", "5642887535787488762377652432", "1316993375939267334782972163",
-  // Kolom 06 - 10
-  "7173785256688797146981769286", "5716656496532427259472248345", "1197744253362668879451518855", "6144316917758267911432526577", "5391478694136327432545649919",
-  // Kolom 11 - 15
-  "4555389485884715439543483799", "7986626327799332785521937694", "3178942573546236386895386324", "3527224833991146925595899233", "1255548621498885954538935974",
-  // Kolom 16 - 20
-  "2742637648148739526639938195", "2813719492794567767655328647", "3483174596542335757338393168", "6717642946635284919179427112", "2795345559164158774578817486",
-  // Kolom 21 - 25
-  "6183764177239895818823266224", "9429822171942793691747561219", "4491916862214432963862229925", "1247695138765797424191487459", "2737614567327399287715226533",
-  // Kolom 26 - 30
-  "1814136959595395562623121472", "6738494713796287791785921561", "7565849547125942946513724723", "3325734845794773652327717318", "2923782495349656513646864395",
-  // Kolom 31 - 35
-  "3821321526571798874651762666", "3793686199313147429737827639", "1429941739387132281419616573", "6933586671995134931441337748", "8694973215244478326637679153",
-  // Kolom 36 - 40
-  "9748884228578532234828783254", "1236938296896522576856811124", "4134543527417631915171583291", "9926664634224742652176737397", "7437429175587811524228443743",
-  // Kolom 41 - 45
-  "2576348393349195575398597424", "1684383212755635233362284621", "6914612393587324133178914512", "4334866345851422259277181247", "4723877529886223431528667847",
-  // Kolom 46 - 50
-  "1844234953254263618587155931", "7424946337378373862487674248", "2424525549564989661536699327", "1629571986399861862247544759", "2668765624594483257275331915"
-];
+const AppUtils = (() => {
+  function normalizeName(name) {
+    return String(name || "")
+      .trim()
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+  }
+
+  function makeNameKey(name) {
+    const cleaned = normalizeName(name)
+      .replace(/[.#$\[\]\/\\]/g, "")
+      .replace(/\s+/g, "_")
+      .replace(/[^a-z0-9_-]/g, "");
+    return cleaned || "peserta_" + Math.abs(hashCode(String(name || "")));
+  }
+
+  function hashCode(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = ((h << 5) - h + str.charCodeAt(i)) | 0;
+    }
+    return h;
+  }
+
+  function formatDateDDMMYYYY(ts) {
+    const d = ts ? new Date(ts) : new Date();
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const yyyy = d.getFullYear();
+    return `${dd}-${mm}-${yyyy}`;
+  }
+
+  function sanitizeFilename(str) {
+    return String(str || "")
+      .replace(/[\/\\:*?"<>|]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function buildPdfFilename(resultObj) {
+    const token = sanitizeFilename(resultObj.token || "0000");
+    const benar = Number(resultObj.totalBenar || 0);
+    const nama = sanitizeFilename(resultObj.nama || "Peserta");
+    const tgl = formatDateDDMMYYYY(resultObj.submittedAt || Date.now());
+    return `${token} ${benar} ${nama} ${tgl}`;
+  }
+
+  function getTokenMode(tokenData) {
+    if (tokenData && (tokenData.mode === "mandiri" || tokenData.mode === "serentak")) {
+      return tokenData.mode;
+    }
+    return APP_CONFIG.DEFAULT_TOKEN_MODE;
+  }
+
+  function getTokenStage(tokenData) {
+    if (tokenData && tokenData.stage && typeof tokenData.stage === "object") {
+      return tokenData.stage;
+    }
+    return { status: "idle", resetNonce: 0 };
+  }
+
+  function getTotalTestDurationSec(cfg = APP_CONFIG.TEST) {
+    const sesi = Number(cfg.jumlahSesi || APP_CONFIG.TEST.jumlahSesi);
+    const detik = Number(cfg.detikPerSesi || APP_CONFIG.TEST.detikPerSesi);
+    return sesi * detik;
+  }
+
+  return {
+    normalizeName,
+    makeNameKey,
+    formatDateDDMMYYYY,
+    sanitizeFilename,
+    buildPdfFilename,
+    getTokenMode,
+    getTokenStage,
+    getTotalTestDurationSec
+  };
+})();
 
 // =========================================================
 // ANALYZER 5 ASPEK KRAEPELIN (PANKER, TIANKER, JANKER, HANKER, ADAPTASI)
@@ -81,6 +136,7 @@ const KraepelinAnalyzer = (() => {
     const n = list.length;
 
     const soalPerSesi = (configSnapshot && configSnapshot.soalPerSesi) || APP_CONFIG.TEST.soalPerSesi;
+    const detikPerSesi = (configSnapshot && configSnapshot.detikPerSesi) || APP_CONFIG.TEST.detikPerSesi;
 
     const totalBenar = list.reduce((sum, s) => sum + (s.benar || 0), 0);
     const totalSalah = list.reduce((sum, s) => sum + (s.salah || 0), 0);
@@ -101,18 +157,22 @@ const KraepelinAnalyzer = (() => {
 
     const values = list.map((s) => s.benar || 0);
 
-    // 1. PANKER (Kecepatan Kerja = rata-rata jawaban benar per kolom)
+    // 1. PANKER (Kecepatan Kerja = rata-rata benar per kolom)
     const pankerNilai = round(totalBenar / n, 2);
-    const rasioKecepatan = soalPerSesi > 0 ? (pankerNilai / soalPerSesi) * 100 : 0;
-    let pankerKategori = "Lambat";
+    let pankerKategori = "Sedang";
     if (totalDijawab === 0) {
       pankerKategori = "Tidak Ada Jawaban";
-    } else if (rasioKecepatan >= 80) {
-      pankerKategori = "Sangat Cepat";
-    } else if (rasioKecepatan >= 62) {
-      pankerKategori = "Cepat";
-    } else if (rasioKecepatan >= 44) {
-      pankerKategori = "Sedang";
+    } else if (soalPerSesi <= 20) {
+      const pctTarget = (pankerNilai / soalPerSesi) * 100;
+      if (pctTarget >= 80) pankerKategori = "Tinggi (Skala Trial)";
+      else if (pctTarget >= 55) pankerKategori = "Cukup (Skala Trial)";
+      else pankerKategori = "Rendah (Skala Trial)";
+    } else {
+      const laju30Dtk = pankerNilai * (30 / Math.max(1, detikPerSesi));
+      if (laju30Dtk >= 25) pankerKategori = "Sangat Cepat";
+      else if (laju30Dtk >= 18) pankerKategori = "Cepat";
+      else if (laju30Dtk >= 12) pankerKategori = "Sedang";
+      else pankerKategori = "Lambat";
     }
 
     // 2. TIANKER (Ketelitian Kerja = total salah & persentase akurasi)
@@ -134,9 +194,9 @@ const KraepelinAnalyzer = (() => {
 
     let jankerKategori = "Fluktuatif";
     if (totalDijawab === 0) jankerKategori = "Tidak Terukur";
-    else if (standarDeviasi <= 1.8 || cvPersen <= 12) jankerKategori = "Sangat Stabil (Ajeg)";
-    else if (standarDeviasi <= 3.2 || cvPersen <= 22) jankerKategori = "Stabil";
-    else if (standarDeviasi <= 4.8) jankerKategori = "Cukup Stabil";
+    else if (standarDeviasi <= 1.5 || cvPersen <= 12) jankerKategori = "Sangat Stabil (Ajeg)";
+    else if (standarDeviasi <= 3.0 || cvPersen <= 22) jankerKategori = "Stabil";
+    else if (standarDeviasi <= 4.5) jankerKategori = "Cukup Stabil";
 
     // 4. HANKER (Ketahanan Kerja = kemiringan/slope regresi linear kolom 1..n)
     let slope = 0;
@@ -163,13 +223,13 @@ const KraepelinAnalyzer = (() => {
     if (totalDijawab === 0) {
       hankerArah = "Tidak Terukur";
       hankerKategori = "Tidak Terukur";
-    } else if (perubahanTren >= 1.5) {
+    } else if (perubahanTren >= 1.0) {
       hankerArah = "Meningkat";
       hankerKategori = "Daya Tahan Sangat Baik";
-    } else if (perubahanTren <= -3.0) {
+    } else if (perubahanTren <= -2.5) {
       hankerArah = "Menurun";
       hankerKategori = "Cepat Lelah";
-    } else if (perubahanTren <= -1.2) {
+    } else if (perubahanTren <= -1.0) {
       hankerArah = "Sedikit Menurun";
       hankerKategori = "Mulai Lelah";
     }
@@ -230,7 +290,7 @@ const KraepelinAnalyzer = (() => {
 })();
 
 // =========================================================
-// DATABASE ADAPTER (OTOMATIS FIREBASE RTDB / OFFLINE LOCALSTORAGE)
+// DATABASE ADAPTER V2.0 (FIREBASE RTDB + SYNC JAM + MODE SERENTAK)
 // =========================================================
 
 const AppDB = (() => {
@@ -241,6 +301,7 @@ const AppDB = (() => {
 
   let db = null;
   let onlineMode = false;
+  let serverTimeOffset = 0;
 
   if (!APP_CONFIG.FORCE_OFFLINE && typeof firebase !== "undefined") {
     try {
@@ -249,6 +310,11 @@ const AppDB = (() => {
       }
       db = firebase.database();
       onlineMode = true;
+
+      // Sinkronisasi offset jam server agar countdown serentak presisi di semua perangkat
+      db.ref(".info/serverTimeOffset").on("value", (snap) => {
+        serverTimeOffset = Number(snap.val() || 0);
+      });
     } catch (err) {
       console.warn("Firebase gagal dimuat, beralih ke mode offline:", err);
       onlineMode = false;
@@ -267,18 +333,35 @@ const AppDB = (() => {
     localStorage.setItem(key, JSON.stringify(data));
   }
 
+  function nowServer() {
+    return Date.now() + serverTimeOffset;
+  }
+
   return {
     isOnline() {
       return onlineMode;
     },
 
-    // --- OPERASI TOKEN ---
+    now() {
+      return nowServer();
+    },
+
+    // --- OPERASI TOKEN & MODE SERENTAK / MANDIRI ---
     async saveToken(tokenCode, tokenData) {
+      const payload = {
+        ...tokenData,
+        mode: tokenData.mode || APP_CONFIG.DEFAULT_TOKEN_MODE,
+        stage: tokenData.stage || {
+          status: "idle",
+          resetNonce: nowServer()
+        }
+      };
+
       if (onlineMode) {
-        return db.ref("tokens/" + tokenCode).set(tokenData);
+        return db.ref("tokens/" + tokenCode).set(payload);
       }
       const all = readLocal(LOCAL_KEYS.tokens);
-      all[tokenCode] = tokenData;
+      all[tokenCode] = payload;
       writeLocal(LOCAL_KEYS.tokens, all);
     },
 
@@ -302,50 +385,338 @@ const AppDB = (() => {
 
     listenTokens(callback) {
       if (onlineMode) {
-        db.ref("tokens").on("value", (snap) => {
-          callback(snap.val() || {});
-        });
-      } else {
-        callback(readLocal(LOCAL_KEYS.tokens));
-        window.addEventListener("storage", () => {
-          callback(readLocal(LOCAL_KEYS.tokens));
-        });
+        const ref = db.ref("tokens");
+        const handler = (snap) => callback(snap.val() || {});
+        ref.on("value", handler);
+        return () => ref.off("value", handler);
       }
+      callback(readLocal(LOCAL_KEYS.tokens));
+      const storageHandler = (e) => {
+        if (!e.key || e.key === LOCAL_KEYS.tokens) {
+          callback(readLocal(LOCAL_KEYS.tokens));
+        }
+      };
+      window.addEventListener("storage", storageHandler);
+      return () => window.removeEventListener("storage", storageHandler);
+    },
+
+    listenToken(tokenCode, callback) {
+      if (onlineMode) {
+        const ref = db.ref("tokens/" + tokenCode);
+        const handler = (snap) => callback(snap.exists() ? snap.val() : null);
+        ref.on("value", handler);
+        return () => ref.off("value", handler);
+      }
+      const emit = () => {
+        const all = readLocal(LOCAL_KEYS.tokens);
+        callback(all[tokenCode] || null);
+      };
+      emit();
+      const storageHandler = (e) => {
+        if (!e.key || e.key === LOCAL_KEYS.tokens) emit();
+      };
+      window.addEventListener("storage", storageHandler);
+      return () => window.removeEventListener("storage", storageHandler);
+    },
+
+    // Switch toggle antara "serentak" dan "mandiri" di kartu token
+    async setTokenMode(tokenCode, newMode) {
+      const modeVal = newMode === "mandiri" ? "mandiri" : "serentak";
+      const updates = { mode: modeVal };
+
+      // Saat dialihkan ke serentak, reset stage ke idle + resetNonce baru
+      // agar peserta yang telanjur mulai di mode mandiri otomatis ditarik ke ruang tunggu
+      if (modeVal === "serentak") {
+        updates.stage = {
+          status: "idle",
+          countdownStartAt: null,
+          testStartAt: null,
+          testEndAt: null,
+          resetNonce: nowServer()
+        };
+      }
+
+      if (onlineMode) {
+        return db.ref("tokens/" + tokenCode).update(updates);
+      }
+      const all = readLocal(LOCAL_KEYS.tokens);
+      if (all[tokenCode]) {
+        all[tokenCode] = { ...all[tokenCode], ...updates };
+        writeLocal(LOCAL_KEYS.tokens, all);
+      }
+    },
+
+    // Admin klik "Mulai" di layar proyektor -> siarkan countdown 5..0 & durasi 25 menit serentak
+    async startTokenStage(tokenCode) {
+      const now = nowServer();
+      const countdownSec = Number(APP_CONFIG.TEST.stageCountdownSec || 5);
+      const durationSec = AppUtils.getTotalTestDurationSec(APP_CONFIG.TEST);
+
+      // (countdownSec + 1) detik agar angka 5, 4, 3, 2, 1, 0 tampil penuh 1 detik per angka
+      const countdownStartAt = now;
+      const testStartAt = now + (countdownSec + 1) * 1000;
+      const testEndAt = testStartAt + durationSec * 1000;
+
+      const stagePayload = {
+        status: "running",
+        countdownSec,
+        durationSec,
+        countdownStartAt,
+        testStartAt,
+        testEndAt,
+        startedAt: now,
+        resetNonce: now
+      };
+
+      const updates = {
+        mode: "serentak",
+        stage: stagePayload
+      };
+
+      if (onlineMode) {
+        return db.ref("tokens/" + tokenCode).update(updates);
+      }
+      const all = readLocal(LOCAL_KEYS.tokens);
+      if (all[tokenCode]) {
+        all[tokenCode] = { ...all[tokenCode], ...updates };
+        writeLocal(LOCAL_KEYS.tokens, all);
+      }
+      return stagePayload;
+    },
+
+    async finishTokenStage(tokenCode) {
+      if (onlineMode) {
+        return db.ref(`tokens/${tokenCode}/stage/status`).set("finished");
+      }
+      const all = readLocal(LOCAL_KEYS.tokens);
+      if (all[tokenCode] && all[tokenCode].stage) {
+        all[tokenCode].stage.status = "finished";
+        writeLocal(LOCAL_KEYS.tokens, all);
+      }
+    },
+
+    async resetTokenStage(tokenCode) {
+      const resetPayload = {
+        status: "idle",
+        countdownStartAt: null,
+        testStartAt: null,
+        testEndAt: null,
+        resetNonce: nowServer()
+      };
+      if (onlineMode) {
+        return db.ref(`tokens/${tokenCode}/stage`).set(resetPayload);
+      }
+      const all = readLocal(LOCAL_KEYS.tokens);
+      if (all[tokenCode]) {
+        all[tokenCode].stage = resetPayload;
+        writeLocal(LOCAL_KEYS.tokens, all);
+      }
+    },
+
+    // --- OPERASI KEHADIRAN PESERTA & PROTEKSI ANTI-LOGIN GANDA ---
+    async setParticipantStatus(tokenCode, nama, status, extra = {}) {
+      const nameKey = AppUtils.makeNameKey(nama);
+      const payload = {
+        nama: String(nama || "").trim(),
+        normalizedName: AppUtils.normalizeName(nama),
+        status, // "waiting" | "testing" | "finished"
+        connected: true,
+        updatedAt: nowServer(),
+        ...extra
+      };
+
+      if (onlineMode) {
+        const ref = db.ref(`tokens/${tokenCode}/participants/${nameKey}`);
+        if (status === "waiting") {
+          // Jika peserta tutup tab saat masih di ruang tunggu, otomatis lepas slot
+          ref.onDisconnect().remove();
+        } else {
+          // Saat sudah mulai mengerjakan / selesai, kunci tetap bertahan walau tab ditutup
+          ref.onDisconnect().cancel();
+        }
+        return ref.set(payload);
+      }
+
+      const all = readLocal(LOCAL_KEYS.tokens);
+      if (all[tokenCode]) {
+        if (!all[tokenCode].participants) all[tokenCode].participants = {};
+        all[tokenCode].participants[nameKey] = payload;
+        writeLocal(LOCAL_KEYS.tokens, all);
+      }
+    },
+
+    async removeParticipantStatus(tokenCode, nama) {
+      if (!tokenCode || !nama) return;
+      const nameKey = AppUtils.makeNameKey(nama);
+
+      if (onlineMode) {
+        const ref = db.ref(`tokens/${tokenCode}/participants/${nameKey}`);
+        ref.onDisconnect().cancel();
+        return ref.remove();
+      }
+      const all = readLocal(LOCAL_KEYS.tokens);
+      if (all[tokenCode] && all[tokenCode].participants) {
+        delete all[tokenCode].participants[nameKey];
+        writeLocal(LOCAL_KEYS.tokens, all);
+      }
+    },
+
+    // Cek apakah nama sudah terpakai pada token yang sama (di /results maupun sesi aktif)
+    async checkDuplicateLogin(tokenCode, nama) {
+      const targetNorm = AppUtils.normalizeName(nama);
+      const nameKey = AppUtils.makeNameKey(nama);
+
+      if (onlineMode) {
+        const [resSnap, partSnap] = await Promise.all([
+          db.ref("results").once("value"),
+          db.ref(`tokens/${tokenCode}/participants/${nameKey}`).once("value")
+        ]);
+
+        const allResults = resSnap.val() || {};
+        const alreadyInResults = Object.values(allResults).some(
+          (r) => String(r.token) === String(tokenCode) && AppUtils.normalizeName(r.nama) === targetNorm
+        );
+        if (alreadyInResults) {
+          return { isDuplicate: true, source: "results" };
+        }
+
+        if (partSnap.exists()) {
+          const p = partSnap.val();
+          if (p.status === "testing" || p.status === "finished" || p.status === "waiting") {
+            return { isDuplicate: true, source: "active" };
+          }
+        }
+        return { isDuplicate: false };
+      }
+
+      // Mode offline
+      const allResults = readLocal(LOCAL_KEYS.results);
+      const alreadyInResults = Object.values(allResults).some(
+        (r) => String(r.token) === String(tokenCode) && AppUtils.normalizeName(r.nama) === targetNorm
+      );
+      if (alreadyInResults) return { isDuplicate: true, source: "results" };
+
+      const allTokens = readLocal(LOCAL_KEYS.tokens);
+      const part = allTokens[tokenCode]?.participants?.[nameKey];
+      if (part && (part.status === "testing" || part.status === "finished" || part.status === "waiting")) {
+        return { isDuplicate: true, source: "active" };
+      }
+      return { isDuplicate: false };
     },
 
     // --- OPERASI HASIL TES ---
     async saveResult(resultData) {
       if (onlineMode) {
-        return db.ref("results").push(resultData);
+        const pushed = await db.ref("results").push(resultData);
+        // Tandai status selesai di node participants token terkait
+        if (resultData.token && resultData.nama) {
+          await this.setParticipantStatus(resultData.token, resultData.nama, "finished");
+        }
+        return pushed;
       }
+
       const all = readLocal(LOCAL_KEYS.results);
       const id = "local_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
       all[id] = resultData;
       writeLocal(LOCAL_KEYS.results, all);
+      if (resultData.token && resultData.nama) {
+        await this.setParticipantStatus(resultData.token, resultData.nama, "finished");
+      }
+    },
+
+    // Hapus 1 peserta dari /results + otomatis buka kembali kunci namanya di token terkait
+    async deleteResult(resultId, tokenCode = null, nama = null) {
+      let targetToken = tokenCode;
+      let targetNama = nama;
+
+      if (onlineMode) {
+        if (!targetToken || !targetNama) {
+          const snap = await db.ref("results/" + resultId).once("value");
+          if (snap.exists()) {
+            const val = snap.val();
+            targetToken = targetToken || val.token;
+            targetNama = targetNama || val.nama;
+          }
+        }
+        await db.ref("results/" + resultId).remove();
+        if (targetToken && targetNama) {
+          await this.removeParticipantStatus(targetToken, targetNama);
+        }
+        return;
+      }
+
+      const all = readLocal(LOCAL_KEYS.results);
+      if (all[resultId]) {
+        targetToken = targetToken || all[resultId].token;
+        targetNama = targetNama || all[resultId].nama;
+        delete all[resultId];
+        writeLocal(LOCAL_KEYS.results, all);
+      }
+      if (targetToken && targetNama) {
+        await this.removeParticipantStatus(targetToken, targetNama);
+      }
     },
 
     listenResults(callback) {
       if (onlineMode) {
-        db.ref("results").on("value", (snap) => {
-          callback(snap.val() || {});
-        });
-      } else {
-        callback(readLocal(LOCAL_KEYS.results));
-        window.addEventListener("storage", () => {
-          callback(readLocal(LOCAL_KEYS.results));
-        });
+        const ref = db.ref("results");
+        const handler = (snap) => callback(snap.val() || {});
+        ref.on("value", handler);
+        return () => ref.off("value", handler);
       }
+      callback(readLocal(LOCAL_KEYS.results));
+      const storageHandler = (e) => {
+        if (!e.key || e.key === LOCAL_KEYS.results) {
+          callback(readLocal(LOCAL_KEYS.results));
+        }
+      };
+      window.addEventListener("storage", storageHandler);
+      return () => window.removeEventListener("storage", storageHandler);
+    },
+
+    listenResultsByToken(tokenCode, callback) {
+      return this.listenResults((allObj) => {
+        const filtered = Object.entries(allObj || {})
+          .filter(([, val]) => String(val.token) === String(tokenCode))
+          .map(([id, val]) => ({ id, ...val }));
+        callback(filtered);
+      });
     },
 
     async clearAllResults() {
       if (onlineMode) {
-        return db.ref("results").remove();
+        await db.ref("results").remove();
+        // Bersihkan juga daftar participants yang sudah berstatus finished agar nama terbuka kembali
+        const tokSnap = await db.ref("tokens").once("value");
+        const allTokens = tokSnap.val() || {};
+        const updates = {};
+        Object.keys(allTokens).forEach((code) => {
+          const parts = allTokens[code].participants || {};
+          Object.keys(parts).forEach((nameKey) => {
+            if (parts[nameKey].status === "finished") {
+              updates[`tokens/${code}/participants/${nameKey}`] = null;
+            }
+          });
+        });
+        if (Object.keys(updates).length > 0) {
+          await db.ref().update(updates);
+        }
+        return;
       }
+
       writeLocal(LOCAL_KEYS.results, {});
+      const allTokens = readLocal(LOCAL_KEYS.tokens);
+      Object.keys(allTokens).forEach((code) => {
+        const parts = allTokens[code].participants || {};
+        Object.keys(parts).forEach((nameKey) => {
+          if (parts[nameKey].status === "finished") delete parts[nameKey];
+        });
+      });
+      writeLocal(LOCAL_KEYS.tokens, allTokens);
     },
 
     async clearExpiredTokens() {
-      const now = Date.now();
+      const now = nowServer();
       if (onlineMode) {
         const snap = await db.ref("tokens").once("value");
         const all = snap.val() || {};
