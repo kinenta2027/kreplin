@@ -10,13 +10,11 @@
       --bg-black: #040812;
       --bg-navy: #0a1428;
       --surface-navy: #0e1b34;
-      --surface-card: rgba(14, 27, 52, 0.92);
       --surface-elevated: #142544;
       --sky: #0ea5e9;
       --sky-light: #38bdf8;
-      --sky-glow: rgba(56, 189, 248, 0.24);
       --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.3);
+      --border-strong: rgba(56, 189, 248, 0.34);
       --text-white: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
@@ -28,7 +26,7 @@
       --amber-light: #fbbf24;
       --red: #ef4444;
       --red-light: #f87171;
-      --purple: #a855f7;
+      --purple: #c084fc;
 
       --radius-lg: 16px;
       --radius-md: 12px;
@@ -63,7 +61,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(4, 8, 18, 0.88);
+      background: rgba(4, 8, 18, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
       padding: 10px 20px;
@@ -133,7 +131,6 @@
       text-transform: uppercase;
     }
 
-    /* Topbar Right Collapsible Control */
     .topbar-right {
       display: flex;
       align-items: center;
@@ -166,7 +163,7 @@
       font-size: 11.5px;
       font-weight: 700;
       color: #cbd5e1;
-      background: rgba(20, 37, 68, 0.85);
+      background: rgba(20, 37, 68, 0.88);
       border: 1px solid var(--border-subtle);
       padding: 5px 11px;
       border-radius: 999px;
@@ -438,6 +435,7 @@
       height: 8px;
       border-radius: 50%;
       background: var(--chip-color, #64748b);
+      flex-shrink: 0;
     }
 
     .versus-counter {
@@ -709,7 +707,6 @@
       white-space: nowrap;
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s;
       cursor: default;
-      position: relative;
     }
 
     .stacked-seg:hover {
@@ -1053,7 +1050,7 @@
     }
 
     /* =====================================================
-       BARIS 4: TABEL HASIL + SORT/RANKING
+       BARIS 4: TABEL HASIL SIMPEL, PROFESIONAL & FIT HP
        ===================================================== */
     .table-toolbar {
       display: flex;
@@ -1082,7 +1079,6 @@
     table.results-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1040px;
       font-size: 12.5px;
     }
 
@@ -1145,93 +1141,100 @@
       align-items: center;
       justify-content: center;
       min-width: 26px;
-      height: 24px;
+      height: 23px;
       padding: 0 6px;
-      border-radius: 7px;
+      border-radius: 6px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
-      background: rgba(148, 163, 184, 0.12);
+      background: rgba(148, 163, 184, 0.1);
       color: #cbd5e1;
     }
 
     .rank-top-1 {
-      background: rgba(251, 191, 36, 0.22);
+      background: rgba(251, 191, 36, 0.2);
       color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.45);
+      border: 1px solid rgba(251, 191, 36, 0.42);
     }
 
     .rank-top-2 {
-      background: rgba(203, 213, 225, 0.2);
+      background: rgba(203, 213, 225, 0.18);
       color: #f8fafc;
-      border: 1px solid rgba(203, 213, 225, 0.38);
+      border: 1px solid rgba(203, 213, 225, 0.35);
     }
 
     .rank-top-3 {
-      background: rgba(217, 119, 6, 0.22);
+      background: rgba(217, 119, 6, 0.2);
       color: #fdba74;
-      border: 1px solid rgba(251, 146, 60, 0.38);
+      border: 1px solid rgba(251, 146, 60, 0.35);
+    }
+
+    .token-cell-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--sky-light);
     }
 
     .cand-name {
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-white);
       font-size: 13px;
     }
 
-    .cand-meta {
+    .cand-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-
-    .token-pill-cell {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 800;
-      color: var(--sky-light);
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.26);
-      padding: 3px 8px;
-      border-radius: 7px;
-      display: inline-block;
-    }
-
-    .score-main {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--green-light);
-    }
-
-    .score-breakdown {
-      font-size: 10.8px;
       color: var(--text-muted);
       margin-top: 2px;
+      flex-wrap: wrap;
+    }
+
+    /* Indikator titik minimalis (bersih & tenang, tidak ramai) */
+    .dot-ind {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-green { background: #34d399; }
+    .dot-sky   { background: #38bdf8; }
+    .dot-amber { background: #fbbf24; }
+    .dot-red   { background: #f87171; }
+    .dot-slate { background: #94a3b8; }
+
+    .score-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
       white-space: nowrap;
     }
 
-    .aspect-val {
+    .score-b { color: var(--green-light); }
+    .score-sep { color: var(--text-dim); margin: 0 2px; font-weight: 500; }
+    .score-s { color: var(--red-light); font-weight: 700; }
+    .score-k { color: var(--text-muted); font-weight: 600; }
+
+    .aspect-main {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 800;
       color: var(--text-white);
       font-size: 12.5px;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-top: 3px;
+    .aspect-sub {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
       white-space: nowrap;
     }
-
-    .b-green { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.32); }
-    .b-sky   { background: rgba(14, 165, 233, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.32); }
-    .b-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.32); }
-    .b-red   { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.32); }
-    .b-slate { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
 
     .action-cell {
       display: flex;
@@ -1247,14 +1250,30 @@
       font-size: 13px;
     }
 
+    /* Badge hanya untuk modal profil */
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .b-green { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.32); }
+    .b-sky   { background: rgba(14, 165, 233, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.32); }
+    .b-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.32); }
+    .b-red   { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.32); }
+    .b-slate { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.28); }
+
     /* =====================================================
-       MODALS (SETTINGS, PROFIL KANDIDAT, CLEAR DATA)
+       MODALS (SETTINGS, PROFIL KANDIDAT, CLEAR DATA, PILIH ZIP)
        ===================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(2, 6, 16, 0.8);
+      background: rgba(2, 6, 16, 0.82);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -1289,7 +1308,7 @@
       gap: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-title {
@@ -1338,46 +1357,71 @@
     }
 
     /* Candidate Profile Modal Content */
-    .profile-header-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+    .profile-summary-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .p-stat-card {
       background: rgba(4, 9, 20, 0.65);
       border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 13px 15px;
-      margin-bottom: 14px;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .p-stat-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .p-stat-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 2px;
     }
 
     .profile-curve-box {
       background: rgba(4, 9, 20, 0.7);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .curve-legend-line {
+      display: inline-block;
+      width: 14px;
+      height: 0;
+      vertical-align: middle;
+      margin-right: 4px;
     }
 
     .aspect-cards-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .aspect-card {
       background: rgba(4, 9, 20, 0.65);
       border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 11px 10px;
+      border-radius: 10px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
     .aspect-card-lbl {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -1386,41 +1430,42 @@
 
     .aspect-card-val {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
       color: var(--text-white);
     }
 
     .aspect-card-note {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-dim);
     }
 
     .sesi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
     }
 
     .sesi-mini-card {
       background: rgba(4, 9, 20, 0.58);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 11px;
+      border-radius: 7px;
+      padding: 5px 4px;
+      font-size: 10.5px;
       text-align: center;
     }
 
     .sesi-mini-head {
       font-weight: 800;
       color: var(--sky-light);
-      margin-bottom: 2px;
+      font-size: 10px;
     }
 
     .sesi-mini-vals {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
+      font-size: 10px;
       color: #cbd5e1;
+      margin-top: 1px;
     }
 
     .check-row {
@@ -1443,6 +1488,33 @@
       width: 16px;
       height: 16px;
       flex-shrink: 0;
+    }
+
+    .zip-token-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .zip-token-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: rgba(4, 9, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-white);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .zip-token-btn:hover {
+      border-color: var(--sky-light);
+      background: rgba(14, 165, 233, 0.12);
     }
 
     /* Toast */
@@ -1471,7 +1543,7 @@
     }
 
     /* =====================================================
-       RESPONSIVE
+       RESPONSIVE (MOBILE <= 768px: TABEL 4 KOLOM PAS LAYAR HP)
        ===================================================== */
     @media (max-width: 1100px) {
       .charts-row {
@@ -1483,9 +1555,12 @@
       .aspect-cards-grid {
         grid-template-columns: repeat(3, 1fr);
       }
+      .sesi-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 768px) {
       .topbar {
         padding: 9px 12px;
       }
@@ -1506,8 +1581,19 @@
       .kpi-value {
         font-size: 26px;
       }
+      .profile-summary-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .aspect-cards-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .col-desktop-only {
+        display: none !important;
+      }
+      .results-table th,
+      .results-table td {
+        padding: 9px 8px;
+        font-size: 12px;
       }
       .collapsible-drawer.is-open {
         position: fixed;
@@ -1525,7 +1611,7 @@
     }
 
     /* =====================================================
-       PRINT / SAVE PDF (KERTAS PUTIH PROFESIONAL KINENTA)
+       PRINT / SAVE PDF (FIT 1 LEMBAR A4 KERTAS PUTIH KINENTA)
        ===================================================== */
     .print-only-header {
       display: none;
@@ -1534,12 +1620,14 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 14mm;
+        margin: 10mm;
       }
 
       body {
         background: #ffffff !important;
         color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
       }
 
       .topbar,
@@ -1547,6 +1635,7 @@
       .toast,
       #modalSettings,
       #modalClear,
+      #modalZipPicker,
       .no-print {
         display: none !important;
       }
@@ -1574,8 +1663,8 @@
         align-items: center;
         justify-content: space-between;
         border-bottom: 2px solid #0a1428;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
       }
 
       .print-brand {
@@ -1585,12 +1674,29 @@
       }
 
       .print-brand img {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
       }
 
-      .profile-header-card,
+      .profile-summary-4 {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 7px !important;
+        margin-bottom: 9px !important;
+      }
+
+      .aspect-cards-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+        gap: 6px !important;
+        margin-bottom: 9px !important;
+      }
+
+      .sesi-grid {
+        grid-template-columns: repeat(10, 1fr) !important;
+        gap: 4px !important;
+      }
+
+      .p-stat-card,
       .profile-curve-box,
       .aspect-card,
       .sesi-mini-card {
@@ -1600,28 +1706,31 @@
         break-inside: avoid;
       }
 
-      .modal-title,
-      .cand-name,
-      .aspect-card-val,
-      .panel-title {
-        color: #0f172a !important;
-      }
+      .p-stat-card { padding: 7px 6px !important; }
+      .p-stat-val { font-size: 17px !important; color: #0f172a !important; }
+      .profile-curve-box { padding: 9px 10px !important; margin-bottom: 9px !important; }
+      .aspect-card { padding: 7px 6px !important; gap: 2px !important; }
+      .aspect-card-val { font-size: 14px !important; color: #0f172a !important; }
+      .sesi-mini-card { padding: 3px 2px !important; }
+      .sesi-mini-head { font-size: 8.5px !important; color: #0284c7 !important; }
+      .sesi-mini-vals { font-size: 8.5px !important; color: #334155 !important; }
 
-      .modal-sub,
+      .p-stat-lbl,
       .aspect-card-lbl,
-      .aspect-card-note,
-      .sesi-mini-vals {
+      .aspect-card-note {
         color: #475569 !important;
-      }
-
-      .sesi-mini-head {
-        color: #0284c7 !important;
       }
 
       .badge {
         border: 1px solid #94a3b8 !important;
         color: #0f172a !important;
         background: #e2e8f0 !important;
+        font-size: 8.5px !important;
+        padding: 1px 5px !important;
+      }
+
+      #profileSvgWrap svg {
+        height: 175px !important;
       }
 
       #profileSvgWrap svg text {
@@ -1657,7 +1766,6 @@
     </div>
 
     <div class="topbar-right">
-      <!-- Panel tergulung default: terbuka saat ikon < diklik -->
       <div id="topbarDrawer" class="collapsible-drawer">
         <span id="testParamPill" class="param-pill">50 Kolom &bull; 27 Soal &bull; 30 dtk</span>
         <span id="serverStatusPill" class="status-pill pill-offline">
@@ -1666,7 +1774,6 @@
         </span>
       </div>
 
-      <!-- Tombol Chevron Minimalis (< / >) -->
       <button
         id="btnToggleTopbar"
         type="button"
@@ -1679,7 +1786,6 @@
         </svg>
       </button>
 
-      <!-- Ikon Keluar (Logout) -->
       <button
         id="btnLogout"
         type="button"
@@ -1720,7 +1826,6 @@
           </div>
         </div>
 
-        <!-- Pemilih Batch Mode Versus (Maks. 3 Batch) -->
         <div id="versusBar" class="versus-bar">
           <div id="versusChips" class="versus-chips"></div>
           <span id="versusCounter" class="versus-counter">0 / 3 Batch</span>
@@ -1827,7 +1932,7 @@
       <div class="panel-header">
         <div class="panel-title-group">
           <h2 class="panel-title">Manajemen Token Sesi (4 Digit)</h2>
-          <span class="panel-sub">Default <strong>Mode Serentak</strong> (Layar Proyektor). Geser <em>toggle</em> jika perlu Mode Mandiri.</span>
+          <span class="panel-sub">Default <strong>Mode Serentak</strong> (Layar Proyektor). Geser <em>toggle</em> untuk beralih ke Mode Mandiri.</span>
         </div>
         <div class="token-form">
           <input
@@ -1864,7 +1969,7 @@
         </div>
         <div class="toolbar-right">
           <button id="btnExportExcel" type="button" class="btn btn-emerald">Export Excel (.xlsx)</button>
-          <button id="btnExportZip" type="button" class="btn btn-secondary">Export ZIP Laporan</button>
+          <button id="btnExportZip" type="button" class="btn btn-secondary">Download ZIP PDF</button>
           <button id="btnOpenClearModal" type="button" class="btn btn-danger">Bersihkan Data Hasil</button>
         </div>
       </div>
@@ -1895,7 +2000,7 @@
             <option value="adaptasi">Sort: Adaptasi</option>
           </select>
           <button id="btnSortDir" type="button" class="btn btn-secondary btn-sm" title="Balik arah urutan">
-            <span id="sortDirText">↓ Tertinggi</span>
+            <span id="sortDirText">Per Token ↓</span>
           </button>
           <button id="btnResetSort" type="button" class="btn btn-secondary btn-sm" title="Kembali ke urutan default">
             Default
@@ -1907,16 +2012,16 @@
         <table class="results-table">
           <thead>
             <tr>
-              <th style="width: 54px;">Rank</th>
-              <th>Kandidat &amp; Rekomendasi</th>
-              <th class="sortable" data-sort="token">Token <span class="sort-arrow">↕</span></th>
-              <th class="sortable" data-sort="skor">Skor <span class="sort-arrow">↕</span></th>
-              <th class="sortable" data-sort="panker">Panker <span class="sort-arrow">↕</span></th>
-              <th class="sortable" data-sort="tianker">Tianker <span class="sort-arrow">↕</span></th>
-              <th class="sortable" data-sort="janker">Janker <span class="sort-arrow">↕</span></th>
-              <th class="sortable" data-sort="hanker">Hanker <span class="sort-arrow">↕</span></th>
-              <th class="sortable" data-sort="adaptasi">Adaptasi <span class="sort-arrow">↕</span></th>
-              <th style="width: 155px;">Aksi</th>
+              <th class="col-desktop-only" style="width: 52px;">Rank</th>
+              <th class="sortable" data-sort="token" style="width: 78px;">Token <span class="sort-arrow">↕</span></th>
+              <th>Nama</th>
+              <th class="sortable" data-sort="skor">Skor (B / S / K) <span class="sort-arrow">↕</span></th>
+              <th class="sortable col-desktop-only" data-sort="panker">Panker <span class="sort-arrow">↕</span></th>
+              <th class="sortable col-desktop-only" data-sort="tianker">Tianker <span class="sort-arrow">↕</span></th>
+              <th class="sortable col-desktop-only" data-sort="janker">Janker <span class="sort-arrow">↕</span></th>
+              <th class="sortable col-desktop-only" data-sort="hanker">Hanker <span class="sort-arrow">↕</span></th>
+              <th class="sortable col-desktop-only" data-sort="adaptasi">Adaptasi <span class="sort-arrow">↕</span></th>
+              <th style="width: 120px;">Aksi</th>
             </tr>
           </thead>
           <tbody id="resultsTableBody"></tbody>
@@ -1974,20 +2079,19 @@
   </div>
 
   <!-- =====================================================
-       MODAL 2: GRAFIK KURVA & PROFIL KANDIDAT (+ CETAK PDF)
+       MODAL 2: GRAFIK KURVA & PROFIL KANDIDAT (+ PDF 1 HALAMAN A4)
        ===================================================== -->
   <div id="modalProfile" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box modal-wide">
-      <!-- Kop khusus cetak PDF -->
       <div class="print-only-header">
         <div class="print-brand">
           <img src="LOGO KI BULAT.ico" alt="Kinenta" onerror="this.style.display='none';" />
           <div>
-            <div style="font-size: 16px; font-weight: 800; color: #0a1428;">LAPORAN HASIL ASESMEN KRAEPELIN</div>
-            <div style="font-size: 11px; color: #475569;">Kinenta HR-Recruitment Assessment System</div>
+            <div style="font-size: 15px; font-weight: 800; color: #0a1428;">LAPORAN HASIL ASESMEN KRAEPELIN</div>
+            <div id="printCandIdentity" style="font-size: 11px; color: #334155;">-</div>
           </div>
         </div>
-        <div id="printDateStamp" style="font-size: 11px; color: #475569; text-align: right;"></div>
+        <div id="printDateStamp" style="font-size: 10.5px; color: #475569; text-align: right;"></div>
       </div>
 
       <div class="modal-head no-print">
@@ -1995,21 +2099,23 @@
           <h3 id="profileModalTitle" class="modal-title">Profil &amp; Kurva Kraepelin</h3>
           <p id="profileModalSub" class="modal-sub">-</p>
         </div>
-        <div style="display: flex; gap: 8px;">
-          <button id="btnPrintPdf" type="button" class="btn btn-primary btn-sm">Cetak / Simpan PDF</button>
+        <div style="display: flex; gap: 7px; flex-wrap: wrap;">
+          <button id="btnDownloadSinglePdf" type="button" class="btn btn-primary btn-sm">Download PDF</button>
+          <button id="btnPrintPdf" type="button" class="btn btn-secondary btn-sm">Cetak</button>
           <button type="button" class="icon-btn" data-close-modal="modalProfile">&times;</button>
         </div>
       </div>
 
-      <div id="profileHeaderCard" class="profile-header-card"></div>
+      <!-- 4 Kartu Skor Ringkas Sejajar 1 Baris (Fit A4) -->
+      <div id="profileSummary4" class="profile-summary-4"></div>
 
       <div class="profile-curve-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-          <strong style="font-size: 13px;">Grafik Kurva Kraepelin (Jawaban Benar per Kolom)</strong>
-          <div style="display:flex; gap:12px; font-size:11px; color:#94a3b8;">
-            <span><span style="color:#38bdf8;">━</span> Kurva Benar</span>
-            <span><span style="color:#34d399;">┄</span> Rata-rata (Panker)</span>
-            <span><span style="color:#fbbf24;">━</span> Garis Tren (Hanker)</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong style="font-size: 12.5px;">Grafik Kurva Kraepelin (Jawaban Benar per Kolom)</strong>
+          <div style="display:flex; gap:12px; font-size:10.5px; color:#94a3b8;">
+            <span><span class="curve-legend-line" style="border-top:2.5px solid #38bdf8;"></span>Kurva Benar</span>
+            <span><span class="curve-legend-line" style="border-top:2px dashed #34d399;"></span>Rata-rata (Panker)</span>
+            <span><span class="curve-legend-line" style="border-top:2px solid #fbbf24;"></span>Garis Tren (Hanker)</span>
           </div>
         </div>
         <div id="profileSvgWrap"></div>
@@ -2018,7 +2124,7 @@
       <div id="profileAspectGrid" class="aspect-cards-grid"></div>
 
       <div>
-        <div style="font-size: 12px; font-weight: 800; margin-bottom: 8px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px;">
+        <div style="font-size: 11px; font-weight: 800; margin-bottom: 6px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.6px;">
           Rincian Skor Per Kolom (Benar / Salah / Kosong)
         </div>
         <div id="profileSesiGrid" class="sesi-grid"></div>
@@ -2027,7 +2133,23 @@
   </div>
 
   <!-- =====================================================
-       MODAL 3: VERIFIKASI BERSIHKAN SEMUA DATA HASIL
+       MODAL 3: PEMILIH TOKEN UNTUK DOWNLOAD ZIP PDF
+       ===================================================== -->
+  <div id="modalZipPicker" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">Pilih Token Batch untuk ZIP PDF</h3>
+          <p class="modal-sub">Arsip ZIP dibuat rapi per token agar mudah diarsipkan HR.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="modalZipPicker">&times;</button>
+      </div>
+      <div id="zipTokenList" class="zip-token-list"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL 4: VERIFIKASI BERSIHKAN SEMUA DATA HASIL
        ===================================================== -->
   <div id="modalClear" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
@@ -2068,19 +2190,22 @@
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-  <!-- SheetJS (Export Excel .xlsx) & JSZip (Export ZIP) dengan fallback otomatis jika offline -->
+  <!-- Library Export: SheetJS (.xlsx), jsPDF (PDF Vektor 1 Hal A4), JSZip (.zip) -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <!-- Konfigurasi & Adapter Database -->
   <script src="config.js"></script>
 
   <script>
     // =========================================================
-    // 1. PROTEKSI SESI ADMIN & INISIALISASI PARAMETER
+    // 1. PROTEKSI SESI ADMIN (SINKRON DENGAN index.html: krp_admin_auth)
     // =========================================================
     (function guardAdminSession() {
-      const hasAdmin = sessionStorage.getItem("krp_admin_auth") === "true";
-      if (!hasAdmin) {
+      const isAuthed =
+        sessionStorage.getItem("krp_admin_auth") === "true" ||
+        sessionStorage.getItem("krp_admin") === "true";
+      if (!isAuthed) {
         window.location.replace("index.html");
       }
     })();
@@ -2094,54 +2219,52 @@
       (window.APP_CONFIG && APP_CONFIG.ADMIN && (APP_CONFIG.ADMIN.token || APP_CONFIG.ADMIN.password)) || "2027"
     );
     const MAX_TOTAL_SOAL = Number(TEST_CFG.jumlahSesi || 50) * Number(TEST_CFG.soalPerSesi || 27);
-
-    // Palet warna garis Versus (maksimal 3 batch)
     const VERSUS_COLORS = ["#38bdf8", "#34d399", "#fbbf24"];
 
-    // 4 Kategori Rekomendasi Psikologi
     const REC_CATEGORIES = [
-      { key: "sangatDisarankan", label: "Sangat Disarankan", color: "#10b981", badgeClass: "b-green", darkText: true },
-      { key: "disarankan",       label: "Disarankan",        color: "#0ea5e9", badgeClass: "b-sky",   darkText: true },
-      { key: "dipertimbangkan",  label: "Dipertimbangkan",   color: "#f59e0b", badgeClass: "b-amber", darkText: true },
-      { key: "kurangDisarankan", label: "Kurang Disarankan", color: "#ef4444", badgeClass: "b-red",   darkText: false }
+      { key: "sangatDisarankan", label: "Sangat Disarankan", color: "#10b981", dotClass: "dot-green", badgeClass: "b-green", darkText: true },
+      { key: "disarankan",       label: "Disarankan",        color: "#0ea5e9", dotClass: "dot-sky",   badgeClass: "b-sky",   darkText: true },
+      { key: "dipertimbangkan",  label: "Dipertimbangkan",   color: "#f59e0b", dotClass: "dot-amber", badgeClass: "b-amber", darkText: true },
+      { key: "kurangDisarankan", label: "Kurang Disarankan", color: "#ef4444", dotClass: "dot-red",   badgeClass: "b-red",   darkText: false }
     ];
 
-    // State Utama Dashboard
-    let allTokensMap = {};         // { "4821": { ... } } (tanpa _system_settings)
-    let allResultsList = [];       // Array hasil ternormalisasi
+    // State Utama
+    let allTokensMap = {};
+    let allResultsList = [];
     let activeProfileRow = null;
 
     // State Chart & Versus
-    let selectedChartBatch = "";   // Default: batch terakhir
+    let selectedChartBatch = "";
     let versusMode = false;
-    let versusBatches = [];        // Maksimal 3 kode token
+    let versusBatches = [];
 
     // State Filter & Sort Tabel
     let filterToken = "ALL";
     let searchQuery = "";
-    let sortField = "default";     // default | token | skor | panker | tianker | janker | hanker | adaptasi
-    let sortDir = "desc";          // desc | asc
+    let sortField = "default";
+    let sortDir = "desc";
 
-    // State Standar Skor Minimal (tersinkron dengan tokens/_system_settings)
+    // =========================================================
+    // 2. STANDAR SKOR MINIMAL REKOMENDASI (DEFAULT 900 / 700 / 500)
+    // =========================================================
     function getDefaultThresholds() {
       if (window.RecommendationEngine && typeof RecommendationEngine.getDefaultThresholds === "function") {
-        return normalizeThresholds(RecommendationEngine.getDefaultThresholds(TEST_CFG));
+        try {
+          return normalizeThresholds(RecommendationEngine.getDefaultThresholds());
+        } catch {}
+      }
+      if (window.RecommendationEngine && RecommendationEngine.DEFAULTS) {
+        return normalizeThresholds(RecommendationEngine.DEFAULTS);
       }
       return {
-        sangatDisarankan: Math.round(MAX_TOTAL_SOAL * 0.72),
-        disarankan: Math.round(MAX_TOTAL_SOAL * 0.56),
-        dipertimbangkan: Math.round(MAX_TOTAL_SOAL * 0.40)
+        sangatDisarankan: 900,
+        disarankan: 700,
+        dipertimbangkan: 500
       };
     }
 
-    let recThresholds = getDefaultThresholds();
-
     function normalizeThresholds(raw) {
-      const def = {
-        sangatDisarankan: Math.round(MAX_TOTAL_SOAL * 0.72),
-        disarankan: Math.round(MAX_TOTAL_SOAL * 0.56),
-        dipertimbangkan: Math.round(MAX_TOTAL_SOAL * 0.40)
-      };
+      const def = { sangatDisarankan: 900, disarankan: 700, dipertimbangkan: 500 };
       if (!raw || typeof raw !== "object") return def;
       const src = raw.thresholds || raw.recommendationThresholds || raw.recommendation || raw;
       const s = Number(src.sangatDisarankan ?? src.minSangatDisarankan ?? src.sangat ?? def.sangatDisarankan);
@@ -2154,19 +2277,10 @@
       };
     }
 
+    let recThresholds = getDefaultThresholds();
+
     function evaluateRecommendation(row) {
       const skor = Number(row.totalBenar || 0);
-      if (window.RecommendationEngine && typeof RecommendationEngine.evaluate === "function") {
-        try {
-          const out = RecommendationEngine.evaluate(skor, recThresholds);
-          if (out && out.key) {
-            const matched = REC_CATEGORIES.find((c) => c.key === out.key);
-            if (matched) return matched;
-          }
-        } catch {
-          // Lanjut ke evaluator standar di bawah
-        }
-      }
       if (skor >= recThresholds.sangatDisarankan) return REC_CATEGORIES[0];
       if (skor >= recThresholds.disarankan) return REC_CATEGORIES[1];
       if (skor >= recThresholds.dipertimbangkan) return REC_CATEGORIES[2];
@@ -2174,7 +2288,7 @@
     }
 
     // =========================================================
-    // 2. UTILITIES & ANALYZER FALLBACK (5 ASPEK KRAEPELIN)
+    // 3. UTILITIES & NORMALISASI DATA PESERTA (5 ASPEK)
     // =========================================================
     function escapeHtml(str) {
       return String(str ?? "")
@@ -2194,6 +2308,24 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
+    function formatDateDDMMYYYY(ts) {
+      const d = ts ? new Date(ts) : new Date();
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}-${mm}-${yyyy}`;
+    }
+
+    function sanitizeFilenamePart(str) {
+      return String(str || "Kandidat").replace(/[\\/:*?"<>|]+/g, "").trim();
+    }
+
+    function buildPdfFilename(row) {
+      const dateStr = formatDateDDMMYYYY(row.submittedAt || Date.now());
+      const safeName = sanitizeFilenamePart(row.nama);
+      return `${row.token} ${row.totalBenar} ${safeName} ${dateStr}.pdf`;
+    }
+
     function fallbackAnalyze(sesiDetail, cfgSnapshot) {
       const arr = Array.isArray(sesiDetail) ? sesiDetail : [];
       const n = arr.length || 1;
@@ -2207,11 +2339,10 @@
       const akurasi = totalDijawab > 0 ? (totalBenar / totalDijawab) * 100 : 0;
       const maxVal = benars.length ? Math.max(...benars) : 0;
       const minVal = benars.length ? Math.min(...benars) : 0;
-      const rangeVal = maxVal - minVal;
+      const rentang = maxVal - minVal;
       const variance = benars.reduce((sum, v) => sum + Math.pow(v - pankerVal, 2), 0) / n;
       const sdVal = Math.sqrt(variance);
 
-      // Slope regresi linear (Hanker)
       let slope = 0;
       if (benars.length >= 2) {
         const meanX = (benars.length + 1) / 2;
@@ -2224,26 +2355,27 @@
         slope = den > 0 ? num / den : 0;
       }
 
-      // Adaptasi (30% awal vs rata-rata keseluruhan)
-      const earlyCount = Math.max(1, Math.ceil(n * 0.3));
-      const earlyAvg = benars.slice(0, earlyCount).reduce((a, b) => a + b, 0) / earlyCount;
-      const adaptRatio = pankerVal > 0 ? earlyAvg / pankerVal : 1;
+      const earlyCount = Math.max(1, Math.floor(n * 0.3));
+      const rataAwal = benars.slice(0, earlyCount).reduce((a, b) => a + b, 0) / earlyCount;
+      const selisih = rataAwal - pankerVal;
+      const persenSelisih = pankerVal > 0 ? (selisih / pankerVal) * 100 : 0;
 
       const pankerPct = (pankerVal / soalPer) * 100;
       const pankerKat = pankerPct >= 80 ? "Sangat Cepat" : pankerPct >= 62 ? "Cepat" : pankerPct >= 45 ? "Sedang" : "Lambat";
-      const tiankerKat = akurasi >= 97 ? "Sangat Teliti" : akurasi >= 92 ? "Teliti" : akurasi >= 84 ? "Cukup Teliti" : "Kurang Teliti";
-      const jankerKat = sdVal <= 2 ? "Sangat Stabil" : sdVal <= 3.5 ? "Stabil" : sdVal <= 5.5 ? "Cukup Stabil" : "Fluktuatif";
-      const hankerKat = slope >= 0.08 ? "Menanjak" : slope >= -0.05 ? "Stabil" : "Menurun";
-      const adaptKat = adaptRatio >= 1.08 ? "Cepat Panas" : adaptRatio <= 0.92 ? "Lambat Panas" : "Stabil";
+      const tiankerKat = akurasi >= 97 ? "Sangat Teliti" : akurasi >= 92 ? "Teliti" : akurasi >= 85 ? "Cukup Teliti" : "Kurang Teliti";
+      const jankerKat = sdVal <= 1.5 ? "Sangat Stabil" : sdVal <= 3.0 ? "Stabil" : sdVal <= 4.5 ? "Cukup Stabil" : "Fluktuatif";
+      const trenTotal = slope * (n - 1);
+      const hankerKat = trenTotal >= 1.0 ? "Daya Tahan Sangat Baik" : trenTotal <= -2.5 ? "Cepat Lelah" : trenTotal <= -1.0 ? "Mulai Lelah" : "Daya Tahan Stabil";
+      const tipeKurva = persenSelisih >= 12 ? "Cepat Panas" : persenSelisih <= -12 ? "Lambat Panas" : "Adaptasi Stabil";
 
       return {
         akurasiPersen: Number(akurasi.toFixed(1)),
         penilaian: {
           panker: { nilai: Number(pankerVal.toFixed(2)), kategori: pankerKat },
-          tianker: { nilai: Number(akurasi.toFixed(1)), totalSalah, kategori: tiankerKat },
-          janker: { nilai: Number(sdVal.toFixed(2)), range: rangeVal, min: minVal, max: maxVal, sd: Number(sdVal.toFixed(2)), kategori: jankerKat },
-          hanker: { nilai: Number(slope.toFixed(3)), slope: Number(slope.toFixed(3)), kategori: hankerKat },
-          adaptasi: { nilai: Number(adaptRatio.toFixed(2)), rataAwal: Number(earlyAvg.toFixed(2)), kategori: adaptKat }
+          tianker: { totalSalah, akurasiPersen: Number(akurasi.toFixed(1)), kategori: tiankerKat },
+          janker: { rentang, min: minVal, max: maxVal, standarDeviasi: Number(sdVal.toFixed(2)), kategori: jankerKat },
+          hanker: { slope: Number(slope.toFixed(3)), perubahanTren: Number(trenTotal.toFixed(2)), kategori: hankerKat },
+          adaptasi: { rataAwal: Number(rataAwal.toFixed(2)), rataTotal: Number(pankerVal.toFixed(2)), selisih: Number(selisih.toFixed(2)), tipeKurva }
         }
       };
     }
@@ -2282,12 +2414,11 @@
         ? Number(akurasiPersen)
         : (totalDijawab > 0 ? Number(((totalBenar / totalDijawab) * 100).toFixed(1)) : 0);
 
-      // Ekstrak nilai numerik yang aman untuk sorting di berbagai struktur penilaian
-      const pankerNum = Number(penilaian.panker?.nilai ?? penilaian.panker?.rataRata ?? (sesiDetail.length ? totalBenar / sesiDetail.length : 0));
-      const tiankerNum = Number(penilaian.tianker?.akurasi ?? penilaian.tianker?.akurasiPersen ?? (Number.isFinite(akurasiNum) ? akurasiNum : 0));
-      const jankerNum = Number(penilaian.janker?.sd ?? penilaian.janker?.nilai ?? penilaian.janker?.rentang ?? penilaian.janker?.range ?? 0);
+      const pankerNum = Number(penilaian.panker?.nilai ?? (sesiDetail.length ? totalBenar / sesiDetail.length : 0));
+      const tiankerNum = Number(penilaian.tianker?.akurasiPersen ?? penilaian.tianker?.akurasi ?? akurasiNum);
+      const jankerNum = Number(penilaian.janker?.standarDeviasi ?? penilaian.janker?.sd ?? penilaian.janker?.nilai ?? penilaian.janker?.rentang ?? 0);
       const hankerNum = Number(penilaian.hanker?.slope ?? penilaian.hanker?.nilai ?? 0);
-      const adaptNum = Number(penilaian.adaptasi?.rasio ?? penilaian.adaptasi?.nilai ?? 1);
+      const adaptNum = Number(penilaian.adaptasi?.selisih ?? penilaian.adaptasi?.rataAwal ?? penilaian.adaptasi?.nilai ?? 0);
 
       return {
         id: raw.id || id,
@@ -2308,31 +2439,41 @@
           hanker: hankerNum,
           adaptasi: adaptNum
         },
+        labels: {
+          panker: penilaian.panker?.kategori || "-",
+          tianker: penilaian.tianker?.kategori || "-",
+          janker: penilaian.janker?.kategori || "-",
+          hanker: penilaian.hanker?.kategori || "-",
+          adaptasi: penilaian.adaptasi?.tipeKurva || penilaian.adaptasi?.kategori || "-"
+        },
         configSnapshot: cfgSnap,
         sesiDetail
       };
     }
 
-    function getCategoryBadgeClass(text) {
+    function getToneFromLabel(text) {
       const t = String(text || "").toLowerCase();
-      if (t.includes("sangat cepat") || t.includes("sangat teliti") || t.includes("sangat stabil") || t.includes("menanjak") || t.includes("cepat beradaptasi") || t.includes("cepat panas") || t.includes("sangat disarankan")) {
-        return "b-green";
+      if (t.includes("sangat cepat") || t.includes("sangat teliti") || t.includes("sangat stabil") || t.includes("sangat baik") || t.includes("meningkat") || t.includes("tinggi")) {
+        return { dot: "dot-green", badge: "b-green" };
       }
-      if (t.includes("cepat") || t.includes("teliti") || t.includes("stabil") || t.includes("disarankan")) {
-        return "b-sky";
+      if (t.includes("cepat") || t.includes("teliti") || t.includes("stabil") || t.includes("adaptasi stabil")) {
+        return { dot: "dot-sky", badge: "b-sky" };
       }
-      if (t.includes("sedang") || t.includes("cukup") || t.includes("lambat panas") || t.includes("dipertimbangkan")) {
-        return "b-amber";
+      if (t.includes("sedang") || t.includes("cukup") || t.includes("lambat panas") || t.includes("mulai lelah") || t.includes("warm")) {
+        return { dot: "dot-amber", badge: "b-amber" };
       }
-      if (t.includes("lambat") || t.includes("kurang") || t.includes("fluktuatif") || t.includes("menurun")) {
-        return "b-red";
+      if (t.includes("lambat") || t.includes("kurang") || t.includes("fluktuatif") || t.includes("lelah") || t.includes("menurun") || t.includes("rendah")) {
+        return { dot: "dot-red", badge: "b-red" };
       }
-      return "b-slate";
+      return { dot: "dot-slate", badge: "b-slate" };
+    }
+
+    function nowServer() {
+      return (window.AppDB && typeof AppDB.now === "function") ? AppDB.now() : Date.now();
     }
 
     function formatRemaining(expiresAt) {
-      const now = (window.AppDB && typeof AppDB.now === "function") ? AppDB.now() : Date.now();
-      const diff = Number(expiresAt || 0) - now;
+      const diff = Number(expiresAt || 0) - nowServer();
       if (diff <= 0) return { expired: true, text: "Expired" };
       const mins = Math.floor(diff / 60000);
       const hrs = Math.floor(mins / 60);
@@ -2342,7 +2483,7 @@
     }
 
     // =========================================================
-    // 3. TOPBAR COLLAPSIBLE (< / >) & STATUS SISTEM
+    // 4. TOPBAR COLLAPSIBLE (< / >) & STATUS SISTEM
     // =========================================================
     const topbarDrawer = document.getElementById("topbarDrawer");
     const btnToggleTopbar = document.getElementById("btnToggleTopbar");
@@ -2355,7 +2496,7 @@
     const isFirebaseOnline = Boolean(window.AppDB && typeof AppDB.isOnline === "function" && AppDB.isOnline());
     if (isFirebaseOnline) {
       serverStatusPill.className = "status-pill pill-online";
-      serverStatusText.textContent = "Server Online (RTDB)";
+      serverStatusText.textContent = "Sistem Aktif";
     } else {
       serverStatusPill.className = "status-pill pill-offline";
       serverStatusText.textContent = "Mode Lokal";
@@ -2369,29 +2510,25 @@
 
     document.getElementById("btnLogout").addEventListener("click", () => {
       sessionStorage.removeItem("krp_admin_auth");
+      sessionStorage.removeItem("krp_admin");
       window.location.href = "index.html";
     });
 
     // =========================================================
-    // 4. SINKRONISASI PENGATURAN SKOR MINIMAL (tokens/_system_settings)
+    // 5. SINKRONISASI PENGATURAN SKOR MINIMAL (tokens/_system_settings)
     // =========================================================
     const SETTINGS_LOCAL_KEY = "krp_system_settings_v21";
 
     function loadSettingsFromLocal() {
       try {
         const raw = localStorage.getItem(SETTINGS_LOCAL_KEY);
-        if (raw) {
-          recThresholds = normalizeThresholds(JSON.parse(raw));
-        }
-      } catch {
-        // Abaikan
-      }
+        if (raw) recThresholds = normalizeThresholds(JSON.parse(raw));
+      } catch {}
     }
 
     function initSettingsSync() {
       loadSettingsFromLocal();
 
-      // 1) Gunakan helper config.js V2.1 jika tersedia
       if (window.AppDB && typeof AppDB.listenRecommendationSettings === "function") {
         AppDB.listenRecommendationSettings((data) => {
           if (data) {
@@ -2402,6 +2539,7 @@
         });
         return;
       }
+
       if (window.AppDB && typeof AppDB.listenSystemSettings === "function") {
         AppDB.listenSystemSettings((data) => {
           if (data) {
@@ -2413,7 +2551,6 @@
         return;
       }
 
-      // 2) Langsung listen Firebase RTDB pada tokens/_system_settings
       if (isFirebaseOnline && window.firebase && firebase.apps && firebase.apps.length) {
         try {
           firebase.database().ref("tokens/_system_settings").on("value", (snap) => {
@@ -2424,9 +2561,7 @@
               renderAllViews();
             }
           });
-        } catch {
-          // Fallback localStorage sudah termuat
-        }
+        } catch {}
       }
     }
 
@@ -2436,7 +2571,7 @@
 
       const payload = {
         isSystemSettings: true,
-        updatedAt: (window.AppDB && typeof AppDB.now === "function") ? AppDB.now() : Date.now(),
+        updatedAt: nowServer(),
         sangatDisarankan: recThresholds.sangatDisarankan,
         disarankan: recThresholds.disarankan,
         dipertimbangkan: recThresholds.dipertimbangkan,
@@ -2457,13 +2592,12 @@
     }
 
     // =========================================================
-    // 5. LISTENER DATA REAL-TIME (TOKENS & RESULTS)
+    // 6. LISTENER DATA REAL-TIME (TOKENS & RESULTS)
     // =========================================================
     function applyTokensSnapshot(rawMap) {
       const cleaned = {};
       if (rawMap && typeof rawMap === "object") {
         Object.entries(rawMap).forEach(([key, val]) => {
-          // Kecualikan node konfigurasi sistem agar tidak muncul sebagai kartu token peserta
           if (key === "_system_settings" || !val || val.isSystemSettings) return;
           cleaned[key] = { ...val, code: val.code || key };
         });
@@ -2493,32 +2627,25 @@
     }
 
     function startDataListeners() {
-      // Tokens listener
       if (window.AppDB && typeof AppDB.listenTokens === "function") {
         AppDB.listenTokens(applyTokensSnapshot);
       } else if (isFirebaseOnline && window.firebase && firebase.apps && firebase.apps.length) {
         firebase.database().ref("tokens").on("value", (snap) => applyTokensSnapshot(snap.val() || {}));
-      } else if (window.AppDB && typeof AppDB.getTokens === "function") {
-        Promise.resolve(AppDB.getTokens()).then(applyTokensSnapshot);
       }
 
-      // Results listener
       if (window.AppDB && typeof AppDB.listenResults === "function") {
         AppDB.listenResults(applyResultsSnapshot);
       } else if (isFirebaseOnline && window.firebase && firebase.apps && firebase.apps.length) {
         firebase.database().ref("results").on("value", (snap) => applyResultsSnapshot(snap.val() || {}));
-      } else if (window.AppDB && typeof AppDB.getResults === "function") {
-        Promise.resolve(AppDB.getResults()).then(applyResultsSnapshot);
       }
     }
 
     // =========================================================
-    // 6. HELPER DAFTAR BATCH (URUT TERBARU KE TERLAMA)
+    // 7. DAFTAR BATCH (URUT TERBARU KE TERLAMA)
     // =========================================================
     function getAvailableBatches() {
       const meta = {};
 
-      // Dari daftar token
       Object.entries(allTokensMap).forEach(([code, tok]) => {
         meta[code] = {
           code,
@@ -2528,7 +2655,6 @@
         };
       });
 
-      // Dari daftar hasil peserta
       allResultsList.forEach((r) => {
         const code = String(r.token || "----");
         if (!meta[code]) {
@@ -2559,31 +2685,26 @@
       const allBatches = getAvailableBatches();
       const resultBatches = allBatches.filter((b) => b.count > 0);
 
-      // 1) Default chart batch = batch terakhir yang punya hasil (atau batch terbaru)
-      if (!selectedChartBatch || !allBatches.some((b) => b.code === selectedChartBatch)) {
+      if (!selectedChartBatch || !resultBatches.some((b) => b.code === selectedChartBatch)) {
         selectedChartBatch = resultBatches.length ? resultBatches[0].code : (allBatches.length ? allBatches[0].code : "");
       }
 
-      // Sinkron dropdown Line Chart
       const chartSel = document.getElementById("chartBatchSelect");
-      const prevChartVal = selectedChartBatch;
       if (!resultBatches.length) {
         chartSel.innerHTML = `<option value="">Belum ada data batch</option>`;
       } else {
         chartSel.innerHTML = resultBatches
           .map((b) => `<option value="${escapeHtml(b.code)}">${escapeHtml(getBatchDisplayName(b.code))} • ${b.count} org</option>`)
           .join("");
-        chartSel.value = resultBatches.some((b) => b.code === prevChartVal) ? prevChartVal : resultBatches[0].code;
+        chartSel.value = resultBatches.some((b) => b.code === selectedChartBatch) ? selectedChartBatch : resultBatches[0].code;
         selectedChartBatch = chartSel.value;
       }
 
-      // Bersihkan pilihan versus jika ada token yang sudah hilang
       versusBatches = versusBatches.filter((c) => resultBatches.some((b) => b.code === c)).slice(0, 3);
       if (versusMode && versusBatches.length === 0 && resultBatches.length > 0) {
         versusBatches = resultBatches.slice(0, Math.min(2, resultBatches.length)).map((b) => b.code);
       }
 
-      // 2) Sinkron dropdown Filter Tabel
       const filterSel = document.getElementById("filterTokenSelect");
       const prevFilter = filterToken;
       filterSel.innerHTML =
@@ -2601,7 +2722,7 @@
     }
 
     // =========================================================
-    // 7. RENDER BARIS 1: LINE CHART + PIE / STACKED BAR VERSUS
+    // 8. BARIS 1: LINE CHART + PIE / STACKED BAR VERSUS
     // =========================================================
     function computeBatchAverageCurve(tokenCode) {
       const rows = allResultsList.filter((r) => r.token === tokenCode);
@@ -2631,18 +2752,16 @@
       return { count: rows.length, points, maxSoal };
     }
 
+    function getActiveChartBatchCodes() {
+      if (versusMode) return versusBatches.slice(0, 3);
+      return selectedChartBatch ? [selectedChartBatch] : [];
+    }
+
     function renderCharts() {
       renderVersusChips();
       const activeCodes = getActiveChartBatchCodes();
       renderLineChart(activeCodes);
       renderRightChart(activeCodes);
-    }
-
-    function getActiveChartBatchCodes() {
-      if (versusMode) {
-        return versusBatches.slice(0, 3);
-      }
-      return selectedChartBatch ? [selectedChartBatch] : [];
     }
 
     function renderVersusChips() {
@@ -2734,10 +2853,7 @@
       }
 
       const maxCols = Math.max(...series.map((s) => s.points.length));
-      const maxY = Math.max(
-        Number(TEST_CFG.soalPerSesi || 27),
-        ...series.flatMap((s) => s.points)
-      );
+      const maxY = Math.max(Number(TEST_CFG.soalPerSesi || 27), ...series.flatMap((s) => s.points));
       const yCeiling = Math.ceil(maxY / 5) * 5;
 
       subEl.textContent = versusMode && series.length > 1
@@ -2752,11 +2868,9 @@
       const xFor = (i) => maxCols <= 1 ? padL + plotW / 2 : padL + (i / (maxCols - 1)) * plotW;
       const yFor = (val) => padT + plotH - (Math.max(0, val) / yCeiling) * plotH;
 
-      // Grid horizontal Y
       let gridHtml = "";
-      const ySteps = 5;
-      for (let step = 0; step <= ySteps; step++) {
-        const val = Math.round((yCeiling / ySteps) * step);
+      for (let step = 0; step <= 5; step++) {
+        const val = Math.round((yCeiling / 5) * step);
         const y = yFor(val);
         gridHtml += `
           <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="${step === 0 ? "" : "3 4"}" />
@@ -2764,19 +2878,14 @@
         `;
       }
 
-      // Label X (Kolom)
-      const xStep = maxCols <= 10 ? 1 : maxCols <= 25 ? 5 : 5;
+      const xStep = maxCols <= 10 ? 1 : 5;
       for (let i = 0; i < maxCols; i++) {
         const colNum = i + 1;
         if (colNum === 1 || colNum === maxCols || colNum % xStep === 0) {
-          const x = xFor(i);
-          gridHtml += `
-            <text x="${x}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="ui-monospace, monospace">K${colNum}</text>
-          `;
+          gridHtml += `<text x="${xFor(i)}" y="${H - 8}" text-anchor="middle" fill="#64748b" font-size="10.5" font-family="ui-monospace, monospace">K${colNum}</text>`;
         }
       }
 
-      // Area gradient (hanya mode single agar bersih)
       let defsHtml = "";
       let pathsHtml = "";
       if (series.length === 1) {
@@ -2815,7 +2924,6 @@
         </svg>
       `;
 
-      // Legend di bawah grafik
       legendEl.innerHTML = series
         .map((s) => {
           const avgAll = s.points.reduce((a, b) => a + b, 0) / s.points.length;
@@ -2828,7 +2936,6 @@
         })
         .join("");
 
-      // Interactive Hover Crosshair & Tooltip
       const svgEl = document.getElementById("mainLineSvg");
       const hitArea = document.getElementById("lineHitArea");
       const guideLine = document.getElementById("hoverGuideLine");
@@ -2892,8 +2999,7 @@
         kurangDisarankan: 0
       };
       rows.forEach((r) => {
-        const cat = evaluateRecommendation(r);
-        counts[cat.key]++;
+        counts[evaluateRecommendation(r).key]++;
       });
       return { total: rows.length, counts };
     }
@@ -2924,7 +3030,6 @@
         return;
       }
 
-      // MODE VERSUS (2 atau 3 batch) -> HORIZONTAL 100% STACKED BAR ("PELANGI")
       if (versusMode && validCodes.length >= 2) {
         titleEl.textContent = "Komparasi Rekomendasi Batch";
         subEl.textContent = `Horizontal Stacked Bar • ${validCodes.length} batch dibandingkan (maks. 3)`;
@@ -2981,7 +3086,6 @@
         return;
       }
 
-      // MODE NORMAL (1 Batch) -> DONUT / PIE CHART
       const targetCode = validCodes[0];
       const stats = computeBatchRecommendationCounts(targetCode);
       titleEl.textContent = "Sebaran Rekomendasi Psikologi";
@@ -3054,7 +3158,6 @@
       `;
     }
 
-    // Event Chart Controls
     document.getElementById("chartBatchSelect").addEventListener("change", (e) => {
       selectedChartBatch = e.target.value;
       renderCharts();
@@ -3078,7 +3181,7 @@
     });
 
     // =========================================================
-    // 8. RENDER BARIS 2: 4 KARTU KPI BARU
+    // 9. BARIS 2: 4 KARTU KPI BARU
     // =========================================================
     function getFilteredResults() {
       const q = searchQuery.trim().toLowerCase();
@@ -3111,15 +3214,12 @@
         return;
       }
 
-      // Panker Rate: angka bulat 2 digit tanpa koma
       const avgPanker = rows.reduce((sum, r) => sum + Number(r.metrics.panker || 0), 0) / total;
       elPanker.textContent = String(Math.round(avgPanker)).padStart(2, "0");
 
-      // Tianker Rate: persentase ketelitian rata-rata
       const avgTianker = rows.reduce((sum, r) => sum + Number(r.metrics.tianker || 0), 0) / total;
       elTianker.textContent = `${Math.round(avgTianker)}%`;
 
-      // Top Score: skor benar tertinggi + nama & token
       let best = rows[0];
       rows.forEach((r) => {
         if (r.totalBenar > best.totalBenar || (r.totalBenar === best.totalBenar && r.metrics.tianker > best.metrics.tianker)) {
@@ -3131,7 +3231,7 @@
     }
 
     // =========================================================
-    // 9. RENDER BARIS 3: MANAJEMEN TOKEN 4 DIGIT
+    // 10. BARIS 3: MANAJEMEN TOKEN 4 DIGIT (SINKRON config.js)
     // =========================================================
     function renderTokens() {
       const grid = document.getElementById("tokenGrid");
@@ -3155,7 +3255,6 @@
             : (tok.mode || "serentak");
           const isMandiri = mode === "mandiri";
 
-          // Hitung peserta live (Menunggu, Aktif, Selesai)
           const pMap = tok.participants && typeof tok.participants === "object" ? Object.values(tok.participants) : [];
           const waitingCnt = pMap.filter((p) => p && p.status === "waiting").length;
           const testingCnt = pMap.filter((p) => p && p.status === "testing").length;
@@ -3201,16 +3300,17 @@
         })
         .join("");
 
-      // Bind aksi kartu token
       grid.querySelectorAll("[data-copy-token]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const code = btn.dataset.copyToken;
-          const tok = allTokensMap[code];
-          const text = tok && tok.label ? `Token Tes Kraepelin Kinenta (${tok.label}): ${code}` : code;
-          navigator.clipboard?.writeText(code).then(
-            () => showToast(`Token ${code} berhasil disalin!`),
-            () => showToast(`Token: ${text}`)
-          );
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(
+              () => showToast(`Token ${code} berhasil disalin!`),
+              () => showToast(`Token: ${code}`)
+            );
+          } else {
+            showToast(`Token: ${code}`);
+          }
         });
       });
 
@@ -3226,11 +3326,22 @@
             } else if (window.AppDB && typeof AppDB.setTokenMode === "function") {
               await AppDB.setTokenMode(code, nextMode);
             } else if (isFirebaseOnline && window.firebase && firebase.apps && firebase.apps.length) {
+              const ts = nowServer();
+              const updates = { mode: nextMode };
               if (nextMode === "serentak") {
                 updates["stage/status"] = "idle";
-                updates["stage/resetNonce"] = now;
+                updates["stage/resetNonce"] = ts;
               }
               await firebase.database().ref(`tokens/${code}`).update(updates);
+            } else if (window.AppDB && typeof AppDB.saveToken === "function" && allTokensMap[code]) {
+              const updated = {
+                ...allTokensMap[code],
+                mode: nextMode,
+                stage: nextMode === "serentak"
+                  ? { status: "idle", resetNonce: nowServer() }
+                  : (allTokensMap[code].stage || { status: "idle" })
+              };
+              await AppDB.saveToken(code, updated);
             }
             showToast(`Token ${code} dialihkan ke Mode ${nextMode === "serentak" ? "Serentak" : "Mandiri"}.`);
           } catch {
@@ -3257,13 +3368,12 @@
       });
     }
 
-    // Generate Token 4 Digit Baru (Anti-bentrok 2027 & existing)
     document.getElementById("btnGenerateToken").addEventListener("click", async () => {
       const label = document.getElementById("inputTokenLabel").value.trim();
       const hours = Number(document.getElementById("selectTokenHours").value || 6);
 
       let code = "";
-      for (let i = 0; i < 60; i++) {
+      for (let i = 0; i < 80; i++) {
         const candidate = String(Math.floor(1000 + Math.random() * 9000));
         if (candidate !== ADMIN_TOKEN_SECRET && !allTokensMap[candidate]) {
           code = candidate;
@@ -3275,7 +3385,7 @@
         return;
       }
 
-      const now = (window.AppDB && typeof AppDB.now === "function") ? AppDB.now() : Date.now();
+      const now = nowServer();
       const tokenPayload = {
         code,
         label: label || `Gelombang ${new Date(now).toLocaleDateString("id-ID", { day: "2-digit", month: "short" })}`,
@@ -3293,26 +3403,25 @@
         }
         document.getElementById("inputTokenLabel").value = "";
         showToast(`Token ${code} (Mode Serentak) berhasil dibuat!`);
-      } catch (err) {
-        showToast("Gagal membuat token baru: " + (err?.message || err));
+      } catch {
+        showToast("Gagal membuat token baru.");
       }
+    });
 
-    // Bersihkan Token Expired
     document.getElementById("btnCleanExpired").addEventListener("click", async () => {
       const expiredCodes = Object.entries(allTokensMap)
         .filter(([, tok]) => formatRemaining(tok.expiresAt).expired)
         .map(([code]) => code);
 
-      if (window.AppDB && typeof AppDB.clearExpiredTokens === "function") {
-          await AppDB.clearExpiredTokens();
-        } else if (window.AppDB && typeof AppDB.cleanExpiredTokens === "function") {
-          await AppDB.cleanExpiredTokens();
-        } else {
+      if (!expiredCodes.length) {
+        showToast("Tidak ada token expired saat ini.");
+        return;
+      }
       if (!confirm(`Hapus ${expiredCodes.length} token yang sudah expired?`)) return;
 
       try {
-        if (window.AppDB && typeof AppDB.cleanExpiredTokens === "function") {
-          await AppDB.cleanExpiredTokens();
+        if (window.AppDB && typeof AppDB.clearExpiredTokens === "function") {
+          await AppDB.clearExpiredTokens();
         } else {
           for (const c of expiredCodes) {
             if (window.AppDB && typeof AppDB.deleteToken === "function") {
@@ -3329,13 +3438,12 @@
     });
 
     // =========================================================
-    // 10. RENDER BARIS 4: TABEL HASIL + SORT / RANKING
+    // 11. BARIS 4: TABEL HASIL SIMPEL + SORT / RANKING
     // =========================================================
     function sortResults(rows) {
       const list = [...rows];
       const mult = sortDir === "asc" ? 1 : -1;
 
-      // Urutan token terbaru untuk grouping default
       const tokenOrderMap = {};
       getAvailableBatches().forEach((b, idx) => {
         tokenOrderMap[b.code] = idx;
@@ -3343,7 +3451,6 @@
 
       list.sort((a, b) => {
         if (sortField === "default") {
-          // Default: per Token (batch terbaru di atas), lalu di dalam tiap token Skor Tertinggi -> Terendah
           const ta = tokenOrderMap[a.token] ?? 9999;
           const tb = tokenOrderMap[b.token] ?? 9999;
           if (ta !== tb) return ta - tb;
@@ -3427,7 +3534,6 @@
         return;
       }
 
-      // Hitung nomor ranking (dalam mode default, ranking dihitung per kelompok token!)
       const perTokenRank = {};
 
       tbody.innerHTML = sorted
@@ -3443,50 +3549,58 @@
           const rankCls = rankNum === 1 ? "rank-top-1" : rankNum === 2 ? "rank-top-2" : rankNum === 3 ? "rank-top-3" : "";
           const rec = evaluateRecommendation(r);
 
-          const pKat = r.penilaian.panker?.kategori || "-";
-          const tKat = r.penilaian.tianker?.kategori || "-";
-          const jKat = r.penilaian.janker?.kategori || "-";
-          const hKat = r.penilaian.hanker?.kategori || "-";
-          const aKat = r.penilaian.adaptasi?.kategori || "-";
+          const pTone = getToneFromLabel(r.labels.panker);
+          const tTone = getToneFromLabel(r.labels.tianker);
+          const jTone = getToneFromLabel(r.labels.janker);
+          const hTone = getToneFromLabel(r.labels.hanker);
+          const aTone = getToneFromLabel(r.labels.adaptasi);
+
+          const adaptDisplay = `${r.metrics.adaptasi >= 0 ? "+" : ""}${r.metrics.adaptasi.toFixed(1)}`;
 
           return `
             <tr>
-              <td><span class="rank-num ${rankCls}">#${rankNum}</span></td>
+              <td class="col-desktop-only"><span class="rank-num ${rankCls}">#${rankNum}</span></td>
+              <td><span class="token-cell-code">${escapeHtml(r.token)}</span></td>
               <td>
                 <div class="cand-name">${escapeHtml(r.nama)}</div>
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px;">
-                  <span class="badge ${rec.badgeClass}" style="margin-top:0;">${rec.label}</span>
-                  <span class="cand-meta" style="margin-top:0;">${escapeHtml(r.waktuSelesai)}</span>
+                <div class="cand-sub">
+                  <span class="dot-ind ${rec.dotClass}"></span>
+                  <span>${rec.label}</span>
+                  <span class="col-desktop-only">&bull; ${escapeHtml(r.waktuSelesai)}</span>
                 </div>
               </td>
-              <td><span class="token-pill-cell">${escapeHtml(r.token)}</span></td>
               <td>
-                <div class="score-main">${r.totalBenar}</div>
-                <div class="score-breakdown">S: ${r.totalSalah} &bull; K: ${r.totalTidakDijawab}</div>
+                <div class="score-inline">
+                  <span class="score-b">${r.totalBenar}</span>
+                  <span class="score-sep">/</span>
+                  <span class="score-s">${r.totalSalah}</span>
+                  <span class="score-sep">/</span>
+                  <span class="score-k">${r.totalTidakDijawab}</span>
+                </div>
               </td>
-              <td>
-                <div class="aspect-val">${r.metrics.panker.toFixed(1)}</div>
-                <span class="badge ${getCategoryBadgeClass(pKat)}">${escapeHtml(pKat)}</span>
+              <td class="col-desktop-only">
+                <div class="aspect-main">${r.metrics.panker.toFixed(1)}</div>
+                <div class="aspect-sub"><span class="dot-ind ${pTone.dot}"></span>${escapeHtml(r.labels.panker)}</div>
               </td>
-              <td>
-                <div class="aspect-val">${r.metrics.tianker.toFixed(1)}%</div>
-                <span class="badge ${getCategoryBadgeClass(tKat)}">${escapeHtml(tKat)}</span>
+              <td class="col-desktop-only">
+                <div class="aspect-main">${r.metrics.tianker.toFixed(1)}%</div>
+                <div class="aspect-sub"><span class="dot-ind ${tTone.dot}"></span>${escapeHtml(r.labels.tianker)}</div>
               </td>
-              <td>
-                <div class="aspect-val">${r.metrics.janker.toFixed(2)}</div>
-                <span class="badge ${getCategoryBadgeClass(jKat)}">${escapeHtml(jKat)}</span>
+              <td class="col-desktop-only">
+                <div class="aspect-main">${r.metrics.janker.toFixed(2)}</div>
+                <div class="aspect-sub"><span class="dot-ind ${jTone.dot}"></span>${escapeHtml(r.labels.janker)}</div>
               </td>
-              <td>
-                <div class="aspect-val">${r.metrics.hanker >= 0 ? "+" : ""}${r.metrics.hanker.toFixed(2)}</div>
-                <span class="badge ${getCategoryBadgeClass(hKat)}">${escapeHtml(hKat)}</span>
+              <td class="col-desktop-only">
+                <div class="aspect-main">${r.metrics.hanker >= 0 ? "+" : ""}${r.metrics.hanker.toFixed(2)}</div>
+                <div class="aspect-sub"><span class="dot-ind ${hTone.dot}"></span>${escapeHtml(r.labels.hanker)}</div>
               </td>
-              <td>
-                <div class="aspect-val">${r.metrics.adaptasi.toFixed(2)}x</div>
-                <span class="badge ${getCategoryBadgeClass(aKat)}">${escapeHtml(aKat)}</span>
+              <td class="col-desktop-only">
+                <div class="aspect-main">${adaptDisplay}</div>
+                <div class="aspect-sub"><span class="dot-ind ${aTone.dot}"></span>${escapeHtml(r.labels.adaptasi)}</div>
               </td>
               <td>
                 <div class="action-cell">
-                  <button type="button" class="btn btn-secondary btn-sm" data-view-profile="${escapeHtml(r.id)}">Grafik &amp; Profil</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-view-profile="${escapeHtml(r.id)}">Profil</button>
                   <button type="button" class="btn btn-danger btn-sm" data-delete-result="${escapeHtml(r.id)}" title="Hapus kandidat & buka kunci login">&times;</button>
                 </div>
               </td>
@@ -3495,7 +3609,6 @@
         })
         .join("");
 
-      // Bind Lihat Profil & Hapus Satuan
       tbody.querySelectorAll("[data-view-profile]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const row = allResultsList.find((x) => x.id === btn.dataset.viewProfile);
@@ -3535,7 +3648,6 @@
       renderTable(filtered);
     }
 
-    // Event Filter & Sort Controls
     document.getElementById("filterTokenSelect").addEventListener("change", (e) => {
       filterToken = e.target.value;
       const filtered = getFilteredResults();
@@ -3582,7 +3694,7 @@
     });
 
     // =========================================================
-    // 11. MODAL PENGATURAN SKOR MINIMAL
+    // 12. MODAL HELPER & PENGATURAN SKOR MINIMAL
     // =========================================================
     function openModal(id) {
       document.getElementById(id).classList.add("open");
@@ -3646,7 +3758,7 @@
     });
 
     // =========================================================
-    // 12. MODAL GRAFIK KURVA & PROFIL INDIVIDU + PRINT PDF AUTO-RENAME
+    // 13. MODAL PROFIL INDIVIDU + PDF VEKTOR 1 HALAMAN A4 (jsPDF)
     // =========================================================
     function buildIndividualCurveSvg(row) {
       const sesi = row.sesiDetail || [];
@@ -3659,8 +3771,8 @@
       const maxSoal = Math.max(Number(row.configSnapshot?.soalPerSesi || TEST_CFG.soalPerSesi || 27), ...ys);
       const yMax = Math.ceil(maxSoal / 5) * 5;
 
-      const W = 780, H = 220;
-      const padL = 34, padR = 14, padT = 14, padB = 26;
+      const W = 780, H = 200;
+      const padL = 34, padR = 14, padT = 14, padB = 24;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
 
@@ -3685,24 +3797,21 @@
         }
       }
 
-      // Garis Rata-Rata (Panker)
       const avg = row.metrics.panker;
       const yAvg = yFor(avg);
       const avgLine = `<line x1="${padL}" y1="${yAvg}" x2="${W - padR}" y2="${yAvg}" stroke="#34d399" stroke-width="1.6" stroke-dasharray="5 4" />`;
 
-      // Garis Tren (Hanker)
       const slope = row.metrics.hanker;
       const meanX = (n + 1) / 2;
       const yStartTrend = avg + slope * (1 - meanX);
       const yEndTrend = avg + slope * (n - meanX);
       const trendLine = `<line x1="${xFor(0)}" y1="${yFor(yStartTrend)}" x2="${xFor(n - 1)}" y2="${yFor(yEndTrend)}" stroke="#fbbf24" stroke-width="1.8" opacity="0.85" />`;
 
-      // Kurva Benar
       const pts = ys.map((v, i) => `${xFor(i).toFixed(1)},${yFor(v).toFixed(1)}`).join(" ");
       const curve = `<polyline points="${pts}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />`;
 
       return `
-        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:220px; display:block;">
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:200px; display:block;">
           ${grid}
           ${avgLine}
           ${trendLine}
@@ -3716,22 +3825,26 @@
       const rec = evaluateRecommendation(row);
 
       document.getElementById("profileModalTitle").textContent = row.nama;
-      document.getElementById("profileModalSub").textContent = `Token ${row.token} • Selesai: ${row.waktuSelesai}`;
-      document.getElementById("printDateStamp").textContent = `Dicetak: ${new Date().toLocaleString("id-ID")}`;
+      document.getElementById("profileModalSub").textContent = `Token ${row.token} • Selesai: ${row.waktuSelesai} • ${rec.label}`;
+      document.getElementById("printCandIdentity").textContent = `${row.nama}  |  Token: ${row.token}  |  Rekomendasi: ${rec.label}`;
+      document.getElementById("printDateStamp").textContent = `Selesai: ${row.waktuSelesai}`;
 
-      document.getElementById("profileHeaderCard").innerHTML = `
-        <div>
-          <div class="cand-name" style="font-size: 16px;">${escapeHtml(row.nama)}</div>
-          <div class="modal-sub">Token Batch: <strong>${escapeHtml(row.token)}</strong> &bull; Waktu Selesai: ${escapeHtml(row.waktuSelesai)}</div>
+      document.getElementById("profileSummary4").innerHTML = `
+        <div class="p-stat-card">
+          <div class="p-stat-lbl">Benar</div>
+          <div class="p-stat-val" style="color: var(--green-light);">${row.totalBenar}</div>
         </div>
-        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-          <div style="text-align:right;">
-            <div style="font-size:11px; color:var(--text-muted);">Skor Total</div>
-            <div style="font-family:ui-monospace,monospace; font-size:18px; font-weight:900; color:var(--green-light);">
-              ${row.totalBenar} <span style="font-size:11px; color:var(--text-muted); font-weight:600;">/ ${row.totalSoal} (S:${row.totalSalah} · K:${row.totalTidakDijawab})</span>
-            </div>
-          </div>
-          <span class="badge ${rec.badgeClass}" style="font-size:11.5px; padding:5px 11px; margin-top:0;">${rec.label}</span>
+        <div class="p-stat-card">
+          <div class="p-stat-lbl">Salah</div>
+          <div class="p-stat-val" style="color: var(--red-light);">${row.totalSalah}</div>
+        </div>
+        <div class="p-stat-card">
+          <div class="p-stat-lbl">Kosong</div>
+          <div class="p-stat-val" style="color: var(--amber-light);">${row.totalTidakDijawab}</div>
+        </div>
+        <div class="p-stat-card">
+          <div class="p-stat-lbl">Akurasi</div>
+          <div class="p-stat-val" style="color: var(--sky-light);">${row.metrics.tianker.toFixed(1)}%</div>
         </div>
       `;
 
@@ -3743,53 +3856,56 @@
 
       const cards = [
         {
-          lbl: "Panker (Kecepatan)",
+          lbl: "Panker",
           val: row.metrics.panker.toFixed(1),
-          kat: p.panker?.kategori || "-",
-          note: `Rata-rata benar / kolom`
+          kat: rLabelSafe(row.labels.panker),
+          note: "Rata benar/kolom"
         },
         {
-          lbl: "Tianker (Ketelitian)",
+          lbl: "Tianker",
           val: `${row.metrics.tianker.toFixed(1)}%`,
-          kat: p.tianker?.kategori || "-",
+          kat: rLabelSafe(row.labels.tianker),
           note: `Total salah: ${row.totalSalah}`
         },
         {
-          lbl: "Janker (Keajegan)",
+          lbl: "Janker",
           val: row.metrics.janker.toFixed(2),
-          kat: p.janker?.kategori || "-",
-          note: `Min ${minVal} • Max ${maxVal} (R:${maxVal - minVal})`
+          kat: rLabelSafe(row.labels.janker),
+          note: `Min ${minVal} • Max ${maxVal}`
         },
         {
-          lbl: "Hanker (Ketahanan)",
+          lbl: "Hanker",
           val: `${row.metrics.hanker >= 0 ? "+" : ""}${row.metrics.hanker.toFixed(3)}`,
-          kat: p.hanker?.kategori || "-",
-          note: `Kemiringan tren (slope)`
+          kat: rLabelSafe(row.labels.hanker),
+          note: "Kemiringan (slope)"
         },
         {
           lbl: "Adaptasi",
-          val: `${row.metrics.adaptasi.toFixed(2)}x`,
-          kat: p.adaptasi?.kategori || "-",
-          note: `Rasio awal vs rata-rata`
+          val: `${row.metrics.adaptasi >= 0 ? "+" : ""}${row.metrics.adaptasi.toFixed(1)}`,
+          kat: rLabelSafe(row.labels.adaptasi),
+          note: `Awal ${Number(p.adaptasi?.rataAwal ?? 0).toFixed(1)}`
         }
       ];
 
       document.getElementById("profileAspectGrid").innerHTML = cards
-        .map((c) => `
-          <div class="aspect-card">
-            <span class="aspect-card-lbl">${c.lbl}</span>
-            <span class="aspect-card-val">${c.val}</span>
-            <span class="badge ${getCategoryBadgeClass(c.kat)}" style="width:fit-content;">${escapeHtml(c.kat)}</span>
-            <span class="aspect-card-note">${c.note}</span>
-          </div>
-        `)
+        .map((c) => {
+          const tone = getToneFromLabel(c.kat);
+          return `
+            <div class="aspect-card">
+              <span class="aspect-card-lbl">${c.lbl}</span>
+              <span class="aspect-card-val">${c.val}</span>
+              <span class="badge ${tone.badge}" style="width:fit-content;">${escapeHtml(c.kat)}</span>
+              <span class="aspect-card-note">${c.note}</span>
+            </div>
+          `;
+        })
         .join("");
 
       document.getElementById("profileSesiGrid").innerHTML = (row.sesiDetail || [])
         .map((s, i) => `
           <div class="sesi-mini-card">
             <div class="sesi-mini-head">K${s.sesi || i + 1}</div>
-            <div class="sesi-mini-vals">${s.benar} / ${s.salah} / ${s.tidakDijawab}</div>
+            <div class="sesi-mini-vals">${s.benar}/${s.salah}/${s.tidakDijawab}</div>
           </div>
         `)
         .join("");
@@ -3797,12 +3913,242 @@
       openModal("modalProfile");
     }
 
-    // Auto-Rename PDF saat cetak laporan individu
+    function rLabelSafe(s) {
+      return String(s || "-");
+    }
+
+    // Generator PDF Vektor 1 Halaman A4 (jsPDF) untuk Download Satuan & Bulk ZIP
+    function generateCandidatePdfDoc(row) {
+      if (!window.jspdf || !window.jspdf.jsPDF) return null;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const rec = evaluateRecommendation(row);
+
+      const pageW = 210;
+      const margin = 12;
+      const contentW = pageW - margin * 2;
+      let y = 13;
+
+      // Header Kop Kinenta
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(14);
+      doc.setTextColor(10, 20, 40);
+      doc.text("LAPORAN HASIL ASESMEN KRAEPELIN", margin, y);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(71, 85, 105);
+      doc.text("Kinenta HR-Recruitment Assessment System", margin, y + 4.8);
+      doc.text(`Selesai: ${row.waktuSelesai}`, pageW - margin, y + 1, { align: "right" });
+
+      y += 8;
+      doc.setDrawColor(10, 20, 40);
+      doc.setLineWidth(0.5);
+      doc.line(margin, y, pageW - margin, y);
+
+      // Identitas & Rekomendasi
+      y += 6;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(12);
+      doc.setTextColor(15, 23, 42);
+      doc.text(row.nama, margin, y);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.setTextColor(51, 65, 85);
+      doc.text(`Token Batch: ${row.token}   |   Rekomendasi: ${rec.label}`, margin, y + 4.8);
+
+      // 4 Kartu Skor (1 Baris x 4 Kolom)
+      y += 9;
+      const boxGap = 3.5;
+      const boxW4 = (contentW - boxGap * 3) / 4;
+      const boxH4 = 15;
+      const stats4 = [
+        { lbl: "BENAR", val: String(row.totalBenar), color: [16, 185, 129] },
+        { lbl: "SALAH", val: String(row.totalSalah), color: [239, 68, 68] },
+        { lbl: "TIDAK DIJAWAB", val: String(row.totalTidakDijawab), color: [217, 119, 6] },
+        { lbl: "AKURASI", val: `${row.metrics.tianker.toFixed(1)}%`, color: [2, 132, 199] }
+      ];
+
+      stats4.forEach((st, i) => {
+        const bx = margin + i * (boxW4 + boxGap);
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineWidth(0.3);
+        doc.roundedRect(bx, y, boxW4, boxH4, 2, 2, "FD");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(100, 116, 139);
+        doc.text(st.lbl, bx + boxW4 / 2, y + 4.8, { align: "center" });
+
+        doc.setFontSize(13);
+        doc.setTextColor(...st.color);
+        doc.text(st.val, bx + boxW4 / 2, y + 12, { align: "center" });
+      });
+
+      // Grafik Kurva Kraepelin (Vektor tajam)
+      y += boxH4 + 5;
+      const chartH = 58;
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(203, 213, 225);
+      doc.roundedRect(margin, y, contentW, chartH, 2.5, 2.5, "FD");
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text("Grafik Kurva Kraepelin (Jawaban Benar per Kolom)", margin + 4, y + 5.5);
+
+      const sesi = row.sesiDetail || [];
+      if (sesi.length > 0) {
+        const ys = sesi.map((s) => Number(s.benar || 0));
+        const n = ys.length;
+        const maxSoal = Math.max(Number(row.configSnapshot?.soalPerSesi || TEST_CFG.soalPerSesi || 27), ...ys);
+        const yMax = Math.ceil(maxSoal / 5) * 5;
+
+        const pxL = margin + 10;
+        const pxR = pageW - margin - 4;
+        const pyT = y + 9;
+        const pyB = y + chartH - 7;
+        const pW = pxR - pxL;
+        const pH = pyB - pyT;
+
+        const xOf = (i) => n <= 1 ? pxL + pW / 2 : pxL + (i / (n - 1)) * pW;
+        const yOf = (v) => pyB - (Math.max(0, Math.min(yMax, v)) / yMax) * pH;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(7);
+        for (let s = 0; s <= 5; s++) {
+          const val = Math.round((yMax / 5) * s);
+          const gy = yOf(val);
+          doc.setDrawColor(226, 232, 240);
+          doc.setLineWidth(0.2);
+          doc.line(pxL, gy, pxR, gy);
+          doc.setTextColor(100, 116, 139);
+          doc.text(String(val), pxL - 2, gy + 1, { align: "right" });
+        }
+
+        const xStep = n <= 12 ? 1 : 5;
+        for (let i = 0; i < n; i++) {
+          const col = i + 1;
+          if (col === 1 || col === n || col % xStep === 0) {
+            doc.text(`K${col}`, xOf(i), pyB + 4, { align: "center" });
+          }
+        }
+
+        // Garis Rata-Rata (Hijau)
+        const avgY = yOf(row.metrics.panker);
+        doc.setDrawColor(16, 185, 129);
+        doc.setLineWidth(0.4);
+        doc.line(pxL, avgY, pxR, avgY);
+
+        // Garis Tren (Amber)
+        const meanX = (n + 1) / 2;
+        const t1 = row.metrics.panker + row.metrics.hanker * (1 - meanX);
+        const t2 = row.metrics.panker + row.metrics.hanker * (n - meanX);
+        doc.setDrawColor(245, 158, 11);
+        doc.setLineWidth(0.45);
+        doc.line(xOf(0), yOf(t1), xOf(n - 1), yOf(t2));
+
+        // Kurva Utama (Biru)
+        doc.setDrawColor(2, 132, 199);
+        doc.setLineWidth(0.7);
+        for (let i = 0; i < n - 1; i++) {
+          doc.line(xOf(i), yOf(ys[i]), xOf(i + 1), yOf(ys[i + 1]));
+        }
+      }
+
+      // 5 Kartu Aspek (1 Baris x 5 Kolom)
+      y += chartH + 5;
+      const gap5 = 2.8;
+      const boxW5 = (contentW - gap5 * 4) / 5;
+      const boxH5 = 22;
+      const aspects = [
+        { lbl: "PANKER", val: row.metrics.panker.toFixed(1), kat: row.labels.panker },
+        { lbl: "TIANKER", val: `${row.metrics.tianker.toFixed(1)}%`, kat: row.labels.tianker },
+        { lbl: "JANKER", val: row.metrics.janker.toFixed(2), kat: row.labels.janker },
+        { lbl: "HANKER", val: `${row.metrics.hanker >= 0 ? "+" : ""}${row.metrics.hanker.toFixed(2)}`, kat: row.labels.hanker },
+        { lbl: "ADAPTASI", val: `${row.metrics.adaptasi >= 0 ? "+" : ""}${row.metrics.adaptasi.toFixed(1)}`, kat: row.labels.adaptasi }
+      ];
+
+      aspects.forEach((a, i) => {
+        const bx = margin + i * (boxW5 + gap5);
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineWidth(0.3);
+        doc.roundedRect(bx, y, boxW5, boxH5, 2, 2, "FD");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7);
+        doc.setTextColor(100, 116, 139);
+        doc.text(a.lbl, bx + boxW5 / 2, y + 4.8, { align: "center" });
+
+        doc.setFontSize(11.5);
+        doc.setTextColor(15, 23, 42);
+        doc.text(a.val, bx + boxW5 / 2, y + 11.5, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.6);
+        doc.setTextColor(51, 65, 85);
+        const katLines = doc.splitTextToSize(String(a.kat || "-"), boxW5 - 3);
+        doc.text(katLines.slice(0, 2), bx + boxW5 / 2, y + 16, { align: "center" });
+      });
+
+      // Rincian Skor Per Kolom (Grid 10 kolom -> muat 50 sesi dalam 5 baris rapi!)
+      y += boxH5 + 6;
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      doc.setTextColor(51, 65, 85);
+      doc.text("Rincian Skor Per Kolom (Benar / Salah / Kosong)", margin, y);
+
+      y += 3;
+      const cols = 10;
+      const cGap = 1.8;
+      const cW = (contentW - cGap * (cols - 1)) / cols;
+      const cH = 10.2;
+
+      sesi.forEach((s, idx) => {
+        const rIdx = Math.floor(idx / cols);
+        const cIdx = idx % cols;
+        const cx = margin + cIdx * (cW + cGap);
+        const cy = y + rIdx * (cH + cGap);
+        if (cy + cH > 286) return;
+
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(226, 232, 240);
+        doc.setLineWidth(0.25);
+        doc.roundedRect(cx, cy, cW, cH, 1.2, 1.2, "FD");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7);
+        doc.setTextColor(2, 132, 199);
+        doc.text(`K${s.sesi || idx + 1}`, cx + cW / 2, cy + 4, { align: "center" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(6.8);
+        doc.setTextColor(51, 65, 85);
+        doc.text(`${s.benar}/${s.salah}/${s.tidakDijawab}`, cx + cW / 2, cy + 8.3, { align: "center" });
+      });
+
+      return doc;
+    }
+
+    document.getElementById("btnDownloadSinglePdf").addEventListener("click", () => {
+      if (!activeProfileRow) return;
+      const doc = generateCandidatePdfDoc(activeProfileRow);
+      if (doc) {
+        doc.save(buildPdfFilename(activeProfileRow));
+        showToast("File PDF berhasil diunduh!");
+      } else {
+        // Fallback ke print browser jika CDN jsPDF tidak tersedia (offline)
+        document.getElementById("btnPrintPdf").click();
+      }
+    });
+
     document.getElementById("btnPrintPdf").addEventListener("click", () => {
       if (!activeProfileRow) return;
       const origTitle = document.title;
-      const safeName = activeProfileRow.nama.replace(/[^a-zA-Z0-9_-]+/g, "_");
-      document.title = `Kraepelin_${activeProfileRow.token}_${safeName}`;
+      document.title = buildPdfFilename(activeProfileRow).replace(/\.pdf$/i, "");
       window.print();
       setTimeout(() => {
         document.title = origTitle;
@@ -3810,15 +4156,15 @@
     });
 
     // =========================================================
-    // 13. EXPORT EXCEL (.XLSX / FALLBACK .CSV) & EXPORT ZIP
+    // 14. EXPORT EXCEL (.XLSX / .CSV) & DOWNLOAD ZIP PDF PER TOKEN
     // =========================================================
     function buildExportRows(rows) {
       return rows.map((r, i) => {
         const rec = evaluateRecommendation(r);
         return {
           No: i + 1,
-          Nama_Kandidat: r.nama,
           Token: r.token,
+          Nama: r.nama,
           Waktu_Selesai: r.waktuSelesai,
           Rekomendasi: rec.label,
           Benar: r.totalBenar,
@@ -3826,15 +4172,15 @@
           Tidak_Dijawab: r.totalTidakDijawab,
           Total_Soal: r.totalSoal,
           Panker: Number(r.metrics.panker.toFixed(2)),
-          Kategori_Panker: r.penilaian.panker?.kategori || "-",
+          Kategori_Panker: r.labels.panker,
           Tianker_Persen: Number(r.metrics.tianker.toFixed(1)),
-          Kategori_Tianker: r.penilaian.tianker?.kategori || "-",
+          Kategori_Tianker: r.labels.tianker,
           Janker_SD: Number(r.metrics.janker.toFixed(2)),
-          Kategori_Janker: r.penilaian.janker?.kategori || "-",
+          Kategori_Janker: r.labels.janker,
           Hanker_Slope: Number(r.metrics.hanker.toFixed(3)),
-          Kategori_Hanker: r.penilaian.hanker?.kategori || "-",
-          Adaptasi_Rasio: Number(r.metrics.adaptasi.toFixed(2)),
-          Kategori_Adaptasi: r.penilaian.adaptasi?.kategori || "-"
+          Kategori_Hanker: r.labels.hanker,
+          Adaptasi_Selisih: Number(r.metrics.adaptasi.toFixed(2)),
+          Kategori_Adaptasi: r.labels.adaptasi
         };
       });
     }
@@ -3869,8 +4215,8 @@
       rows.forEach((r) => {
         (r.sesiDetail || []).forEach((s, idx) => {
           detail.push({
-            Nama_Kandidat: r.nama,
             Token: r.token,
+            Nama: r.nama,
             Kolom: s.sesi || idx + 1,
             Benar: s.benar,
             Salah: s.salah,
@@ -3879,7 +4225,7 @@
         });
       });
 
-      const stamp = new Date().toISOString().slice(0, 10);
+      const stamp = formatDateDDMMYYYY(Date.now());
       const tag = filterToken === "ALL" ? "SemuaBatch" : `Token_${filterToken}`;
 
       if (window.XLSX) {
@@ -3895,69 +4241,89 @@
       }
     });
 
-    function buildStandaloneCandidateHtml(row) {
-      const rec = evaluateRecommendation(row);
-      const svg = buildIndividualCurveSvg(row);
-      const sesiRows = (row.sesiDetail || [])
-        .map((s, i) => `<tr><td>K${s.sesi || i + 1}</td><td>${s.benar}</td><td>${s.salah}</td><td>${s.tidakDijawab}</td></tr>`)
-        .join("");
-
-      return `<!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><title>Kraepelin_${escapeHtml(row.token)}_${escapeHtml(row.nama)}</title>
-<style>
-  body{font-family:system-ui,sans-serif;color:#0f172a;margin:24px;line-height:1.45;}
-  h1{font-size:18px;margin:0 0 4px;} .sub{color:#475569;font-size:12px;margin-bottom:16px;}
-  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0;}
-  .card{border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc;}
-  .lbl{font-size:10px;color:#64748b;text-transform:uppercase;font-weight:700;}
-  .val{font-size:18px;font-weight:800;margin:2px 0;}
-  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;}
-  th,td{border:1px solid #cbd5e1;padding:5px 8px;text-align:center;} th{background:#f1f5f9;}
-</style></head><body>
-  <h1>Laporan Hasil Asesmen Kraepelin — ${escapeHtml(row.nama)}</h1>
-  <div class="sub">Token: ${escapeHtml(row.token)} | Waktu Selesai: ${escapeHtml(row.waktuSelesai)} | Skor: ${row.totalBenar} Benar, ${row.totalSalah} Salah, ${row.totalTidakDijawab} Kosong | Rekomendasi: <strong>${rec.label}</strong></div>
-  <div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;background:#0a1428;">${svg}</div>
-  <div class="grid">
-    <div class="card"><div class="lbl">Panker</div><div class="val">${row.metrics.panker.toFixed(1)}</div><div>${escapeHtml(row.penilaian.panker?.kategori || "-")}</div></div>
-    <div class="card"><div class="lbl">Tianker</div><div class="val">${row.metrics.tianker.toFixed(1)}%</div><div>${escapeHtml(row.penilaian.tianker?.kategori || "-")}</div></div>
-    <div class="card"><div class="lbl">Janker</div><div class="val">${row.metrics.janker.toFixed(2)}</div><div>${escapeHtml(row.penilaian.janker?.kategori || "-")}</div></div>
-    <div class="card"><div class="lbl">Hanker</div><div class="val">${row.metrics.hanker.toFixed(3)}</div><div>${escapeHtml(row.penilaian.hanker?.kategori || "-")}</div></div>
-    <div class="card"><div class="lbl">Adaptasi</div><div class="val">${row.metrics.adaptasi.toFixed(2)}x</div><div>${escapeHtml(row.penilaian.adaptasi?.kategori || "-")}</div></div>
-  </div>
-  <table><thead><tr><th>Kolom</th><th>Benar</th><th>Salah</th><th>Kosong</th></tr></thead><tbody>${sesiRows}</tbody></table>
-</body></html>`;
-    }
-
-    document.getElementById("btnExportZip").addEventListener("click", async () => {
-      const rows = sortResults(getFilteredResults());
+    async function runZipExportForToken(tokenCode) {
+      const rows = sortResults(allResultsList.filter((r) => r.token === tokenCode));
       if (!rows.length) {
-        showToast("Tidak ada data untuk di-export.");
+        showToast(`Belum ada hasil peserta pada token ${tokenCode}.`);
         return;
       }
       if (!window.JSZip) {
-        showToast("Library ZIP membutuhkan koneksi internet. Gunakan Export Excel/CSV.");
+        showToast("Library ZIP membutuhkan koneksi internet.");
         return;
       }
 
-      const zip = new JSZip();
-      const rekap = buildExportRows(rows);
-      zip.file("Rekap_Hasil.csv", "\uFEFF" + toCsvString(rekap));
+      const btn = document.getElementById("btnExportZip");
+      const origText = btn.textContent;
+      btn.disabled = true;
 
-      const folder = zip.folder("Laporan_Individu");
-      rows.forEach((r) => {
-        const safeName = r.nama.replace(/[^a-zA-Z0-9_-]+/g, "_");
-        folder.file(`Kraepelin_${r.token}_${safeName}.html`, buildStandaloneCandidateHtml(r));
+      try {
+        const zip = new JSZip();
+        zip.file(`Rekap_Token_${tokenCode}.csv`, "\uFEFF" + toCsvString(buildExportRows(rows)));
+
+        const canPdf = Boolean(window.jspdf && window.jspdf.jsPDF);
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          btn.textContent = `Menyiapkan ${i + 1}/${rows.length}...`;
+          if (canPdf) {
+            const doc = generateCandidatePdfDoc(r);
+            const pdfBlob = doc.output("blob");
+            zip.file(buildPdfFilename(r), pdfBlob);
+          }
+          await new Promise((res) => setTimeout(res, 10));
+        }
+
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        const dateStr = formatDateDDMMYYYY(Date.now());
+        downloadBlob(zipBlob, `Kraepelin_Token_${tokenCode}_${dateStr}.zip`);
+        showToast(`ZIP Token ${tokenCode} (${rows.length} laporan PDF) berhasil diunduh!`);
+      } catch {
+        showToast("Gagal membuat arsip ZIP.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    document.getElementById("btnExportZip").addEventListener("click", () => {
+      const batches = getBatchesWithResults();
+      if (!batches.length) {
+        showToast("Belum ada data peserta untuk diunduh.");
+        return;
+      }
+
+      if (filterToken !== "ALL") {
+        runZipExportForToken(filterToken);
+        return;
+      }
+
+      if (batches.length === 1) {
+        runZipExportForToken(batches[0].code);
+        return;
+      }
+
+      const listEl = document.getElementById("zipTokenList");
+      listEl.innerHTML = batches
+        .map((b) => `
+          <button type="button" class="zip-token-btn" data-zip-code="${escapeHtml(b.code)}">
+            <span>${escapeHtml(getBatchDisplayName(b.code))}</span>
+            <span style="color: var(--sky-light); font-size: 12px;">${b.count} kandidat &rarr;</span>
+          </button>
+        `)
+        .join("");
+
+      listEl.querySelectorAll("[data-zip-code]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = btn.dataset.zipCode;
+          closeModal("modalZipPicker");
+          runZipExportForToken(code);
+        });
       });
 
-      const blob = await zip.generateAsync({ type: "blob" });
-      const stamp = new Date().toISOString().slice(0, 10);
-      const tag = filterToken === "ALL" ? "SemuaBatch" : `Token_${filterToken}`;
-      downloadBlob(blob, `Laporan_Kraepelin_${tag}_${stamp}.zip`);
-      showToast(`Arsip ZIP (${rows.length} laporan individu + rekap) berhasil diunduh!`);
+      openModal("modalZipPicker");
     });
 
     // =========================================================
-    // 14. MODAL VERIFIKASI CLEAR ALL DATA
+    // 15. MODAL VERIFIKASI CLEAR ALL DATA
     // =========================================================
     document.getElementById("btnOpenClearModal").addEventListener("click", () => {
       document.getElementById("chkConfirmClear").checked = false;
@@ -3979,10 +4345,10 @@
       }
 
       try {
-        if (window.AppDB && typeof AppDB.clearResults === "function") {
-          await AppDB.clearResults();
-        } else if (window.AppDB && typeof AppDB.clearAllResults === "function") {
+        if (window.AppDB && typeof AppDB.clearAllResults === "function") {
           await AppDB.clearAllResults();
+        } else if (window.AppDB && typeof AppDB.clearResults === "function") {
+          await AppDB.clearResults();
         } else if (isFirebaseOnline && window.firebase && firebase.apps && firebase.apps.length) {
           await firebase.database().ref("results").remove();
         }
@@ -3994,13 +4360,12 @@
     });
 
     // =========================================================
-    // 15. BOOTSTRAP DASHBOARD
+    // 16. BOOTSTRAP DASHBOARD
     // =========================================================
     initSettingsSync();
     startDataListeners();
     renderAllViews();
 
-    // Perbarui sisa waktu token secara berkala tiap 30 detik
     setInterval(() => {
       renderTokens();
     }, 30000);
