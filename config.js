@@ -1,5 +1,5 @@
 // =========================================================
-// KONFIGURASI UTAMA SISTEM TES KRAEPELIN — KINENTA V2.0
+// KONFIGURASI UTAMA SISTEM TES KRAEPELIN — KINENTA V2.1
 // =========================================================
 
 const APP_CONFIG = {
@@ -17,7 +17,7 @@ const APP_CONFIG = {
     soalPerSesi: 27,        // Jumlah soal penjumlahan per kolom
     detikPerSesi: 30,       // Durasi waktu per kolom (detik)
     jumlahSesi: 50,         // Total kolom (50 × 30 dtk = 25 menit)
-    transitionLockMs: 300,  // Jeda pengunci input saat pindah kolom (0,3 detik — fleksibel diubah)
+    transitionLockMs: 300,  // Jeda pengunci input saat pindah kolom (0,3 detik)
     stageCountdownSec: 5,   // Aba-aba bioskop sebelum mulai (5, 4, 3, 2, 1, 0)
     stageWarningMin: 5      // Stopwatch layar proyektor berubah merah pada sisa ≤ 5 menit
   },
@@ -25,6 +25,13 @@ const APP_CONFIG = {
   // Pengaturan Default Token Batch
   DEFAULT_TOKEN_HOURS: 6,
   DEFAULT_TOKEN_MODE: "serentak", // Default selalu "serentak" ("serentak" | "mandiri")
+
+  // Default Batas Minimal Skor Benar untuk Kategori Rekomendasi Psikologi (Editable di Admin)
+  DEFAULT_RECOMMENDATION_THRESHOLDS: {
+    sangatDisarankan: 900,  // >= 900 benar -> Sangat Disarankan
+    disarankan: 700,        // >= 700 benar -> Disarankan
+    dipertimbangkan: 500    // >= 500 benar -> Dipertimbangkan; di bawahnya -> Kurang Disarankan
+  },
 
   // Konfigurasi Firebase RTDB
   FIREBASE: {
@@ -118,6 +125,136 @@ const AppUtils = (() => {
     getTokenMode,
     getTokenStage,
     getTotalTestDurationSec
+  };
+})();
+
+// =========================================================
+// ENGINE REKOMENDASI PSIKOLOGI (BERBASIS SKOR BENAR MINIMAL)
+// =========================================================
+
+const RecommendationEngine = (() => {
+  const CATEGORIES = [
+    {
+      key: "sangatDisarankan",
+      label: "Sangat Disarankan",
+      shortLabel: "Sangat Disarankan",
+      color: "#10b981",
+      badgeClass: "b-green",
+      dotClass: "dot-green",
+      rank: 4
+    },
+    {
+      key: "disarankan",
+      label: "Disarankan",
+      shortLabel: "Disarankan",
+      color: "#38bdf8",
+      badgeClass: "b-sky",
+      dotClass: "dot-sky",
+      rank: 3
+    },
+    {
+      key: "dipertimbangkan",
+      label: "Dipertimbangkan",
+      shortLabel: "Dipertimbangkan",
+      color: "#f59e0b",
+      badgeClass: "b-amber",
+      dotClass: "dot-amber",
+      rank: 2
+    },
+    {
+      key: "kurangDisarankan",
+      label: "Kurang Disarankan",
+      shortLabel: "Kurang Disarankan",
+      color: "#ef4444",
+      badgeClass: "b-red",
+      dotClass: "dot-red",
+      rank: 1
+    }
+  ];
+
+  function getDefaults() {
+    return {
+      sangatDisarankan: Number(APP_CONFIG.DEFAULT_RECOMMENDATION_THRESHOLDS.sangatDisarankan ?? 900),
+      disarankan: Number(APP_CONFIG.DEFAULT_RECOMMENDATION_THRESHOLDS.disarankan ?? 700),
+      dipertimbangkan: Number(APP_CONFIG.DEFAULT_RECOMMENDATION_THRESHOLDS.dipertimbangkan ?? 500)
+    };
+  }
+
+  // Validasi angka minimal agar selalu berurutan (Sangat Disarankan >= Disarankan >= Dipertimbangkan >= 0)
+  function sanitizeThresholds(raw) {
+    const def = getDefaults();
+    if (!raw || typeof raw !== "object") return def;
+
+    const toNonNegInt = (val, fallback) => {
+      const n = parseInt(val, 10);
+      return Number.isFinite(n) && n >= 0 ? n : fallback;
+    };
+
+    let dipertimbangkan = toNonNegInt(raw.dipertimbangkan, def.dipertimbangkan);
+    let disarankan = toNonNegInt(raw.disarankan, def.disarankan);
+    let sangatDisarankan = toNonNegInt(raw.sangatDisarankan, def.sangatDisarankan);
+
+    if (disarankan < dipertimbangkan) disarankan = dipertimbangkan;
+    if (sangatDisarankan < disarankan) sangatDisarankan = disarankan;
+
+    return {
+      sangatDisarankan,
+      disarankan,
+      dipertimbangkan
+    };
+  }
+
+  function evaluate(totalBenar, thresholds) {
+    const t = sanitizeThresholds(thresholds);
+    const score = Number(totalBenar || 0);
+
+    if (score >= t.sangatDisarankan) return CATEGORIES[0];
+    if (score >= t.disarankan) return CATEGORIES[1];
+    if (score >= t.dipertimbangkan) return CATEGORIES[2];
+    return CATEGORIES[3];
+  }
+
+  function summarizeList(items = [], thresholds) {
+    const t = sanitizeThresholds(thresholds);
+    const counts = {
+      sangatDisarankan: 0,
+      disarankan: 0,
+      dipertimbangkan: 0,
+      kurangDisarankan: 0
+    };
+
+    const total = Array.isArray(items) ? items.length : 0;
+    if (total > 0) {
+      items.forEach((item) => {
+        const cat = evaluate(item.totalBenar, t);
+        counts[cat.key]++;
+      });
+    }
+
+    const segments = CATEGORIES.map((cat) => {
+      const count = counts[cat.key];
+      const pct = total > 0 ? Math.round((count / total) * 1000) / 10 : 0;
+      return {
+        ...cat,
+        count,
+        pct
+      };
+    });
+
+    return {
+      total,
+      thresholds: t,
+      counts,
+      segments
+    };
+  }
+
+  return {
+    CATEGORIES,
+    getDefaults,
+    sanitizeThresholds,
+    evaluate,
+    summarizeList
   };
 })();
 
@@ -290,14 +427,18 @@ const KraepelinAnalyzer = (() => {
 })();
 
 // =========================================================
-// DATABASE ADAPTER V2.0 (FIREBASE RTDB + SYNC JAM + MODE SERENTAK)
+// DATABASE ADAPTER V2.1 (FIREBASE RTDB + SYNC JAM + SETTINGS)
 // =========================================================
 
 const AppDB = (() => {
   const LOCAL_KEYS = {
     tokens: "krp_offline_tokens",
-    results: "krp_offline_results"
+    results: "krp_offline_results",
+    thresholds: "krp_recommendation_thresholds"
   };
+
+  // Node internal di bawah /tokens agar langsung berjalan di Rules RTDB tanpa ubah Firebase Console
+  const SYSTEM_SETTINGS_NODE = "_system_settings";
 
   let db = null;
   let onlineMode = false;
@@ -321,11 +462,12 @@ const AppDB = (() => {
     }
   }
 
-  function readLocal(key) {
+  function readLocal(key, fallback = {}) {
     try {
-      return JSON.parse(localStorage.getItem(key) || "{}");
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
     } catch {
-      return {};
+      return fallback;
     }
   }
 
@@ -337,6 +479,17 @@ const AppDB = (() => {
     return Date.now() + serverTimeOffset;
   }
 
+  // Saring node sistem internal (diawali "_") agar tidak tampil sebagai token peserta
+  function filterPublicTokens(rawMap) {
+    const clean = {};
+    Object.entries(rawMap || {}).forEach(([code, val]) => {
+      if (!String(code).startsWith("_") && val && typeof val === "object") {
+        clean[code] = val;
+      }
+    });
+    return clean;
+  }
+
   return {
     isOnline() {
       return onlineMode;
@@ -346,8 +499,62 @@ const AppDB = (() => {
       return nowServer();
     },
 
+    // --- OPERASI STANDAR NILAI MINIMAL REKOMENDASI (EDITABLE VIA ADMIN) ---
+    async saveRecommendationThresholds(thresholds) {
+      const sanitized = RecommendationEngine.sanitizeThresholds(thresholds);
+      writeLocal(LOCAL_KEYS.thresholds, sanitized);
+
+      if (onlineMode) {
+        return db
+          .ref(`tokens/${SYSTEM_SETTINGS_NODE}/recommendationThresholds`)
+          .set({
+            ...sanitized,
+            updatedAt: nowServer()
+          });
+      }
+      return sanitized;
+    },
+
+    listenRecommendationThresholds(callback) {
+      const localCached = RecommendationEngine.sanitizeThresholds(
+        readLocal(LOCAL_KEYS.thresholds, RecommendationEngine.getDefaults())
+      );
+
+      if (onlineMode) {
+        const ref = db.ref(`tokens/${SYSTEM_SETTINGS_NODE}/recommendationThresholds`);
+        const handler = (snap) => {
+          if (snap.exists()) {
+            const val = RecommendationEngine.sanitizeThresholds(snap.val());
+            writeLocal(LOCAL_KEYS.thresholds, val);
+            callback(val);
+          } else {
+            callback(localCached);
+          }
+        };
+        ref.on("value", handler);
+        return () => ref.off("value", handler);
+      }
+
+      callback(localCached);
+      const storageHandler = (e) => {
+        if (!e.key || e.key === LOCAL_KEYS.thresholds) {
+          callback(
+            RecommendationEngine.sanitizeThresholds(
+              readLocal(LOCAL_KEYS.thresholds, RecommendationEngine.getDefaults())
+            )
+          );
+        }
+      };
+      window.addEventListener("storage", storageHandler);
+      return () => window.removeEventListener("storage", storageHandler);
+    },
+
     // --- OPERASI TOKEN & MODE SERENTAK / MANDIRI ---
     async saveToken(tokenCode, tokenData) {
+      if (String(tokenCode).startsWith("_")) {
+        throw new Error("Kode token tidak valid.");
+      }
+
       const payload = {
         ...tokenData,
         mode: tokenData.mode || APP_CONFIG.DEFAULT_TOKEN_MODE,
@@ -366,6 +573,8 @@ const AppDB = (() => {
     },
 
     async getToken(tokenCode) {
+      if (!tokenCode || String(tokenCode).startsWith("_")) return null;
+
       if (onlineMode) {
         const snap = await db.ref("tokens/" + tokenCode).once("value");
         return snap.exists() ? snap.val() : null;
@@ -375,6 +584,8 @@ const AppDB = (() => {
     },
 
     async deleteToken(tokenCode) {
+      if (!tokenCode || String(tokenCode).startsWith("_")) return;
+
       if (onlineMode) {
         return db.ref("tokens/" + tokenCode).remove();
       }
@@ -386,14 +597,14 @@ const AppDB = (() => {
     listenTokens(callback) {
       if (onlineMode) {
         const ref = db.ref("tokens");
-        const handler = (snap) => callback(snap.val() || {});
+        const handler = (snap) => callback(filterPublicTokens(snap.val()));
         ref.on("value", handler);
         return () => ref.off("value", handler);
       }
-      callback(readLocal(LOCAL_KEYS.tokens));
+      callback(filterPublicTokens(readLocal(LOCAL_KEYS.tokens)));
       const storageHandler = (e) => {
         if (!e.key || e.key === LOCAL_KEYS.tokens) {
-          callback(readLocal(LOCAL_KEYS.tokens));
+          callback(filterPublicTokens(readLocal(LOCAL_KEYS.tokens)));
         }
       };
       window.addEventListener("storage", storageHandler);
@@ -401,6 +612,11 @@ const AppDB = (() => {
     },
 
     listenToken(tokenCode, callback) {
+      if (!tokenCode || String(tokenCode).startsWith("_")) {
+        callback(null);
+        return () => {};
+      }
+
       if (onlineMode) {
         const ref = db.ref("tokens/" + tokenCode);
         const handler = (snap) => callback(snap.exists() ? snap.val() : null);
@@ -528,10 +744,8 @@ const AppDB = (() => {
       if (onlineMode) {
         const ref = db.ref(`tokens/${tokenCode}/participants/${nameKey}`);
         if (status === "waiting") {
-          // Jika peserta tutup tab saat masih di ruang tunggu, otomatis lepas slot
           ref.onDisconnect().remove();
         } else {
-          // Saat sudah mulai mengerjakan / selesai, kunci tetap bertahan walau tab ditutup
           ref.onDisconnect().cancel();
         }
         return ref.set(payload);
@@ -561,7 +775,6 @@ const AppDB = (() => {
       }
     },
 
-    // Cek apakah nama sudah terpakai pada token yang sama (di /results maupun sesi aktif)
     async checkDuplicateLogin(tokenCode, nama) {
       const targetNorm = AppUtils.normalizeName(nama);
       const nameKey = AppUtils.makeNameKey(nama);
@@ -589,7 +802,6 @@ const AppDB = (() => {
         return { isDuplicate: false };
       }
 
-      // Mode offline
       const allResults = readLocal(LOCAL_KEYS.results);
       const alreadyInResults = Object.values(allResults).some(
         (r) => String(r.token) === String(tokenCode) && AppUtils.normalizeName(r.nama) === targetNorm
@@ -608,7 +820,6 @@ const AppDB = (() => {
     async saveResult(resultData) {
       if (onlineMode) {
         const pushed = await db.ref("results").push(resultData);
-        // Tandai status selesai di node participants token terkait
         if (resultData.token && resultData.nama) {
           await this.setParticipantStatus(resultData.token, resultData.nama, "finished");
         }
@@ -624,7 +835,6 @@ const AppDB = (() => {
       }
     },
 
-    // Hapus 1 peserta dari /results + otomatis buka kembali kunci namanya di token terkait
     async deleteResult(resultId, tokenCode = null, nama = null) {
       let targetToken = tokenCode;
       let targetNama = nama;
@@ -686,9 +896,8 @@ const AppDB = (() => {
     async clearAllResults() {
       if (onlineMode) {
         await db.ref("results").remove();
-        // Bersihkan juga daftar participants yang sudah berstatus finished agar nama terbuka kembali
         const tokSnap = await db.ref("tokens").once("value");
-        const allTokens = tokSnap.val() || {};
+        const allTokens = filterPublicTokens(tokSnap.val());
         const updates = {};
         Object.keys(allTokens).forEach((code) => {
           const parts = allTokens[code].participants || {};
@@ -707,6 +916,7 @@ const AppDB = (() => {
       writeLocal(LOCAL_KEYS.results, {});
       const allTokens = readLocal(LOCAL_KEYS.tokens);
       Object.keys(allTokens).forEach((code) => {
+        if (String(code).startsWith("_")) return;
         const parts = allTokens[code].participants || {};
         Object.keys(parts).forEach((nameKey) => {
           if (parts[nameKey].status === "finished") delete parts[nameKey];
@@ -719,7 +929,7 @@ const AppDB = (() => {
       const now = nowServer();
       if (onlineMode) {
         const snap = await db.ref("tokens").once("value");
-        const all = snap.val() || {};
+        const all = filterPublicTokens(snap.val());
         const updates = {};
         Object.keys(all).forEach((code) => {
           if (all[code].expiresAt <= now) {
@@ -732,7 +942,9 @@ const AppDB = (() => {
       } else {
         const all = readLocal(LOCAL_KEYS.tokens);
         Object.keys(all).forEach((code) => {
-          if (all[code].expiresAt <= now) delete all[code];
+          if (!String(code).startsWith("_") && all[code].expiresAt <= now) {
+            delete all[code];
+          }
         });
         writeLocal(LOCAL_KEYS.tokens, all);
       }
