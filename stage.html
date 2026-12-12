@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layar Proyektor — Tes Kraepelin | Kinenta</title>
+  <link rel="icon" href="LOGO KI BULAT.ico" type="image/x-icon" />
+  <style>
+    :root {
+      --bg-black: #030711;
+      --bg-navy: #0a152b;
+      --card-bg: rgba(13, 26, 51, 0.86);
+      --card-dark: rgba(5, 11, 24, 0.72);
+      --sky: #0ea5e9;
+      --sky-light: #38bdf8;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --border-sky: rgba(56, 189, 248, 0.32);
+      --text-white: #f8fafc;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #ef4444;
+      --red-light: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(14, 165, 233, 0.18) 0%, transparent 48%),
+        radial-gradient(circle at 82% 88%, rgba(30, 58, 138, 0.28) 0%, transparent 52%),
+        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-black) 100%);
+      color: var(--text-white);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background 0.6s ease;
+    }
+
+    /* Tema Ambient Merah saat Sisa <= 5 Menit */
+    body.warning-mode {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(239, 68, 68, 0.22) 0%, transparent 58%),
+        radial-gradient(circle at 85% 90%, rgba(153, 27, 27, 0.28) 0%, transparent 52%),
+        linear-gradient(180deg, #1a0b12 0%, #090407 100%);
+    }
+
+    /* =====================================================
+       TOPBAR PROYEKTOR (RINGKAS & ELEGAN)
+       ===================================================== */
+    .stage-topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 28px;
+      background: rgba(3, 7, 17, 0.72);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .logo-ring {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 0 20px rgba(56, 189, 248, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      font-size: 20px;
+      font-weight: 900;
+      color: #0a1428;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(14px, 1.3vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: var(--text-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      font-size: clamp(11px, 0.95vw, 13px);
+      color: var(--sky-light);
+      font-weight: 600;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.12);
+      color: var(--sky-light);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .top-pill.is-mandiri {
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+      border-color: rgba(251, 191, 36, 0.34);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.08s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-white);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-sky {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #030916;
+      border: none;
+      box-shadow: 0 12px 30px -8px rgba(14, 165, 233, 0.65);
+    }
+
+    .btn-sky:hover:not(:disabled) {
+      color: #030916;
+      box-shadow: 0 16px 36px -6px rgba(56, 189, 248, 0.78);
+    }
+
+    .btn-danger-outline {
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--red-light);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.24);
+      color: #fecaca;
+    }
+
+    /* =====================================================
+       AREA STAGE UTAMA (4 FASE PENUH 16:9)
+       ===================================================== */
+    .stage-main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 2.6vh, 32px) clamp(18px, 3vw, 48px);
+      position: relative;
+    }
+
+    .phase-view {
+      display: none;
+      width: 100%;
+      max-width: 1220px;
+      animation: fadeUp 0.35s ease-out;
+    }
+
+    .phase-view.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================
+       FASE 1: STANDBY / BRIEFING PERSIAPAN
+       ===================================================== */
+    .standby-layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: clamp(18px, 2.6vw, 36px);
+      align-items: stretch;
+    }
+
+    .token-showcase {
+      background: linear-gradient(160deg, rgba(16, 33, 66, 0.94) 0%, rgba(7, 14, 30, 0.96) 100%);
+      border: 1px solid var(--border-sky);
+      border-radius: 22px;
+      padding: clamp(22px, 3vh, 36px) clamp(20px, 2.5vw, 34px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 26px 60px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      gap: 18px;
+    }
+
+    .showcase-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky-light);
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .token-mega-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .token-mega-label {
+      font-size: clamp(12px, 1.1vw, 15px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+    }
+
+    .token-mega-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(58px, 7.5vw, 108px);
+      font-weight: 900;
+      letter-spacing: clamp(8px, 1.2vw, 16px);
+      padding-left: clamp(8px, 1.2vw, 16px);
+      line-height: 1;
+      color: var(--text-white);
+      text-shadow: 0 0 40px rgba(56, 189, 248, 0.42);
+    }
+
+    .batch-name-sub {
+      font-size: clamp(13px, 1.2vw, 17px);
+      font-weight: 600;
+      color: var(--sky-light);
+    }
+
+    .waiting-counter-box {
+      width: 100%;
+      background: var(--card-dark);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .wc-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .pulse-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: livePulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes livePulse {
+      0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70%  { box-shadow: 0 0 0 11px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .wc-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+
+    .wc-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .wc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(26px, 2.8vw, 38px);
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .btn-start-mega {
+      width: 100%;
+      padding: clamp(14px, 2vh, 19px) 24px;
+      font-size: clamp(16px, 1.5vw, 21px);
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-radius: 14px;
+    }
+
+    /* Panel Briefing Persiapan (Kanan) */
+    .briefing-panel {
+      background: linear-gradient(160deg, rgba(14, 28, 56, 0.9) 0%, rgba(7, 13, 28, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: clamp(22px, 3vh, 36px) clamp(22px, 2.8vw, 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brief-head h2 {
+      font-size: clamp(22px, 2.2vw, 32px);
+      font-weight: 800;
+      color: var(--text-white);
+      margin-bottom: 6px;
+    }
+
+    .brief-head p {
+      font-size: clamp(13px, 1.15vw, 16px);
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(10px, 1.3vw, 16px);
+    }
+
+    .check-card {
+      background: var(--card-dark);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: clamp(13px, 1.8vh, 18px) 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .check-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--sky-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+    }
+
+    .check-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .check-card h3 {
+      font-size: clamp(13.5px, 1.15vw, 16px);
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .check-card p {
+      font-size: clamp(11.5px, 0.98vw, 13.5px);
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .brief-footer-note {
+      background: rgba(14, 165, 233, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: clamp(12px, 1vw, 14px);
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brief-footer-note strong {
+      color: var(--sky-light);
+    }
+
+    /* =====================================================
+       FASE 2: COUNTDOWN BIOSKOP (5, 4, 3, 2, 1, 0)
+       ===================================================== */
+    .cinema-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 26px;
+    }
+
+    .cinema-kicker {
+      font-size: clamp(14px, 1.4vw, 20px);
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--sky-light);
+    }
+
+    .cinema-circle {
+      position: relative;
+      width: clamp(230px, 34vmin, 360px);
+      height: clamp(230px, 34vmin, 360px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(5, 11, 24, 0.85) 72%);
+      border: 3px solid rgba(56, 189, 248, 0.45);
+      box-shadow:
+        0 0 0 14px rgba(14, 165, 233, 0.07),
+        0 0 80px rgba(14, 165, 233, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-circle::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.35);
+    }
+
+    .cinema-circle::after {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.5);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cinema-circle.pulse-ring::after {
+      animation: cinemaRipple 0.9s ease-out;
+    }
+
+    @keyframes cinemaRipple {
+      0%   { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .cinema-number {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(120px, 22vmin, 220px);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--text-white);
+      text-shadow: 0 0 42px rgba(56, 189, 248, 0.65);
+    }
+
+    .cinema-number.pop {
+      animation: cinemaPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-number.is-zero {
+      color: var(--green);
+      text-shadow: 0 0 50px rgba(52, 211, 153, 0.72);
+    }
+
+    @keyframes cinemaPop {
+      0%   { transform: scale(1.45); opacity: 0.25; }
+      65%  { transform: scale(0.96); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .cinema-sub {
+      font-size: clamp(16px, 1.6vw, 24px);
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+
+    /* =====================================================
+       FASE 3: STOPWATCH UTAMA (25:00 -> 00:00, MERAH <= 5 MNT)
+       ===================================================== */
+    .running-stage {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(18px, 3vh, 32px);
+    }
+
+    .run-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: clamp(12px, 1.15vw, 15px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--sky-light);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      transition: all 0.4s ease;
+    }
+
+    body.warning-mode .run-status-pill {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.55);
+      animation: softBlink 1.5s infinite ease-in-out;
+    }
+
+    @keyframes softBlink {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.65; }
+    }
+
+    .stopwatch-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(92px, 17vw, 210px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: 6px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-white);
+      text-shadow: 0 0 55px rgba(56, 189, 248, 0.35);
+      transition: color 0.45s ease, text-shadow 0.45s ease;
+    }
+
+    body.warning-mode .stopwatch-display {
+      color: #f87171;
+      text-shadow: 0 0 65px rgba(239, 68, 68, 0.6);
+    }
+
+    .run-progress-wrap {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .run-progress-track {
+      width: 100%;
+      height: 16px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .run-progress-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+      transition: width 0.25s linear, background 0.45s ease;
+    }
+
+    body.warning-mode .run-progress-fill {
+      background: linear-gradient(90deg, #b91c1c 0%, #ef4444 60%, #f87171 100%);
+    }
+
+    .run-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: clamp(12px, 1.05vw, 15px);
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .run-metrics-row {
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .run-metric-card {
+      background: rgba(8, 16, 34, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rm-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+
+    .rm-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(22px, 2.3vw, 32px);
+      font-weight: 900;
+      color: var(--text-white);
+    }
+
+    .rm-val.sky   { color: var(--sky-light); }
+    .rm-val.green { color: var(--green); }
+
+    /* =====================================================
+       FASE 4: CLOSING SCREEN + LIVE JUMLAH SELESAI
+       ===================================================== */
+    .closing-card {
+      width: 100%;
+      max-width: 920px;
+      background: linear-gradient(165deg, rgba(16, 33, 66, 0.94) 0%, rgba(7, 14, 30, 0.97) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.36);
+      border-radius: 26px;
+      padding: clamp(28px, 4.5vh, 52px) clamp(24px, 4vw, 52px);
+      text-align: center;
+      box-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.8), 0 0 60px rgba(16, 185, 129, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(14px, 2.4vh, 24px);
+    }
+
+    .closing-badge {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.16);
+      border: 2px solid rgba(52, 211, 153, 0.55);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 34px rgba(52, 211, 153, 0.3);
+    }
+
+    .closing-badge svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .closing-title {
+      font-size: clamp(28px, 3.3vw, 46px);
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      color: var(--text-white);
+    }
+
+    .closing-desc {
+      font-size: clamp(14px, 1.3vw, 19px);
+      color: var(--text-soft);
+      max-width: 680px;
+      line-height: 1.55;
+    }
+
+    .closing-stat-hero {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(4, 10, 22, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 18px;
+      padding: clamp(18px, 2.6vh, 28px) 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .closing-statement {
+      font-size: clamp(22px, 2.5vw, 36px);
+      font-weight: 900;
+      color: var(--text-white);
+    }
+
+    .closing-statement .num-hl {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--green);
+      font-size: 1.18em;
+      text-shadow: 0 0 26px rgba(52, 211, 153, 0.45);
+    }
+
+    .closing-substats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-size: clamp(12px, 1.05vw, 14.5px);
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .closing-substats strong {
+      color: var(--sky-light);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* =====================================================
+       ERROR / TOKEN TIDAK DITEMUKAN
+       ===================================================== */
+    .error-card {
+      max-width: 520px;
+      background: var(--card-bg);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      border-radius: 18px;
+      padding: 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .error-card h2 {
+      font-size: 20px;
+      color: var(--red-light);
+    }
+
+    .error-card p {
+      font-size: 13.5px;
+      color: var(--text-soft);
+    }
+
+    /* MODAL KONFIRMASI RESET */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 15, 0.82);
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, #101e3a 0%, #080f1f 100%);
+      border: 1px solid var(--border-sky);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-box h3 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-box p {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* RESPONSIF LAYAR KECIL */
+    @media (max-width: 960px) {
+      body { overflow-y: auto; height: auto; min-height: 100dvh; }
+      .standby-layout { grid-template-columns: 1fr; }
+      .checklist-grid { grid-template-columns: 1fr; }
+      .run-metrics-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR PROYEKTOR -->
+  <header class="stage-topbar">
+    <div class="brand">
+      <div class="logo-ring">
+        <img
+          src="LOGO KI BULAT.ico"
+          alt="Logo Kinenta"
+          class="logo-img"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <span class="logo-fallback">K</span>
+      </div>
+      <div class="brand-text">
+        <h1>Tes Kraepelin Online — Layar Ruang Uji</h1>
+        <p id="topSubtitle">Kinenta HR-Recruitment Assessment System</p>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <span id="topModePill" class="top-pill">Mode Serentak</span>
+      <button type="button" id="btnToggleAudio" class="btn" title="Aktifkan / Matikan suara aba-aba">
+        Suara: ON
+      </button>
+      <button type="button" id="btnFullscreen" class="btn" title="Tekan F untuk layar penuh">
+        Full Screen
+      </button>
+      <button type="button" id="btnOpenReset" class="btn btn-danger-outline" style="display: none;">
+        Reset Sesi
+      </button>
+      <button type="button" id="btnBackAdmin" class="btn">
+        Dashboard
+      </button>
+    </div>
+  </header>
+
+  <main class="stage-main">
+
+    <!-- VIEW ERROR -->
+    <section id="viewError" class="phase-view">
+      <div class="error-card">
+        <h2 id="errTitle">Token Tidak Ditemukan</h2>
+        <p id="errDesc">Kode token tidak valid atau sudah dihapus dari sistem.</p>
+        <button type="button" class="btn btn-sky" onclick="window.location.href='admin.html'">
+          Kembali ke Dashboard Admin
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FASE 1: STANDBY / BRIEFING PERSIAPAN
+         ===================================================== -->
+    <section id="viewStandby" class="phase-view">
+      <div class="standby-layout">
+        <!-- Kiri: Token Besar + Live Standby + Tombol Mulai -->
+        <div class="token-showcase">
+          <span class="showcase-tag">Kinenta Assessment Stage</span>
+
+          <div class="token-mega-wrap">
+            <span class="token-mega-label">Token Akses Sesi</span>
+            <div id="stageTokenCode" class="token-mega-code">----</div>
+            <div id="stageBatchLabel" class="batch-name-sub">Batch Asesmen</div>
+          </div>
+
+          <div class="waiting-counter-box">
+            <div class="wc-left">
+              <span class="pulse-dot"></span>
+              <div>
+                <div class="wc-label">Peserta Siap di Ruang Tunggu</div>
+                <div id="standbySubCount" class="wc-sub">Menunggu peserta masuk menggunakan token ini</div>
+              </div>
+            </div>
+            <div id="standbyWaitingNum" class="wc-num">0</div>
+          </div>
+
+          <button type="button" id="btnStartStage" class="btn btn-sky btn-start-mega">
+            &#9654;&nbsp; Mulai Tes Sekarang
+          </button>
+        </div>
+
+        <!-- Kanan: Himbauan Persiapan Peserta -->
+        <div class="briefing-panel">
+          <div class="brief-head">
+            <h2>Persiapan Sebelum Memulai Asesmen</h2>
+            <p>Silakan login menggunakan <strong>Nama Lengkap</strong> dan <strong>Token 4 Digit</strong> di samping, lalu perhatikan poin persiapan berikut sambil menunggu aba-aba mulai:</p>
+          </div>
+
+          <div class="checklist-grid">
+            <div class="check-card">
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+              </div>
+              <h3>Jaringan Internet Stabil</h3>
+              <p>Pastikan sinyal Wi-Fi atau data seluler Anda dalam kondisi baik agar proses sinkronisasi dan pengiriman hasil berjalan lancar.</p>
+            </div>
+
+            <div class="check-card">
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect>
+                  <line x1="22" y1="11" x2="22" y2="13"></line>
+                </svg>
+              </div>
+              <h3>Daya Baterai Mencukupi</h3>
+              <p>Pastikan baterai perangkat minimal 30% atau terhubung ke pengisi daya, serta aktifkan mode Jangan Ganggu (DND).</p>
+            </div>
+
+            <div class="check-card">
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <h3 id="briefDurationTitle">Durasi Tes 25 Menit</h3>
+              <p id="briefDurationDesc">Tes berlangsung selama 25 menit penuh tanpa jeda. Setiap 30 detik, sistem berpindah otomatis ke kolom berikutnya.</p>
+            </div>
+
+            <div class="check-card">
+              <div class="check-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3>Fokus &amp; Layar Tetap Aktif</h3>
+              <p>Jangan keluar dari browser, berpindah aplikasi, atau mengunci layar perangkat selama asesmen berlangsung.</p>
+            </div>
+          </div>
+
+          <div class="brief-footer-note">
+            <span>Status Sesi: <strong id="briefModeNote">Menunggu aba-aba tombol Mulai dari tim HR-Recruitment</strong></span>
+            <span id="briefFormatInfo">50 Kolom &bull; 30 dtk</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FASE 2: COUNTDOWN BIOSKOP (5, 4, 3, 2, 1, 0)
+         ===================================================== -->
+    <section id="viewCountdown" class="phase-view">
+      <div class="cinema-stage">
+        <div class="cinema-kicker">Bersiap — Tes Dimulai Dalam</div>
+        <div id="cinemaCircle" class="cinema-circle">
+          <div id="cinemaNumber" class="cinema-number">5</div>
+        </div>
+        <div id="cinemaSub" class="cinema-sub">Fokus pada layar perangkat Anda...</div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FASE 3: STOPWATCH UTAMA (25:00 -> 00:00)
+         ===================================================== -->
+    <section id="viewRunning" class="phase-view">
+      <div class="running-stage">
+        <div id="runStatusPill" class="run-status-pill">
+          <span class="pulse-dot" id="runDot"></span>
+          <span id="runStatusText">Asesmen Sedang Berlangsung</span>
+        </div>
+
+        <div id="stopwatchDisplay" class="stopwatch-display">25:00</div>
+
+        <div class="run-progress-wrap">
+          <div class="run-progress-track">
+            <div id="runProgressFill" class="run-progress-fill"></div>
+          </div>
+          <div class="run-progress-meta">
+            <span id="runColEstimate">Estimasi Kolom Aktif: 1 / 50</span>
+            <span id="runTokenTag">Token: ----</span>
+          </div>
+        </div>
+
+        <div class="run-metrics-row">
+          <div class="run-metric-card">
+            <span class="rm-lbl">Peserta Aktif Token Ini</span>
+            <span id="runActiveCount" class="rm-val sky">0</span>
+          </div>
+          <div class="run-metric-card">
+            <span class="rm-lbl">Selesai &amp; Tersimpan</span>
+            <span id="runDoneCount" class="rm-val green">0</span>
+          </div>
+          <div class="run-metric-card">
+            <span class="rm-lbl">Format Sesi</span>
+            <span id="runFormatShort" class="rm-val">50 &times; 30s</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FASE 4: LAYAR CLOSING + LIVE JUMLAH PESERTA SELESAI
+         ===================================================== -->
+    <section id="viewClosing" class="phase-view">
+      <div class="closing-card">
+        <div class="closing-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+
+        <h2 class="closing-title">Waktu Tes Telah Berakhir</h2>
+        <p class="closing-desc">
+          Terima kasih kepada seluruh peserta atas partisipasi dan fokus Anda selama mengikuti Tes Kraepelin Online. Pastikan layar perangkat Anda telah menampilkan konfirmasi <strong>Hasil Tersimpan</strong> sebelum menutup browser.
+        </p>
+
+        <div class="closing-stat-hero">
+          <div class="closing-statement">
+            <span id="closingDoneNum" class="num-hl">0</span> Orang selesai melakukan test.
+          </div>
+          <div class="closing-substats">
+            <span>Token Sesi: <strong id="closingTokenCode">----</strong></span>
+            <span>Total Peserta Aktif: <strong id="closingTotalActive">0</strong></span>
+            <span id="closingInProgressWrap" style="display: none;">Masih Menyelesaikan: <strong id="closingInProgressNum">0</strong></span>
+          </div>
+        </div>
+
+        <div class="closing-actions">
+          <button type="button" id="btnClosingBack" class="btn btn-sky">
+            Lihat Hasil di Dashboard Admin
+          </button>
+          <button type="button" id="btnClosingReset" class="btn">
+            Kembali ke Layar Standby
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL KONFIRMASI RESET SESI -->
+  <div id="modalReset" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Reset Layar ke Mode Standby?</h3>
+      <p>Layar proyektor akan kembali ke posisi Standby (belum dimulai). Peserta yang belum selesai dan masih dalam mode serentak akan ditarik kembali ke ruang tunggu. Data hasil yang sudah tersimpan tidak akan terhapus.</p>
+      <div class="modal-actions">
+        <button type="button" id="btnCancelReset" class="btn">Batal</button>
+        <button type="button" id="btnConfirmReset" class="btn btn-danger-outline">Ya, Reset ke Standby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+  <!-- Konfigurasi & Adapter Database -->
+  <script src="config.js"></script>
+
+  <script>
+    // =========================================================
+    // 1. PROTEKSI ADMIN (MENDUKUNG TAB BARU UNTUK DUAL MONITOR)
+    // =========================================================
+    (function verifyAdminBridge() {
+      if (sessionStorage.getItem("krp_admin_auth") === "true") return;
+
+      const bridgeTs = Number(localStorage.getItem("krp_stage_auth_ts") || 0);
+      if (bridgeTs && Date.now() - bridgeTs <= 20000) {
+        sessionStorage.setItem("krp_admin_auth", "true");
+        localStorage.removeItem("krp_stage_auth_ts");
+        return;
+      }
+
+      window.location.replace("index.html");
+    })();
+
+    // Ambil parameter token dari URL (?token=XXXX)
+    const params = new URLSearchParams(window.location.search);
+    const TOKEN_CODE = (params.get("token") || "").trim();
+
+    // Elemen DOM
+    const topSubtitle = document.getElementById("topSubtitle");
+    const topModePill = document.getElementById("topModePill");
+    const btnToggleAudio = document.getElementById("btnToggleAudio");
+    const btnFullscreen = document.getElementById("btnFullscreen");
+    const btnOpenReset = document.getElementById("btnOpenReset");
+    const btnBackAdmin = document.getElementById("btnBackAdmin");
+
+    const viewError = document.getElementById("viewError");
+    const viewStandby = document.getElementById("viewStandby");
+    const viewCountdown = document.getElementById("viewCountdown");
+    const viewRunning = document.getElementById("viewRunning");
+    const viewClosing = document.getElementById("viewClosing");
+
+    const stageTokenCode = document.getElementById("stageTokenCode");
+    const stageBatchLabel = document.getElementById("stageBatchLabel");
+    const standbyWaitingNum = document.getElementById("standbyWaitingNum");
+    const standbySubCount = document.getElementById("standbySubCount");
+    const btnStartStage = document.getElementById("btnStartStage");
+
+    const cinemaCircle = document.getElementById("cinemaCircle");
+    const cinemaNumber = document.getElementById("cinemaNumber");
+    const cinemaSub = document.getElementById("cinemaSub");
+
+    const runStatusText = document.getElementById("runStatusText");
+    const stopwatchDisplay = document.getElementById("stopwatchDisplay");
+    const runProgressFill = document.getElementById("runProgressFill");
+    const runColEstimate = document.getElementById("runColEstimate");
+    const runTokenTag = document.getElementById("runTokenTag");
+    const runActiveCount = document.getElementById("runActiveCount");
+    const runDoneCount = document.getElementById("runDoneCount");
+    const runFormatShort = document.getElementById("runFormatShort");
+
+    const closingDoneNum = document.getElementById("closingDoneNum");
+    const closingTokenCode = document.getElementById("closingTokenCode");
+    const closingTotalActive = document.getElementById("closingTotalActive");
+    const closingInProgressWrap = document.getElementById("closingInProgressWrap");
+    const closingInProgressNum = document.getElementById("closingInProgressNum");
+
+    const modalReset = document.getElementById("modalReset");
+
+    // Parameter Tes dari config.js
+    const TOTAL_SESI = Number(APP_CONFIG.TEST.jumlahSesi || 50);
+    const DETIK_SESI = Number(APP_CONFIG.TEST.detikPerSesi || 30);
+    const TOTAL_DUR_SEC = AppUtils.getTotalTestDurationSec(APP_CONFIG.TEST);
+    const TOTAL_MINUTES_LABEL = Number((TOTAL_DUR_SEC / 60).toFixed(1));
+    const WARNING_MIN = Number(APP_CONFIG.TEST.stageWarningMin || 5);
+
+    // Isi teks dinamis berdasarkan config.js
+    document.getElementById("briefDurationTitle").textContent = `Durasi Tes ${TOTAL_MINUTES_LABEL} Menit`;
+    document.getElementById("briefDurationDesc").textContent =
+      `Tes berlangsung selama ${TOTAL_MINUTES_LABEL} menit penuh (${TOTAL_SESI} kolom). Setiap ${DETIK_SESI} detik, sistem otomatis berpindah ke kolom berikutnya.`;
+    document.getElementById("briefFormatInfo").textContent = `${TOTAL_SESI} Kolom • ${DETIK_SESI} dtk`;
+    runFormatShort.textContent = `${TOTAL_SESI} × ${DETIK_SESI}s`;
+
+    // State Global Stage
+    let currentTokenData = null;
+    let tokenResults = [];
+    let currentView = null;
+    let tickTimer = null;
+    let lastCinemaTick = null;
+    let warningChimePlayed = false;
+    let finishMarkedForRun = false;
+    let audioEnabled = true;
+    let audioCtx = null;
+    let wakeLockSentinel = null;
+
+    // =========================================================
+    // 2. AUDIO ENGINE (WEB AUDIO API — ABA-ABA BIOSKOP & CLOSING)
+    // =========================================================
+    function ensureAudio() {
+      if (!audioEnabled) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx && !audioCtx) audioCtx = new Ctx();
+        if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      } catch {
+        // Abaikan
+      }
+    }
+
+    function playTone(freq, durationMs, volume = 0.14, type = "sine", delaySec = 0) {
+      if (!audioEnabled || !audioCtx) return;
+      try {
+        const startAt = audioCtx.currentTime + delaySec;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startAt);
+        gain.gain.setValueAtTime(volume, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.001, startAt + durationMs / 1000);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + durationMs / 1000);
+      } catch {
+        // Abaikan
+      }
+    }
+
+    function playCinemaBeep(num) {
+      ensureAudio();
+      if (num > 0) {
+        playTone(620, 140, 0.15, "sine");
+      } else {
+        // Nada 0 -> Mulai!
+        playTone(880, 180, 0.16, "triangle", 0);
+        playTone(1174, 340, 0.16, "triangle", 0.14);
+      }
+    }
+
+    function playWarningBeep() {
+      ensureAudio();
+      playTone(540, 180, 0.13, "sine", 0);
+      playTone(540, 180, 0.13, "sine", 0.25);
+    }
+
+    function playClosingChime() {
+      ensureAudio();
+      playTone(659, 220, 0.14, "triangle", 0);
+      playTone(523, 240, 0.14, "triangle", 0.22);
+      playTone(784, 420, 0.15, "triangle", 0.46);
+    }
+
+    // Screen Wake Lock agar laptop proyektor tidak sleep saat stopwatch berjalan
+    async function acquireWakeLock() {
+      try {
+        if ("wakeLock" in navigator && !wakeLockSentinel) {
+          wakeLockSentinel = await navigator.wakeLock.request("screen");
+          wakeLockSentinel.addEventListener("release", () => {
+            wakeLockSentinel = null;
+          });
+        }
+      } catch {
+        // Abaikan jika browser tidak mendukung
+      }
+    }
+
+    function releaseWakeLock() {
+      if (wakeLockSentinel) {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+    }
+
+    // =========================================================
+    // 3. HELPER TAMPILAN & PERHITUNGAN PESERTA LIVE
+    // =========================================================
+    function switchPhase(targetView) {
+      if (currentView === targetView) return;
+      [viewError, viewStandby, viewCountdown, viewRunning, viewClosing].forEach((v) => {
+        v.classList.remove("active");
+      });
+      targetView.classList.add("active");
+      currentView = targetView;
+
+      if (targetView !== viewRunning) {
+        document.body.classList.remove("warning-mode");
+      }
+
+      const showResetBtn = targetView === viewCountdown || targetView === viewRunning || targetView === viewClosing;
+      btnOpenReset.style.display = showResetBtn ? "inline-flex" : "none";
+    }
+
+    function formatMMSS(totalSec) {
+      const clamped = Math.max(0, Math.ceil(totalSec));
+      const m = Math.floor(clamped / 60);
+      const s = clamped % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function computeLiveStats() {
+      const participantsObj = (currentTokenData && currentTokenData.participants) || {};
+      const participantList = Object.values(participantsObj);
+
+      const waitingCount = participantList.filter((p) => p.status === "waiting").length;
+      const testingCount = participantList.filter((p) => p.status === "testing").length;
+
+      // Hitung jumlah selesai dari /results untuk token ini (paling akurat, termasuk peserta telat)
+      const finishedCount = tokenResults.length;
+
+      // Total peserta unik yang aktif/pernah memakai token ini
+      const uniqueNames = new Set();
+      participantList.forEach((p) => uniqueNames.add(AppUtils.normalizeName(p.nama)));
+      tokenResults.forEach((r) => uniqueNames.add(AppUtils.normalizeName(r.nama)));
+      const totalActive = uniqueNames.size;
+
+      return { waitingCount, testingCount, finishedCount, totalActive };
+    }
+
+    function updateParticipantCountersUI() {
+      const stats = computeLiveStats();
+
+      // Fase Standby
+      standbyWaitingNum.textContent = stats.waitingCount;
+      if (stats.waitingCount === 0 && stats.testingCount === 0) {
+        standbySubCount.textContent = "Menunggu peserta masuk menggunakan token ini";
+      } else if (stats.testingCount > 0) {
+        standbySubCount.textContent = `${stats.waitingCount} menunggu • ${stats.testingCount} sedang berjalan`;
+      } else {
+        standbySubCount.textContent = `${stats.waitingCount} peserta sudah siap menerima aba-aba mulai`;
+      }
+
+      // Fase Running
+      runActiveCount.textContent = stats.totalActive;
+      runDoneCount.textContent = stats.finishedCount;
+
+      // Fase Closing
+      closingDoneNum.textContent = stats.finishedCount;
+      closingTotalActive.textContent = stats.totalActive;
+
+      const stillWorking = Math.max(0, stats.testingCount);
+      if (stillWorking > 0) {
+        closingInProgressWrap.style.display = "inline";
+        closingInProgressNum.textContent = stillWorking;
+      } else {
+        closingInProgressWrap.style.display = "none";
+      }
+    }
+
+    // =========================================================
+    // 4. SINKRONISASI REAL-TIME FASE PROYEKTOR
+    // =========================================================
+    function evaluateStageTick() {
+      if (!currentTokenData) return;
+
+      const stage = AppUtils.getTokenStage(currentTokenData);
+      const now = AppDB.now();
+
+      // Fase 1: Standby (belum dimulai)
+      if (!stage || stage.status === "idle" || !stage.testStartAt || !stage.testEndAt) {
+        lastCinemaTick = null;
+        warningChimePlayed = false;
+        finishMarkedForRun = false;
+        releaseWakeLock();
+        switchPhase(viewStandby);
+        return;
+      }
+
+      // Fase 4: Sudah selesai (status finished atau waktu sudah lewat)
+      if (stage.status === "finished" || now >= stage.testEndAt) {
+        releaseWakeLock();
+        if (!finishMarkedForRun) {
+          finishMarkedForRun = true;
+          if (stage.status === "running") {
+            playClosingChime();
+            AppDB.finishTokenStage(TOKEN_CODE).catch(() => {});
+          }
+        }
+        switchPhase(viewClosing);
+        updateParticipantCountersUI();
+        return;
+      }
+
+      // Fase 2: Countdown Bioskop (5, 4, 3, 2, 1, 0)
+      if (now < stage.testStartAt) {
+        acquireWakeLock();
+        switchPhase(viewCountdown);
+
+        const countdownMax = Number(stage.countdownSec || APP_CONFIG.TEST.stageCountdownSec || 5);
+        const msUntilStart = stage.testStartAt - now;
+        const displayNum = Math.max(0, Math.min(countdownMax, Math.ceil(msUntilStart / 1000) - 1));
+
+        if (lastCinemaTick !== displayNum) {
+          lastCinemaTick = displayNum;
+          cinemaNumber.textContent = displayNum;
+          cinemaNumber.classList.toggle("is-zero", displayNum === 0);
+          cinemaSub.textContent = displayNum === 0
+            ? "MULAI KERJAKAN SEKARANG!"
+            : "Fokus pada layar perangkat Anda...";
+
+          // Trigger ulang animasi pop & pulse ring tiap detik
+          cinemaNumber.classList.remove("pop");
+          cinemaCircle.classList.remove("pulse-ring");
+          void cinemaNumber.offsetWidth;
+          cinemaNumber.classList.add("pop");
+          cinemaCircle.classList.add("pulse-ring");
+
+          playCinemaBeep(displayNum);
+        }
+        return;
+      }
+
+      // Fase 3: Stopwatch Utama Berjalan (25:00 -> 00:00)
+      acquireWakeLock();
+      switchPhase(viewRunning);
+
+      const totalMs = Math.max(1000, stage.testEndAt - stage.testStartAt);
+      const remainingMs = Math.max(0, stage.testEndAt - now);
+      const elapsedMs = Math.max(0, now - stage.testStartAt);
+
+      const remainingSec = remainingMs / 1000;
+      const pctRemaining = Math.max(0, Math.min(100, (remainingMs / totalMs) * 100));
+
+      stopwatchDisplay.textContent = formatMMSS(remainingSec);
+      runProgressFill.style.width = `${pctRemaining}%`;
+
+      // Estimasi kolom berjalan
+      const estCol = Math.min(TOTAL_SESI, Math.floor(elapsedMs / (DETIK_SESI * 1000)) + 1);
+      runColEstimate.textContent = `Estimasi Kolom Aktif: ${estCol} / ${TOTAL_SESI}`;
+
+      // Ambang warna merah: 5 menit terakhir (untuk tes > 5 menit) atau 20% akhir (mode trial pendek)
+      const totalDurationSec = totalMs / 1000;
+      const warningThresholdMs = totalDurationSec > WARNING_MIN * 60
+        ? WARNING_MIN * 60 * 1000
+        : Math.round(totalMs * 0.2);
+
+      const isWarning = remainingMs <= warningThresholdMs;
+      document.body.classList.toggle("warning-mode", isWarning);
+
+      if (isWarning) {
+        runStatusText.textContent = totalDurationSec > WARNING_MIN * 60
+          ? `Perhatian — Sisa Waktu Kurang dari ${WARNING_MIN} Menit`
+          : "Perhatian — Waktu Hampir Habis";
+        if (!warningChimePlayed) {
+          warningChimePlayed = true;
+          playWarningBeep();
+        }
+      } else {
+        runStatusText.textContent = "Asesmen Sedang Berlangsung";
+      }
+    }
+
+    function applyTokenData(data) {
+      if (!data) {
+        currentTokenData = null;
+        document.getElementById("errTitle").textContent = "Token Tidak Ditemukan";
+        document.getElementById("errDesc").textContent = `Token "${TOKEN_CODE || "-"}" tidak terdaftar atau telah dihapus.`;
+        switchPhase(viewError);
+        return;
+      }
+
+      currentTokenData = data;
+      const mode = AppUtils.getTokenMode(data);
+      const label = data.label || "Batch Asesmen";
+
+      stageTokenCode.textContent = TOKEN_CODE;
+      stageBatchLabel.textContent = label;
+      topSubtitle.textContent = `${label} • Token ${TOKEN_CODE}`;
+      runTokenTag.textContent = `Token: ${TOKEN_CODE}`;
+      closingTokenCode.textContent = TOKEN_CODE;
+
+      if (mode === "serentak") {
+        topModePill.textContent = "Mode Serentak";
+        topModePill.classList.remove("is-mandiri");
+        document.getElementById("briefModeNote").textContent =
+          "Menunggu aba-aba tombol Mulai dari tim HR-Recruitment";
+      } else {
+        topModePill.textContent = "Mode Mandiri";
+        topModePill.classList.add("is-mandiri");
+        document.getElementById("briefModeNote").textContent =
+          "Token sedang dalam Mode Mandiri (klik Mulai untuk beralih ke Serentak)";
+      }
+
+      updateParticipantCountersUI();
+      evaluateStageTick();
+    }
+
+    // =========================================================
+    // 5. EVENT LISTENERS (MULAI, FULLSCREEN, AUDIO, RESET)
+    // =========================================================
+    btnStartStage.addEventListener("click", async () => {
+      if (!TOKEN_CODE || !currentTokenData) return;
+      ensureAudio();
+      btnStartStage.disabled = true;
+      btnStartStage.textContent = "Memulai Sesi Serentak...";
+
+      try {
+        lastCinemaTick = null;
+        warningChimePlayed = false;
+        finishMarkedForRun = false;
+        await AppDB.startTokenStage(TOKEN_CODE);
+
+        // Mode offline fallback: baca ulang token langsung
+        if (!AppDB.isOnline()) {
+          const fresh = await AppDB.getToken(TOKEN_CODE);
+          applyTokenData(fresh);
+        }
+      } catch (err) {
+        alert("Gagal memulai sesi: " + err.message);
+      } finally {
+        btnStartStage.disabled = false;
+        btnStartStage.innerHTML = "&#9654;&nbsp; Mulai Tes Sekarang";
+      }
+    });
+
+    btnToggleAudio.addEventListener("click", () => {
+      audioEnabled = !audioEnabled;
+      btnToggleAudio.textContent = audioEnabled ? "Suara: ON" : "Suara: OFF";
+      if (audioEnabled) {
+        ensureAudio();
+        playTone(720, 90, 0.1, "sine");
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    btnFullscreen.addEventListener("click", toggleFullscreen);
+
+    document.addEventListener("fullscreenchange", () => {
+      btnFullscreen.textContent = document.fullscreenElement ? "Keluar Full Screen" : "Full Screen";
+    });
+
+    // Pintasan keyboard huruf F untuk toggle Full Screen
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "f" || e.key === "F") {
+        if (!modalReset.classList.contains("open")) {
+          toggleFullscreen();
+        }
+      }
+    });
+
+    // Reset Sesi ke Standby
+    function openResetModal() {
+      modalReset.classList.add("open");
+    }
+
+    function closeResetModal() {
+      modalReset.classList.remove("open");
+    }
+
+    btnOpenReset.addEventListener("click", openResetModal);
+    document.getElementById("btnClosingReset").addEventListener("click", openResetModal);
+    document.getElementById("btnCancelReset").addEventListener("click", closeResetModal);
+    modalReset.addEventListener("click", (e) => {
+      if (e.target === modalReset) closeResetModal();
+    });
+
+    document.getElementById("btnConfirmReset").addEventListener("click", async () => {
+      try {
+        await AppDB.resetTokenStage(TOKEN_CODE);
+        closeResetModal();
+        if (!AppDB.isOnline()) {
+          const fresh = await AppDB.getToken(TOKEN_CODE);
+          applyTokenData(fresh);
+        }
+      } catch (err) {
+        alert("Gagal mereset sesi: " + err.message);
+      }
+    });
+
+    function goBackToAdmin() {
+      releaseWakeLock();
+      window.location.href = "admin.html";
+    }
+
+    btnBackAdmin.addEventListener("click", goBackToAdmin);
+    document.getElementById("btnClosingBack").addEventListener("click", goBackToAdmin);
+
+    // =========================================================
+    // 6. STARTUP LISTENER REAL-TIME
+    // =========================================================
+    if (!TOKEN_CODE) {
+      document.getElementById("errTitle").textContent = "Parameter Token Kosong";
+      document.getElementById("errDesc").textContent = "Buka halaman ini melalui tombol Layar Proyektor pada kartu token di Dashboard Admin.";
+      switchPhase(viewError);
+    } else {
+      AppDB.listenToken(TOKEN_CODE, (data) => {
+        applyTokenData(data);
+      });
+
+      AppDB.listenResultsByToken(TOKEN_CODE, (list) => {
+        tokenResults = list || [];
+        updateParticipantCountersUI();
+      });
+
+      tickTimer = setInterval(evaluateStageTick, 100);
+    }
+  </script>
+</body>
+</html>
