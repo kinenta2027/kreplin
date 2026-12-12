@@ -3221,11 +3221,11 @@
           const nextMode = cur === "mandiri" ? "serentak" : "mandiri";
 
           try {
-            if (window.AppDB && typeof AppDB.setTokenMode === "function") {
+            if (window.AppDB && typeof AppDB.updateTokenMode === "function") {
+              await AppDB.updateTokenMode(code, nextMode);
+            } else if (window.AppDB && typeof AppDB.setTokenMode === "function") {
               await AppDB.setTokenMode(code, nextMode);
             } else if (isFirebaseOnline && window.firebase && firebase.apps && firebase.apps.length) {
-              const now = Date.now();
-              const updates = { mode: nextMode };
               if (nextMode === "serentak") {
                 updates["stage/status"] = "idle";
                 updates["stage/resetNonce"] = now;
@@ -3286,19 +3286,16 @@
       };
 
       try {
-        if (window.AppDB && typeof AppDB.createToken === "function") {
-          await AppDB.createToken(code, hours, tokenPayload.label, tokenPayload.mode);
-        } else if (window.AppDB && typeof AppDB.saveToken === "function") {
-          await AppDB.saveToken(tokenPayload);
+        if (window.AppDB && typeof AppDB.saveToken === "function") {
+          await AppDB.saveToken(code, tokenPayload);
         } else if (isFirebaseOnline && window.firebase && firebase.apps && firebase.apps.length) {
           await firebase.database().ref(`tokens/${code}`).set(tokenPayload);
         }
         document.getElementById("inputTokenLabel").value = "";
         showToast(`Token ${code} (Mode Serentak) berhasil dibuat!`);
-      } catch {
-        showToast("Gagal membuat token baru.");
+      } catch (err) {
+        showToast("Gagal membuat token baru: " + (err?.message || err));
       }
-    });
 
     // Bersihkan Token Expired
     document.getElementById("btnCleanExpired").addEventListener("click", async () => {
@@ -3306,10 +3303,11 @@
         .filter(([, tok]) => formatRemaining(tok.expiresAt).expired)
         .map(([code]) => code);
 
-      if (!expiredCodes.length) {
-        showToast("Tidak ada token expired saat ini.");
-        return;
-      }
+      if (window.AppDB && typeof AppDB.clearExpiredTokens === "function") {
+          await AppDB.clearExpiredTokens();
+        } else if (window.AppDB && typeof AppDB.cleanExpiredTokens === "function") {
+          await AppDB.cleanExpiredTokens();
+        } else {
       if (!confirm(`Hapus ${expiredCodes.length} token yang sudah expired?`)) return;
 
       try {
