@@ -2079,10 +2079,7 @@
     // 1. PROTEKSI SESI ADMIN & INISIALISASI PARAMETER
     // =========================================================
     (function guardAdminSession() {
-      const hasAdmin =
-        sessionStorage.getItem("krp_admin") ||
-        sessionStorage.getItem("kraepelin_admin") ||
-        sessionStorage.getItem("admin_session");
+      const hasAdmin = sessionStorage.getItem("krp_admin_auth") === "true";
       if (!hasAdmin) {
         window.location.replace("index.html");
       }
@@ -2371,9 +2368,7 @@
     });
 
     document.getElementById("btnLogout").addEventListener("click", () => {
-      sessionStorage.removeItem("krp_admin");
-      sessionStorage.removeItem("kraepelin_admin");
-      sessionStorage.removeItem("admin_session");
+      sessionStorage.removeItem("krp_admin_auth");
       window.location.href = "index.html";
     });
 
