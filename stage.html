@@ -6,957 +6,278 @@
   <title>Tes Kraepelin Online | Kinenta</title>
   <link rel="icon" href="LOGO KI BULAT.ico" type="image/x-icon" />
   <style>
-    :root {
-      --bg-black: #030711;
-      --bg-navy: #0a152b;
-      --card-bg: rgba(13, 26, 51, 0.86);
-      --card-dark: rgba(5, 11, 24, 0.74);
-      --sky: #0ea5e9;
-      --sky-light: #38bdf8;
-      --border-subtle: rgba(148, 163, 184, 0.18);
-      --border-sky: rgba(56, 189, 248, 0.34);
-      --text-white: #f8fafc;
-      --text-soft: #cbd5e1;
-      --text-muted: #94a3b8;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --red: #ef4444;
-      --red-light: #f87171;
-    }
+    :root{--bg-black:#030711;--bg-navy:#0a152b;--card-bg:rgba(13,26,51,.88);--card-dark:rgba(5,11,24,.76);--sky:#0ea5e9;--sky-light:#38bdf8;--border-subtle:rgba(148,163,184,.18);--border-sky:rgba(56,189,248,.34);--text-white:#f8fafc;--text-soft:#cbd5e1;--text-muted:#94a3b8;--green:#34d399;--amber:#fbbf24;--red:#ef4444;--red-light:#f87171}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;height:100%}
+    body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(circle at 18% 10%,rgba(14,165,233,.16) 0%,transparent 46%),radial-gradient(circle at 84% 88%,rgba(30,58,138,.26) 0%,transparent 52%),linear-gradient(180deg,var(--bg-navy) 0%,var(--bg-black) 100%);color:var(--text-white);height:100dvh;display:flex;flex-direction:column;overflow:hidden;transition:background .6s ease}
+    body.warning-mode{background:radial-gradient(circle at 50% 42%,rgba(239,68,68,.22) 0%,transparent 58%),radial-gradient(circle at 85% 90%,rgba(153,27,27,.28) 0%,transparent 52%),linear-gradient(180deg,#190910 0%,#080306 100%)}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    /* TOPBAR CLEAN + COLLAPSIBLE '<' */
+    .stage-topbar{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 24px;background:rgba(3,7,17,.76);backdrop-filter:blur(14px);border-bottom:1px solid rgba(148,163,184,.13);z-index:20}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .logo-ring{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px rgba(56,189,248,.35),0 0 18px rgba(56,189,248,.22);display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .logo-img{width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
+    .logo-fallback{display:none;font-size:18px;font-weight:900;color:#0a1428}
+    .brand-text h1{font-size:clamp(15px,1.3vw,18px);font-weight:800;letter-spacing:.25px;color:var(--text-white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-text p{font-size:clamp(11px,.92vw,12.5px);color:var(--sky-light);font-weight:600}
+    .top-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+    .top-icon-btn{width:35px;height:35px;border-radius:9px;border:1px solid var(--border-subtle);background:rgba(255,255,255,.05);color:var(--text-soft);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .08s;flex-shrink:0}
+    .top-icon-btn:hover{background:rgba(255,255,255,.12);color:var(--text-white);border-color:rgba(148,163,184,.42)}
+    .top-icon-btn:active{transform:scale(.95)}
+    .top-icon-btn svg{width:17px;height:17px;display:block}
+    .chevron-icon{transition:transform .24s ease}
+    .top-controls.expanded .chevron-icon{transform:rotate(180deg)}
+    .mode-pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;padding:0 13px;height:35px;border-radius:9px;background:rgba(14,165,233,.12);color:var(--sky-light);border:1px solid rgba(56,189,248,.32);white-space:nowrap}
+    .mode-pill.is-mandiri{background:rgba(245,158,11,.14);color:var(--amber);border-color:rgba(251,191,36,.34)}
+    .pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.75);animation:livePulse 1.8s infinite;flex-shrink:0}
+    .mode-pill.is-mandiri .pulse-dot{background:var(--amber);animation:none;box-shadow:none}
+    @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+    .top-drawer{display:flex;align-items:center;gap:8px;overflow:hidden;max-width:0;opacity:0;margin-left:-8px;pointer-events:none;transition:max-width .28s cubic-bezier(.22,1,.36,1),opacity .2s ease,margin-left .28s ease}
+    .top-controls.expanded .top-drawer{max-width:420px;opacity:1;margin-left:0;pointer-events:auto}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 14px;height:35px;font-size:12.5px;font-weight:700;border-radius:9px;border:1px solid var(--border-subtle);background:rgba(255,255,255,.05);color:var(--text-soft);cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .08s;white-space:nowrap}
+    .btn:hover:not(:disabled){background:rgba(255,255,255,.12);color:var(--text-white);border-color:rgba(148,163,184,.4)}
+    .btn:active:not(:disabled){transform:scale(.97)}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn-sky{height:auto;background:linear-gradient(135deg,#0284c7 0%,#0ea5e9 55%,#38bdf8 100%);color:#030916;border:none;box-shadow:0 12px 30px -8px rgba(14,165,233,.65)}
+    .btn-sky:hover:not(:disabled){color:#030916;box-shadow:0 16px 36px -6px rgba(56,189,248,.78)}
+    .btn-danger-outline{background:rgba(239,68,68,.12);color:var(--red-light);border-color:rgba(248,113,113,.35)}
+    .btn-danger-outline:hover:not(:disabled){background:rgba(239,68,68,.24);color:#fecaca}
 
-    html, body {
-      width: 100%;
-      height: 100%;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 10%, rgba(14, 165, 233, 0.16) 0%, transparent 46%),
-        radial-gradient(circle at 82% 88%, rgba(30, 58, 138, 0.26) 0%, transparent 52%),
-        linear-gradient(180deg, var(--bg-navy) 0%, var(--bg-black) 100%);
-      color: var(--text-white);
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: background 0.6s ease;
-    }
-
-    /* Ambient Merah Elegan saat Sisa <= 5 Menit */
-    body.warning-mode {
-      background:
-        radial-gradient(circle at 50% 42%, rgba(239, 68, 68, 0.22) 0%, transparent 58%),
-        radial-gradient(circle at 85% 90%, rgba(153, 27, 27, 0.28) 0%, transparent 52%),
-        linear-gradient(180deg, #190910 0%, #080306 100%);
-    }
+    /* STAGE MAIN */
+    .stage-main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:clamp(12px,2vh,24px) clamp(16px,2.4vw,36px);position:relative}
+    .stage-main::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.03) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at center,rgba(0,0,0,.85) 0%,transparent 78%);pointer-events:none}
+    .phase-view{display:none;width:100%;max-width:1360px;height:100%;position:relative;z-index:2;animation:fadeUp .35s ease-out}
+    .phase-view.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
     /* =====================================================
-       TOPBAR PROYEKTOR (CLEAN + COLLAPSIBLE '<')
+       FASE 1: STANDBY SPLIT-SCREEN (KIRI: QR STATIS, KANAN: VIDEO PLAYER)
        ===================================================== */
-    .stage-topbar {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 26px;
-      background: rgba(3, 7, 17, 0.74);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.13);
-      z-index: 20;
-    }
+    .standby-layout{width:100%;height:100%;max-height:660px;display:grid;grid-template-columns:clamp(310px,28vw,390px) 1fr;gap:clamp(14px,1.8vw,24px);align-items:stretch}
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    /* KIRI: QR OTOMATIS + TOKEN + STANDBY + MULAI */
+    .qr-panel{background:linear-gradient(160deg,rgba(16,33,66,.95) 0%,rgba(7,14,30,.97) 100%);border:1px solid var(--border-sky);border-radius:20px;padding:clamp(16px,2.2vh,24px) clamp(16px,1.8vw,22px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;box-shadow:0 24px 55px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.07);gap:10px}
+    .qr-top-meta{display:flex;flex-direction:column;align-items:center;gap:4px}
+    .showcase-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--sky-light);background:rgba(14,165,233,.14);border:1px solid rgba(56,189,248,.32);padding:4px 12px;border-radius:999px}
+    .batch-name-sub{font-size:clamp(12px,1vw,14.5px);font-weight:700;color:var(--text-soft)}
+    .qr-card-wrap{display:flex;flex-direction:column;align-items:center;gap:7px}
+    .qr-white-frame{background:#ffffff;padding:12px;border-radius:16px;box-shadow:0 0 0 3px rgba(56,189,248,.32),0 14px 32px rgba(0,0,0,.55);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;display:flex;align-items:center;justify-content:center}
+    .qr-white-frame:hover{transform:scale(1.025);box-shadow:0 0 0 4px rgba(56,189,248,.6),0 16px 36px rgba(14,165,233,.28)}
+    .qr-white-frame canvas,.qr-white-frame img{display:block;width:clamp(146px,21vh,184px)!important;height:clamp(146px,21vh,184px)!important}
+    .btn-zoom-qr{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--sky-light);background:rgba(14,165,233,.12);border:1px solid rgba(56,189,248,.32);border-radius:999px;padding:4px 11px;cursor:pointer;transition:background .15s}
+    .btn-zoom-qr:hover{background:rgba(14,165,233,.24)}
+    .btn-zoom-qr svg{width:12px;height:12px}
+    .token-strip{display:flex;flex-direction:column;align-items:center;gap:2px}
+    .token-strip-lbl{font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--text-muted)}
+    .token-mega-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(36px,4.2vw,52px);font-weight:900;letter-spacing:8px;padding-left:8px;line-height:1;color:var(--text-white);text-shadow:0 0 28px rgba(56,189,248,.42)}
+    .waiting-counter-box{width:100%;background:var(--card-dark);border:1px solid rgba(52,211,153,.28);border-radius:12px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .wc-left{display:flex;align-items:center;gap:9px;text-align:left;min-width:0}
+    .wc-label{font-size:12px;font-weight:700;color:var(--text-soft)}
+    .wc-sub{font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .wc-num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(24px,2.4vw,32px);font-weight:900;color:var(--green);line-height:1;flex-shrink:0}
+    .btn-start-mega{width:100%;padding:clamp(12px,1.7vh,16px) 18px;font-size:clamp(14.5px,1.25vw,18px);font-weight:900;letter-spacing:.7px;text-transform:uppercase;border-radius:12px}
 
-    .logo-ring {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 2px;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 0 20px rgba(56, 189, 248, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
+    /* KANAN: VIDEO PLAYER TATA CARA INTERAKTIF */
+    .video-shell{background:linear-gradient(160deg,rgba(12,24,48,.94) 0%,rgba(6,12,26,.97) 100%);border:1px solid var(--border-subtle);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 55px -18px rgba(0,0,0,.78)}
+    .vp-header{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 18px;background:rgba(4,9,20,.78);border-bottom:1px solid rgba(148,163,184,.14);flex-wrap:wrap}
+    .vp-title-wrap{display:flex;align-items:center;gap:9px}
+    .vp-live-pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#030916;background:var(--sky-light);padding:3px 9px;border-radius:999px}
+    .vp-scene-label{font-size:13px;font-weight:800;color:var(--text-white)}
+    .vp-tabs{display:flex;align-items:center;gap:6px}
+    .vp-tab{padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.04);color:var(--text-muted);border:1px solid var(--border-subtle);cursor:pointer;transition:all .15s}
+    .vp-tab:hover{color:var(--text-white);border-color:rgba(148,163,184,.4)}
+    .vp-tab.active{background:rgba(14,165,233,.18);color:var(--sky-light);border-color:var(--sky-light)}
 
-    .logo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 50%;
-      display: block;
-    }
+    /* Viewport Video Utama */
+    .vp-viewport{flex:1;min-height:0;position:relative;padding:clamp(14px,2vh,22px) clamp(16px,2.2vw,28px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 28% 50%,rgba(14,165,233,.11) 0%,transparent 52%)}
+    .vp-scene{display:none;width:100%;height:100%;align-items:center;justify-content:center}
+    .vp-scene.active{display:flex}
 
-    .logo-fallback {
-      display: none;
-      font-size: 19px;
-      font-weight: 900;
-      color: #0a1428;
-    }
+    /* Layout Scene 1 & 2: Mockup HP (Kiri) + Narasi Besar Proyektor (Kanan) */
+    .scene-split{width:100%;height:100%;display:grid;grid-template-columns:236px 1fr;gap:clamp(18px,2.4vw,32px);align-items:center}
 
-    .brand-text h1 {
-      font-size: clamp(15px, 1.35vw, 19px);
-      font-weight: 800;
-      letter-spacing: 0.25px;
-      color: var(--text-white);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    /* MOCKUP HP KINENTA REALISTIS */
+    .phone-frame{width:226px;height:410px;margin:0 auto;background:#050b18;border:3px solid #334155;border-radius:28px;padding:10px 9px 11px;box-shadow:0 22px 45px rgba(0,0,0,.7),0 0 0 1px rgba(56,189,248,.22),inset 0 0 0 2px #020617;display:flex;flex-direction:column;position:relative;overflow:hidden}
+    .phone-notch{width:70px;height:11px;background:#020617;border-radius:999px;margin:0 auto 7px;flex-shrink:0}
+    .phone-screen{flex:1;min-height:0;background:linear-gradient(180deg,#0c1830 0%,#050a16 100%);border-radius:18px;position:relative;overflow:hidden;border:1px solid rgba(148,163,184,.16);display:flex;flex-direction:column}
 
-    .brand-text p {
-      font-size: clamp(11px, 0.95vw, 13px);
-      color: var(--sky-light);
-      font-weight: 600;
-    }
+    /* Jari Virtual Animasi di Layar HP */
+    .v-finger{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(56,189,248,.34);border:2.5px solid #38bdf8;box-shadow:0 0 18px rgba(56,189,248,.8);transform:translate(-50%,-50%) scale(1);opacity:0;pointer-events:none;z-index:25;transition:left .28s ease,top .28s ease,opacity .16s ease,transform .14s ease}
+    .v-finger.show{opacity:1}
+    .v-finger.tap{transform:translate(-50%,-50%) scale(.76);background:rgba(56,189,248,.75);box-shadow:0 0 28px rgba(56,189,248,1)}
 
-    /* Cluster Kontrol Kanan Collapsible */
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    /* Sub-layar Mockup Scene 1 (Login Flow) */
+    .m-sub{position:absolute;inset:0;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s ease}
+    .m-sub.show{opacity:1}
+    .m1-qr-box{width:116px;height:116px;margin:0 auto 12px;border:2px solid rgba(56,189,248,.7);border-radius:14px;background:rgba(14,165,233,.08);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .m1-qr-grid{width:76px;height:76px;background:#fff;border-radius:6px;padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+    .m1-qr-grid span{background:#0f172a;border-radius:1px}
+    .m1-qr-grid span.w{background:transparent}
+    .m1-laser{position:absolute;left:6px;right:6px;height:2.5px;background:#38bdf8;box-shadow:0 0 12px #38bdf8;top:12%;animation:scanMove 1.5s infinite ease-in-out}
+    @keyframes scanMove{0%,100%{top:12%}50%{top:85%}}
+    .m1-qr-ok{font-size:11px;font-weight:800;color:var(--green);text-align:center;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.35);padding:4px 10px;border-radius:999px;margin:0 auto}
 
-    .top-icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-soft);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.08s;
-      flex-shrink: 0;
-    }
+    .m-hdr-mini{text-align:center;margin-bottom:8px}
+    .m-hdr-mini .t{font-size:12px;font-weight:800;color:#fff}
+    .m-hdr-mini .s{font-size:9px;color:var(--sky-light);font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+    .m-lbl{font-size:9px;color:#94a3b8;font-weight:700;margin-bottom:3px;display:flex;justify-content:space-between}
+    .m-inp{background:rgba(3,7,17,.85);border:1px solid rgba(148,163,184,.28);border-radius:7px;padding:6px 8px;font-size:11px;color:#fff;margin-bottom:7px;min-height:26px;display:flex;align-items:center}
+    .m-inp.focused{border-color:var(--sky-light);box-shadow:0 0 0 2px rgba(56,189,248,.18)}
+    .m-inp.tok{font-family:ui-monospace,monospace;font-weight:900;letter-spacing:4px;justify-content:center;color:var(--sky-light);font-size:13px}
+    .m-cursor{display:inline-block;width:1.5px;height:12px;background:var(--sky-light);margin-left:2px;animation:blinkCur .7s infinite}
+    @keyframes blinkCur{0%,49%{opacity:1}50%,100%{opacity:0}}
+    .m-btn{width:100%;padding:7px;border-radius:7px;font-size:10.5px;font-weight:800;text-align:center;background:rgba(30,41,59,.9);color:#94a3b8;border:1px solid rgba(148,163,184,.2);transition:all .2s}
+    .m-btn.ready{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#030916;border-color:transparent;box-shadow:0 4px 12px rgba(14,165,233,.45)}
+    .m-conn-row{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(148,163,184,.15);font-size:8.5px;color:#94a3b8}
+    .m-tes-btn{padding:4px 8px;border-radius:6px;font-size:9px;font-weight:800;background:rgba(14,165,233,.18);color:var(--sky-light);border:1px solid rgba(56,189,248,.45)}
+    .m-tes-btn.ok{background:rgba(16,185,129,.16);color:var(--green);border-color:rgba(52,211,153,.4)}
+    .m-spd-panel{margin-top:6px;background:rgba(3,7,17,.85);border:1px solid rgba(56,189,248,.28);border-radius:8px;padding:7px;display:none}
+    .m-spd-panel.show{display:block}
+    .m-spd-bar{height:5px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden;margin-top:4px}
+    .m-spd-fill{height:100%;width:0%;background:linear-gradient(90deg,#0284c7,#38bdf8);border-radius:999px}
+    .m-spd-ok{font-size:9.5px;font-weight:800;color:var(--green);display:none;margin-top:2px}
+    .m-spd-ok.show{display:block}
 
-    .top-icon-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text-white);
-      border-color: rgba(148, 163, 184, 0.42);
-    }
+    .m-brief-box{background:rgba(3,7,17,.75);border:1px solid rgba(148,163,184,.2);border-radius:10px;padding:10px;margin-bottom:10px;font-size:9.5px;color:#cbd5e1;line-height:1.45}
+    .m-wait-pill{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;color:var(--sky-light);background:rgba(14,165,233,.14);border:1px solid rgba(56,189,248,.35);padding:4px 10px;border-radius:999px;margin:0 auto 10px}
 
-    .top-icon-btn:active {
-      transform: scale(0.95);
-    }
+    /* Sub-layar Mockup Scene 2 (Demo Live Kraepelin!) */
+    .m2-wrap{display:flex;flex-direction:column;height:100%;padding:8px;gap:7px}
+    .m2-bar{height:7px;background:#040a16;border-radius:999px;overflow:hidden;border:1px solid rgba(56,189,248,.28);padding:1px;flex-shrink:0}
+    .m2-bar-fill{height:100%;width:78%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#38bdf8)}
+    .m2-paper{position:relative;height:174px;background:#e6ecf2;border-radius:10px;overflow:hidden;flex-shrink:0;border:1px solid rgba(148,163,184,.35)}
+    .m2-guide{position:absolute;top:29px;left:5px;right:5px;height:58px;border-top:1px dashed rgba(15,23,42,.28);border-bottom:1px dashed rgba(15,23,42,.28);pointer-events:none;z-index:3}
+    .m2-sheet{display:grid;grid-template-columns:repeat(3,1fr);position:absolute;top:0;left:0;right:0;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+    .m2-col{display:flex;flex-direction:column;border-right:1px solid rgba(15,23,42,.07)}
+    .m2-col:last-child{border-right:none}
+    .m2-col.dim{opacity:.42}
+    .m2-col.act{background:#f1f5f9}
+    .m2-row{position:relative;height:29px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:17px;font-weight:500;color:#475569;transition:transform .15s,color .15s}
+    .m2-row.bold{font-weight:900;color:#020617;transform:scale(1.25)}
+    .m2-ans{position:absolute;top:100%;right:7px;transform:translateY(-50%);font-size:11px;font-weight:900;color:#0284c7;opacity:0;transition:opacity .18s}
+    .m2-ans.show{opacity:1}
+    .m2-bubble{position:absolute;right:6px;top:6px;z-index:12;background:#0a152b;border:1.5px solid var(--sky-light);border-radius:9px;padding:4px 8px;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.45);opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s}
+    .m2-bubble.show{opacity:1;transform:scale(1)}
+    .m2-bubble .strike{color:#64748b;text-decoration:line-through}
+    .m2-bubble .hl{color:var(--sky-light);font-size:12.5px}
+    .m2-pad{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+    .m2-key{background:#122240;border:1px solid rgba(148,163,184,.25);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:14px;font-weight:800;color:#f8fafc;transition:background .1s,color .1s,transform .1s}
+    .m2-key.zero{grid-column:1 / -1}
+    .m2-key.hit{background:#38bdf8;color:#030916;border-color:#38bdf8;transform:scale(.94);box-shadow:0 0 14px rgba(56,189,248,.8)}
 
-    .top-icon-btn svg {
-      width: 17px;
-      height: 17px;
-      display: block;
-    }
+    /* NARASI BESAR PROYEKTOR (KANAN MOCKUP) */
+    .narration-col{display:flex;flex-direction:column;gap:14px;justify-content:center;min-width:0}
+    .nar-kicker{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--sky-light)}
+    .nar-heading{font-size:clamp(20px,2.1vw,30px);font-weight:900;color:var(--text-white);line-height:1.2}
+    .nar-steps{display:flex;flex-direction:column;gap:9px}
+    .nar-step{display:flex;align-items:flex-start;gap:11px;padding:10px 13px;border-radius:12px;background:rgba(4,9,20,.52);border:1px solid rgba(148,163,184,.12);font-size:clamp(12.5px,1.05vw,15px);color:var(--text-muted);line-height:1.45;transition:all .22s ease}
+    .nar-step.active{background:rgba(14,165,233,.14);border-color:rgba(56,189,248,.48);color:var(--text-white);box-shadow:0 8px 22px -12px rgba(14,165,233,.55)}
+    .nar-num{width:24px;height:24px;border-radius:50%;flex-shrink:0;background:rgba(148,163,184,.14);color:var(--text-muted);font-size:11.5px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+    .nar-step.active .nar-num{background:var(--sky-light);color:#030916}
+    .nar-step strong{color:var(--text-white)}
+    .nar-alert{display:flex;align-items:center;gap:10px;background:rgba(245,158,11,.13);border:1px solid rgba(251,191,36,.38);color:#fde68a;border-radius:12px;padding:10px 14px;font-size:clamp(12px,1vw,14px);font-weight:700;line-height:1.4}
 
-    .chevron-icon {
-      transition: transform 0.24s ease;
-    }
+    /* Scene 2 Demo Highlight Box */
+    .demo-eq-hero{background:rgba(4,9,20,.72);border:1px solid rgba(56,189,248,.32);border-radius:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .demo-eq-txt{font-family:ui-monospace,monospace;font-size:clamp(20px,2vw,28px);font-weight:900;color:#fff}
+    .demo-eq-txt .st{color:#64748b;text-decoration:line-through;margin-right:2px}
+    .demo-eq-txt .un{color:var(--sky-light)}
+    .demo-eq-badge{font-size:clamp(12px,1.05vw,14.5px);font-weight:900;color:#030916;background:var(--sky-light);padding:6px 14px;border-radius:999px;white-space:nowrap}
 
-    .top-controls.expanded .chevron-icon {
-      transform: rotate(180deg);
-    }
+    /* Scene 3 Motion Cards */
+    .scene3-wrap{width:100%;max-width:780px;display:flex;flex-direction:column;gap:16px}
+    .s3-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+    .s3-card{background:var(--card-dark);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:15px 16px;display:flex;align-items:flex-start;gap:12px;opacity:.22;transform:translateY(10px);transition:opacity .38s ease,transform .38s ease,border-color .3s ease}
+    .s3-card.vis{opacity:1;transform:translateY(0)}
+    .s3-card.lit{border-color:var(--sky-light);box-shadow:0 0 24px -10px rgba(56,189,248,.55)}
+    .s3-ico{width:38px;height:38px;border-radius:10px;flex-shrink:0;background:rgba(14,165,233,.14);border:1px solid rgba(56,189,248,.32);color:var(--sky-light);display:flex;align-items:center;justify-content:center}
+    .s3-ico svg{width:19px;height:19px}
+    .s3-card h3{font-size:clamp(14px,1.15vw,16.5px);font-weight:800;color:var(--text-white);margin-bottom:4px}
+    .s3-card p{font-size:clamp(11.5px,.95vw,13.5px);color:var(--text-muted);line-height:1.45}
 
-    .mode-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 0 13px;
-      height: 36px;
-      border-radius: 9px;
-      background: rgba(14, 165, 233, 0.12);
-      color: var(--sky-light);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      white-space: nowrap;
-      letter-spacing: 0.2px;
-    }
-
-    .mode-pill.is-mandiri {
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--amber);
-      border-color: rgba(251, 191, 36, 0.34);
-    }
-
-    /* Titik Hijau Berkedip di Samping Mode Serentak */
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75);
-      animation: livePulse 1.8s infinite;
-      flex-shrink: 0;
-    }
-
-    .mode-pill.is-mandiri .pulse-dot {
-      background: var(--amber);
-      animation: none;
-      box-shadow: none;
-    }
-
-    @keyframes livePulse {
-      0%   { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
-      70%  { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
-    }
-
-    /* Drawer Tambahan (Tergulung Default -> Terbuka saat '<' Diklik) */
-    .top-drawer {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow: hidden;
-      max-width: 0;
-      opacity: 0;
-      margin-left: -8px;
-      pointer-events: none;
-      transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, margin-left 0.28s ease;
-    }
-
-    .top-controls.expanded .top-drawer {
-      max-width: 420px;
-      opacity: 1;
-      margin-left: 0;
-      pointer-events: auto;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 8px 14px;
-      height: 36px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-soft);
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.08s;
-      white-space: nowrap;
-    }
-
-    .btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--text-white);
-      border-color: rgba(148, 163, 184, 0.4);
-    }
-
-    .btn:active:not(:disabled) { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-sky {
-      height: auto;
-      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
-      color: #030916;
-      border: none;
-      box-shadow: 0 12px 30px -8px rgba(14, 165, 233, 0.65);
-    }
-
-    .btn-sky:hover:not(:disabled) {
-      color: #030916;
-      box-shadow: 0 16px 36px -6px rgba(56, 189, 248, 0.78);
-    }
-
-    .btn-danger-outline {
-      background: rgba(239, 68, 68, 0.12);
-      color: var(--red-light);
-      border-color: rgba(248, 113, 113, 0.35);
-    }
-
-    .btn-danger-outline:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.24);
-      color: #fecaca;
-    }
+    /* KONTROL BAWAH VIDEO PLAYER (PLAY/PAUSE, SCRUBBER, TIMESTAMP) */
+    .vp-controls{flex-shrink:0;display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(4,9,20,.84);border-top:1px solid rgba(148,163,184,.14)}
+    .vp-ctrl-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--border-subtle);background:rgba(255,255,255,.05);color:var(--text-white);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .15s,border-color .15s}
+    .vp-ctrl-btn:hover{background:rgba(14,165,233,.2);border-color:var(--sky-light)}
+    .vp-ctrl-btn svg{width:14px;height:14px;display:block}
+    .vp-timeline{flex:1;height:18px;display:flex;align-items:center;cursor:pointer;position:relative}
+    .vp-track{width:100%;height:6px;background:rgba(148,163,184,.2);border-radius:999px;position:relative;overflow:hidden}
+    .vp-fill{height:100%;width:0%;background:linear-gradient(90deg,#0284c7,#38bdf8);border-radius:999px}
+    .vp-marker{position:absolute;top:0;bottom:0;width:2px;background:rgba(3,7,17,.85);z-index:2}
+    .vp-time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:700;color:var(--text-muted);min-width:84px;text-align:right;flex-shrink:0}
 
     /* =====================================================
-       AREA STAGE UTAMA (4 FASE PENUH 16:9)
+       FASE 2, 3, 4: COUNTDOWN, HUD STOPWATCH, CLOSING
        ===================================================== */
-    .stage-main {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: clamp(16px, 2.6vh, 32px) clamp(18px, 3vw, 48px);
-      position: relative;
-    }
-
-    /* Grid Latar Halus High-Tech */
-    .stage-main::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 0%, transparent 78%);
-      pointer-events: none;
-    }
-
-    .phase-view {
-      display: none;
-      width: 100%;
-      max-width: 1220px;
-      position: relative;
-      z-index: 2;
-      animation: fadeUp 0.35s ease-out;
-    }
-
-    .phase-view.active {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* =====================================================
-       FASE 1: STANDBY / BRIEFING PERSIAPAN
-       ===================================================== */
-    .standby-layout {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1.05fr 1.25fr;
-      gap: clamp(18px, 2.6vw, 36px);
-      align-items: stretch;
-    }
-
-    .token-showcase {
-      background: linear-gradient(160deg, rgba(16, 33, 66, 0.94) 0%, rgba(7, 14, 30, 0.96) 100%);
-      border: 1px solid var(--border-sky);
-      border-radius: 22px;
-      padding: clamp(22px, 3vh, 36px) clamp(20px, 2.5vw, 34px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      box-shadow: 0 26px 60px -18px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      gap: 18px;
-    }
-
-    .showcase-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--sky-light);
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      padding: 5px 14px;
-      border-radius: 999px;
-    }
-
-    .token-mega-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .token-mega-label {
-      font-size: clamp(12px, 1.1vw, 15px);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--text-muted);
-    }
-
-    .token-mega-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(58px, 7.5vw, 108px);
-      font-weight: 900;
-      letter-spacing: clamp(8px, 1.2vw, 16px);
-      padding-left: clamp(8px, 1.2vw, 16px);
-      line-height: 1;
-      color: var(--text-white);
-      text-shadow: 0 0 40px rgba(56, 189, 248, 0.42);
-    }
-
-    .batch-name-sub {
-      font-size: clamp(13px, 1.2vw, 17px);
-      font-weight: 600;
-      color: var(--sky-light);
-    }
-
-    .waiting-counter-box {
-      width: 100%;
-      background: var(--card-dark);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      border-radius: 14px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .wc-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: left;
-    }
-
-    .wc-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-soft);
-    }
-
-    .wc-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .wc-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(26px, 2.8vw, 38px);
-      font-weight: 900;
-      color: var(--green);
-      line-height: 1;
-    }
-
-    .btn-start-mega {
-      width: 100%;
-      padding: clamp(14px, 2vh, 19px) 24px;
-      font-size: clamp(16px, 1.5vw, 21px);
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      border-radius: 14px;
-    }
-
-    .briefing-panel {
-      background: linear-gradient(160deg, rgba(14, 28, 56, 0.9) 0%, rgba(7, 13, 28, 0.94) 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: clamp(22px, 3vh, 36px) clamp(22px, 2.8vw, 36px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .brief-head h2 {
-      font-size: clamp(22px, 2.2vw, 32px);
-      font-weight: 800;
-      color: var(--text-white);
-      margin-bottom: 6px;
-    }
-
-    .brief-head p {
-      font-size: clamp(13px, 1.15vw, 16px);
-      color: var(--text-soft);
-      line-height: 1.5;
-    }
-
-    .checklist-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(10px, 1.3vw, 16px);
-    }
-
-    .check-card {
-      background: var(--card-dark);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 14px;
-      padding: clamp(13px, 1.8vh, 18px) 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .check-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      color: var(--sky-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 2px;
-    }
-
-    .check-icon svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .check-card h3 {
-      font-size: clamp(13.5px, 1.15vw, 16px);
-      font-weight: 800;
-      color: var(--text-white);
-    }
-
-    .check-card p {
-      font-size: clamp(11.5px, 0.98vw, 13.5px);
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .brief-footer-note {
-      background: rgba(14, 165, 233, 0.09);
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: clamp(12px, 1vw, 14px);
-      color: var(--text-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brief-footer-note strong {
-      color: var(--sky-light);
-    }
-
-    /* =====================================================
-       FASE 2: COUNTDOWN BIOSKOP (5, 4, 3, 2, 1, 0)
-       ===================================================== */
-    .cinema-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 28px;
-    }
-
-    .cinema-kicker {
-      font-size: clamp(14px, 1.4vw, 20px);
-      font-weight: 800;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--sky-light);
-    }
-
-    .cinema-circle {
-      position: relative;
-      width: clamp(240px, 36vmin, 380px);
-      height: clamp(240px, 36vmin, 380px);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(5, 11, 24, 0.85) 72%);
-      border: 3px solid rgba(56, 189, 248, 0.45);
-      box-shadow:
-        0 0 0 14px rgba(14, 165, 233, 0.07),
-        0 0 80px rgba(14, 165, 233, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cinema-circle::before {
-      content: "";
-      position: absolute;
-      inset: 14px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(56, 189, 248, 0.35);
-    }
-
-    .cinema-circle::after {
-      content: "";
-      position: absolute;
-      inset: -12px;
-      border-radius: 50%;
-      border: 2px solid rgba(56, 189, 248, 0.5);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .cinema-circle.pulse-ring::after {
-      animation: cinemaRipple 0.9s ease-out;
-    }
-
-    @keyframes cinemaRipple {
-      0%   { transform: scale(0.95); opacity: 0.85; }
-      100% { transform: scale(1.22); opacity: 0; }
-    }
-
-    .cinema-number {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(124px, 23vmin, 230px);
-      font-weight: 900;
-      line-height: 1;
-      color: var(--text-white);
-      text-shadow: 0 0 42px rgba(56, 189, 248, 0.65);
-    }
-
-    .cinema-number.pop {
-      animation: cinemaPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cinema-number.is-zero {
-      color: var(--green);
-      text-shadow: 0 0 50px rgba(52, 211, 153, 0.72);
-    }
-
-    @keyframes cinemaPop {
-      0%   { transform: scale(1.45); opacity: 0.25; }
-      65%  { transform: scale(0.96); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .cinema-sub {
-      font-size: clamp(16px, 1.6vw, 24px);
-      font-weight: 600;
-      color: var(--text-soft);
-    }
-
-    /* =====================================================
-       FASE 3: HUD STOPWATCH HIGH-TECH & CLEAN (25:00 -> 00:00)
-       ===================================================== */
-    .running-stage {
-      width: 100%;
-      max-width: 980px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: clamp(22px, 3.6vh, 38px);
-    }
-
-    /* Bezel HUD Futuristik untuk Stopwatch */
-    .hud-timer-frame {
-      position: relative;
-      width: 100%;
-      max-width: 820px;
-      background: linear-gradient(165deg, rgba(13, 27, 54, 0.78) 0%, rgba(5, 11, 24, 0.88) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 28px;
-      padding: clamp(32px, 5.2vh, 56px) clamp(24px, 4vw, 56px) clamp(26px, 4vh, 42px);
-      box-shadow:
-        0 30px 70px -20px rgba(0, 0, 0, 0.82),
-        0 0 80px -24px rgba(14, 165, 233, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(20px, 3vh, 32px);
-      transition: border-color 0.45s ease, box-shadow 0.45s ease, background 0.45s ease;
-    }
-
-    /* Aksen Sudut High-Tech (4 Corner Brackets) */
-    .hud-corner {
-      position: absolute;
-      width: 22px;
-      height: 22px;
-      border-color: var(--sky-light);
-      border-style: solid;
-      border-width: 0;
-      opacity: 0.72;
-      transition: border-color 0.45s ease;
-      pointer-events: none;
-    }
-    .hc-tl { top: 14px; left: 14px; border-top-width: 2.5px; border-left-width: 2.5px; border-top-left-radius: 6px; }
-    .hc-tr { top: 14px; right: 14px; border-top-width: 2.5px; border-right-width: 2.5px; border-top-right-radius: 6px; }
-    .hc-bl { bottom: 14px; left: 14px; border-bottom-width: 2.5px; border-left-width: 2.5px; border-bottom-left-radius: 6px; }
-    .hc-br { bottom: 14px; right: 14px; border-bottom-width: 2.5px; border-right-width: 2.5px; border-bottom-right-radius: 6px; }
-
-    /* Kilatan Pulse Halus Saat Tone 30 Detik Berbunyi */
-    .hud-timer-frame.col-pulse {
-      border-color: rgba(56, 189, 248, 0.92);
-      box-shadow:
-        0 30px 70px -20px rgba(0, 0, 0, 0.82),
-        0 0 95px -8px rgba(56, 189, 248, 0.65),
-        inset 0 0 28px rgba(56, 189, 248, 0.16);
-    }
-
-    body.warning-mode .hud-timer-frame {
-      background: linear-gradient(165deg, rgba(46, 14, 24, 0.76) 0%, rgba(16, 5, 10, 0.9) 100%);
-      border-color: rgba(248, 113, 113, 0.46);
-      box-shadow:
-        0 30px 70px -20px rgba(0, 0, 0, 0.85),
-        0 0 90px -18px rgba(239, 68, 68, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    body.warning-mode .hud-timer-frame.col-pulse {
-      border-color: rgba(248, 113, 113, 0.95);
-      box-shadow:
-        0 30px 70px -20px rgba(0, 0, 0, 0.85),
-        0 0 105px -6px rgba(239, 68, 68, 0.78),
-        inset 0 0 30px rgba(239, 68, 68, 0.22);
-    }
-
-    body.warning-mode .hud-corner {
-      border-color: var(--red-light);
-    }
-
-    .stopwatch-display {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(104px, 19vw, 224px);
-      font-weight: 900;
-      line-height: 0.92;
-      letter-spacing: clamp(4px, 0.7vw, 10px);
-      font-variant-numeric: tabular-nums;
-      color: var(--text-white);
-      text-shadow: 0 0 58px rgba(56, 189, 248, 0.36);
-      transition: color 0.45s ease, text-shadow 0.45s ease;
-    }
-
-    body.warning-mode .stopwatch-display {
-      color: #f87171;
-      text-shadow: 0 0 68px rgba(239, 68, 68, 0.62);
-    }
-
-    .run-progress-track {
-      width: 100%;
-      height: 12px;
-      background: rgba(148, 163, 184, 0.14);
-      border-radius: 999px;
-      overflow: hidden;
-      padding: 2px;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-    }
-
-    .run-progress-fill {
-      height: 100%;
-      width: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
-      transition: width 0.25s linear, background 0.45s ease, box-shadow 0.45s ease;
-    }
-
-    body.warning-mode .run-progress-fill {
-      background: linear-gradient(90deg, #b91c1c 0%, #ef4444 60%, #f87171 100%);
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.7);
-    }
-
-    /* 2 Kartu Telemetri Ringkas (Peserta Aktif & Selesai) */
-    .run-telemetry-row {
-      width: 100%;
-      max-width: 640px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .telemetry-card {
-      background: rgba(8, 16, 34, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: left;
-    }
-
-    .tc-lbl {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-    }
-
-    .tc-sub {
-      font-size: 11px;
-      color: #64748b;
-      margin-top: 2px;
-    }
-
-    .tc-val {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: clamp(28px, 3vw, 40px);
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .tc-val.sky   { color: var(--sky-light); }
-    .tc-val.green { color: var(--green); }
-
-    /* =====================================================
-       FASE 4: LAYAR CLOSING (BERSIH, TANPA TOMBOL STANDBY)
-       ===================================================== */
-    .closing-card {
-      width: 100%;
-      max-width: 900px;
-      background: linear-gradient(165deg, rgba(16, 33, 66, 0.94) 0%, rgba(7, 14, 30, 0.97) 100%);
-      border: 1px solid rgba(52, 211, 153, 0.36);
-      border-radius: 26px;
-      padding: clamp(30px, 4.8vh, 54px) clamp(24px, 4vw, 52px);
-      text-align: center;
-      box-shadow: 0 30px 70px -18px rgba(0, 0, 0, 0.8), 0 0 60px rgba(16, 185, 129, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(16px, 2.5vh, 26px);
-    }
-
-    .closing-badge {
-      width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background: rgba(16, 185, 129, 0.16);
-      border: 2px solid rgba(52, 211, 153, 0.55);
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 34px rgba(52, 211, 153, 0.3);
-    }
-
-    .closing-badge svg {
-      width: 38px;
-      height: 38px;
-    }
-
-    .closing-title {
-      font-size: clamp(28px, 3.3vw, 46px);
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      color: var(--text-white);
-    }
-
-    .closing-desc {
-      font-size: clamp(14px, 1.3vw, 19px);
-      color: var(--text-soft);
-      max-width: 680px;
-      line-height: 1.55;
-    }
-
-    .closing-stat-hero {
-      width: 100%;
-      max-width: 680px;
-      background: rgba(4, 10, 22, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      border-radius: 18px;
-      padding: clamp(18px, 2.8vh, 30px) 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .closing-statement {
-      font-size: clamp(22px, 2.5vw, 36px);
-      font-weight: 900;
-      color: var(--text-white);
-    }
-
-    .closing-statement .num-hl {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--green);
-      font-size: 1.18em;
-      text-shadow: 0 0 26px rgba(52, 211, 153, 0.45);
-    }
-
-    .closing-substats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      font-size: clamp(12px, 1.05vw, 14.5px);
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .closing-substats strong {
-      color: var(--sky-light);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .closing-actions {
-      display: flex;
-      justify-content: center;
-      margin-top: 6px;
-    }
-
-    /* =====================================================
-       ERROR & MODAL KONFIRMASI RESET
-       ===================================================== */
-    .error-card {
-      max-width: 520px;
-      background: var(--card-bg);
-      border: 1px solid rgba(248, 113, 113, 0.38);
-      border-radius: 18px;
-      padding: 28px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .error-card h2 { font-size: 20px; color: var(--red-light); }
-    .error-card p  { font-size: 13.5px; color: var(--text-soft); }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(2, 6, 15, 0.82);
-      backdrop-filter: blur(5px);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 440px;
-      background: linear-gradient(165deg, #101e3a 0%, #080f1f 100%);
-      border: 1px solid var(--border-sky);
-      border-radius: 16px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-box h3 { font-size: 17px; font-weight: 800; }
-    .modal-box p  { font-size: 13px; color: var(--text-soft); line-height: 1.5; }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    @media (max-width: 960px) {
-      body { overflow-y: auto; height: auto; min-height: 100dvh; }
-      .standby-layout { grid-template-columns: 1fr; }
-      .checklist-grid { grid-template-columns: 1fr; }
-      .run-telemetry-row { grid-template-columns: 1fr; }
+    .cinema-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px}
+    .cinema-kicker{font-size:clamp(14px,1.4vw,20px);font-weight:800;letter-spacing:4px;text-transform:uppercase;color:var(--sky-light)}
+    .cinema-circle{position:relative;width:clamp(240px,36vmin,380px);height:clamp(240px,36vmin,380px);border-radius:50%;background:radial-gradient(circle,rgba(14,165,233,.16) 0%,rgba(5,11,24,.85) 72%);border:3px solid rgba(56,189,248,.45);box-shadow:0 0 0 14px rgba(14,165,233,.07),0 0 80px rgba(14,165,233,.35);display:flex;align-items:center;justify-content:center}
+    .cinema-circle::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1.5px dashed rgba(56,189,248,.35)}
+    .cinema-circle::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(56,189,248,.5);opacity:0;pointer-events:none}
+    .cinema-circle.pulse-ring::after{animation:cinemaRipple .9s ease-out}
+    @keyframes cinemaRipple{0%{transform:scale(.95);opacity:.85}100%{transform:scale(1.22);opacity:0}}
+    .cinema-number{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(124px,23vmin,230px);font-weight:900;line-height:1;color:var(--text-white);text-shadow:0 0 42px rgba(56,189,248,.65)}
+    .cinema-number.pop{animation:cinemaPop .45s cubic-bezier(.22,1,.36,1)}
+    .cinema-number.is-zero{color:var(--green);text-shadow:0 0 50px rgba(52,211,153,.72)}
+    @keyframes cinemaPop{0%{transform:scale(1.45);opacity:.25}65%{transform:scale(.96);opacity:1}100%{transform:scale(1);opacity:1}}
+    .cinema-sub{font-size:clamp(16px,1.6vw,24px);font-weight:600;color:var(--text-soft)}
+
+    .running-stage{width:100%;max-width:980px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(22px,3.6vh,38px)}
+    .hud-timer-frame{position:relative;width:100%;max-width:820px;background:linear-gradient(165deg,rgba(13,27,54,.78) 0%,rgba(5,11,24,.88) 100%);border:1px solid rgba(56,189,248,.28);border-radius:28px;padding:clamp(32px,5.2vh,56px) clamp(24px,4vw,56px) clamp(26px,4vh,42px);box-shadow:0 30px 70px -20px rgba(0,0,0,.82),0 0 80px -24px rgba(14,165,233,.32),inset 0 1px 0 rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;gap:clamp(20px,3vh,32px);transition:border-color .45s ease,box-shadow .45s ease,background .45s ease}
+    .hud-corner{position:absolute;width:22px;height:22px;border-color:var(--sky-light);border-style:solid;border-width:0;opacity:.72;transition:border-color .45s ease;pointer-events:none}
+    .hc-tl{top:14px;left:14px;border-top-width:2.5px;border-left-width:2.5px;border-top-left-radius:6px}
+    .hc-tr{top:14px;right:14px;border-top-width:2.5px;border-right-width:2.5px;border-top-right-radius:6px}
+    .hc-bl{bottom:14px;left:14px;border-bottom-width:2.5px;border-left-width:2.5px;border-bottom-left-radius:6px}
+    .hc-br{bottom:14px;right:14px;border-bottom-width:2.5px;border-right-width:2.5px;border-bottom-right-radius:6px}
+    .hud-timer-frame.col-pulse{border-color:rgba(56,189,248,.92);box-shadow:0 30px 70px -20px rgba(0,0,0,.82),0 0 95px -8px rgba(56,189,248,.65),inset 0 0 28px rgba(56,189,248,.16)}
+    body.warning-mode .hud-timer-frame{background:linear-gradient(165deg,rgba(46,14,24,.76) 0%,rgba(16,5,10,.9) 100%);border-color:rgba(248,113,113,.46);box-shadow:0 30px 70px -20px rgba(0,0,0,.85),0 0 90px -18px rgba(239,68,68,.45)}
+    body.warning-mode .hud-timer-frame.col-pulse{border-color:rgba(248,113,113,.95);box-shadow:0 30px 70px -20px rgba(0,0,0,.85),0 0 105px -6px rgba(239,68,68,.78)}
+    body.warning-mode .hud-corner{border-color:var(--red-light)}
+    .stopwatch-display{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(104px,19vw,224px);font-weight:900;line-height:.92;letter-spacing:clamp(4px,.7vw,10px);font-variant-numeric:tabular-nums;color:var(--text-white);text-shadow:0 0 58px rgba(56,189,248,.36);transition:color .45s ease,text-shadow .45s ease}
+    body.warning-mode .stopwatch-display{color:#f87171;text-shadow:0 0 68px rgba(239,68,68,.62)}
+    .run-progress-track{width:100%;height:12px;background:rgba(148,163,184,.14);border-radius:999px;overflow:hidden;padding:2px;border:1px solid rgba(148,163,184,.16)}
+    .run-progress-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#0284c7 0%,#0ea5e9 50%,#38bdf8 100%);box-shadow:0 0 16px rgba(56,189,248,.6);transition:width .25s linear,background .45s ease}
+    body.warning-mode .run-progress-fill{background:linear-gradient(90deg,#b91c1c 0%,#ef4444 60%,#f87171 100%);box-shadow:0 0 18px rgba(239,68,68,.7)}
+    .run-telemetry-row{width:100%;max-width:640px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .telemetry-card{background:rgba(8,16,34,.72);backdrop-filter:blur(8px);border:1px solid var(--border-subtle);border-radius:16px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left}
+    .tc-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted)}
+    .tc-sub{font-size:11px;color:#64748b;margin-top:2px}
+    .tc-val{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(28px,3vw,40px);font-weight:900;line-height:1}
+    .tc-val.sky{color:var(--sky-light)}.tc-val.green{color:var(--green)}
+
+    .closing-card{width:100%;max-width:900px;background:linear-gradient(165deg,rgba(16,33,66,.94) 0%,rgba(7,14,30,.97) 100%);border:1px solid rgba(52,211,153,.36);border-radius:26px;padding:clamp(30px,4.8vh,54px) clamp(24px,4vw,52px);text-align:center;box-shadow:0 30px 70px -18px rgba(0,0,0,.8),0 0 60px rgba(16,185,129,.14);display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.5vh,26px)}
+    .closing-badge{width:76px;height:76px;border-radius:50%;background:rgba(16,185,129,.16);border:2px solid rgba(52,211,153,.55);color:var(--green);display:flex;align-items:center;justify-content:center}
+    .closing-badge svg{width:38px;height:38px}
+    .closing-title{font-size:clamp(28px,3.3vw,46px);font-weight:900;color:var(--text-white)}
+    .closing-desc{font-size:clamp(14px,1.3vw,19px);color:var(--text-soft);max-width:680px;line-height:1.55}
+    .closing-stat-hero{width:100%;max-width:680px;background:rgba(4,10,22,.78);border:1px solid rgba(56,189,248,.32);border-radius:18px;padding:clamp(18px,2.8vh,30px) 24px;display:flex;flex-direction:column;align-items:center;gap:8px}
+    .closing-statement{font-size:clamp(22px,2.5vw,36px);font-weight:900;color:var(--text-white)}
+    .closing-statement .num-hl{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--green);font-size:1.18em}
+    .closing-substats{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;font-size:clamp(12px,1.05vw,14.5px);color:var(--text-muted);margin-top:4px}
+    .closing-substats strong{color:var(--sky-light);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+    /* MODALS (ZOOM QR RAKSASA + KONFIRMASI RESET) */
+    .error-card{max-width:520px;background:var(--card-bg);border:1px solid rgba(248,113,113,.38);border-radius:18px;padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+    .error-card h2{font-size:20px;color:var(--red-light)}.error-card p{font-size:13.5px;color:var(--text-soft)}
+    .modal-backdrop{display:none;position:fixed;inset:0;z-index:100;background:rgba(2,6,15,.86);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop.open{display:flex}
+    .modal-box{width:100%;max-width:440px;background:linear-gradient(165deg,#101e3a 0%,#080f1f 100%);border:1px solid var(--border-sky);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+    .modal-box h3{font-size:17px;font-weight:800}.modal-box p{font-size:13px;color:var(--text-soft);line-height:1.5}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+
+    .qr-zoom-box{max-width:540px;align-items:center;text-align:center;padding:28px 26px;gap:16px}
+    .qr-zoom-frame{background:#ffffff;padding:20px;border-radius:20px;box-shadow:0 0 0 4px rgba(56,189,248,.45),0 24px 60px rgba(0,0,0,.75)}
+    .qr-zoom-frame canvas,.qr-zoom-frame img{display:block;width:min(340px,68vw)!important;height:min(340px,68vw)!important}
+    .qr-zoom-token{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:48px;font-weight:900;letter-spacing:10px;padding-left:10px;color:#fff;line-height:1}
+    .qr-zoom-url{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--sky-light);word-break:break-all;background:rgba(4,9,20,.7);border:1px solid var(--border-subtle);padding:6px 12px;border-radius:8px;max-width:100%}
+
+    @media (max-width:1060px){
+      body{overflow-y:auto;height:auto;min-height:100dvh}
+      .phase-view{height:auto}
+      .standby-layout{grid-template-columns:1fr;max-height:none;height:auto}
+      .scene-split{grid-template-columns:1fr;gap:16px}
+      .s3-grid{grid-template-columns:1fr}
+      .run-telemetry-row{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -966,12 +287,7 @@
   <header class="stage-topbar">
     <div class="brand">
       <div class="logo-ring">
-        <img
-          src="LOGO KI BULAT.ico"
-          alt="Logo Kinenta"
-          class="logo-img"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-        />
+        <img src="LOGO KI BULAT.ico" alt="Logo Kinenta" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
         <span class="logo-fallback">K</span>
       </div>
       <div class="brand-text">
@@ -980,20 +296,9 @@
       </div>
     </div>
 
-    <!-- Default: [ < ] [ ● Mode Serentak ] [ Fullscreen Icon ] -->
-    <!-- Expanded: + [ Suara ] [ Dashboard ] [ Reset Sesi (paling kanan) ] -->
     <div id="topControls" class="top-controls">
-      <button
-        type="button"
-        id="btnToggleControls"
-        class="top-icon-btn"
-        title="Buka / tutup menu kontrol"
-        aria-expanded="false"
-        aria-label="Buka atau tutup menu kontrol"
-      >
-        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
+      <button type="button" id="btnToggleControls" class="top-icon-btn" title="Buka / tutup menu kontrol" aria-expanded="false">
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
 
       <span id="topModePill" class="mode-pill">
@@ -1001,37 +306,15 @@
         <span id="topModeText">Mode Serentak</span>
       </span>
 
-      <button
-        type="button"
-        id="btnFullscreen"
-        class="top-icon-btn"
-        title="Full Screen (tekan F)"
-        aria-label="Full Screen"
-      >
-        <svg id="fsIconExpand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="15 3 21 3 21 9"></polyline>
-          <polyline points="9 21 3 21 3 15"></polyline>
-          <line x1="21" y1="3" x2="14" y2="10"></line>
-          <line x1="3" y1="21" x2="10" y2="14"></line>
-        </svg>
-        <svg id="fsIconCompress" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="4 14 10 14 10 20"></polyline>
-          <polyline points="20 10 14 10 14 4"></polyline>
-          <line x1="14" y1="10" x2="21" y2="3"></line>
-          <line x1="3" y1="21" x2="10" y2="14"></line>
-        </svg>
+      <button type="button" id="btnFullscreen" class="top-icon-btn" title="Full Screen (tekan F)" aria-label="Full Screen">
+        <svg id="fsIconExpand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+        <svg id="fsIconCompress" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
       </button>
 
       <div class="top-drawer">
-        <button type="button" id="btnToggleAudio" class="btn" title="Aktifkan / Matikan suara aba-aba">
-          Suara: ON
-        </button>
-        <button type="button" id="btnBackAdmin" class="btn">
-          Dashboard
-        </button>
-        <button type="button" id="btnOpenReset" class="btn btn-danger-outline" style="display: none;">
-          Reset Sesi
-        </button>
+        <button type="button" id="btnToggleAudio" class="btn">Suara: ON</button>
+        <button type="button" id="btnBackAdmin" class="btn">Dashboard</button>
+        <button type="button" id="btnOpenReset" class="btn btn-danger-outline" style="display:none;">Reset Sesi</button>
       </div>
     </div>
   </header>
@@ -1043,32 +326,44 @@
       <div class="error-card">
         <h2 id="errTitle">Token Tidak Ditemukan</h2>
         <p id="errDesc">Kode token tidak valid atau sudah dihapus dari sistem.</p>
-        <button type="button" class="btn btn-sky" style="padding: 11px 20px;" onclick="window.location.href='admin.html'">
-          Kembali ke Dashboard Admin
-        </button>
+        <button type="button" class="btn btn-sky" style="padding:11px 20px;" onclick="window.location.href='admin.html'">Kembali ke Dashboard Admin</button>
       </div>
     </section>
 
     <!-- =====================================================
-         FASE 1: STANDBY / BRIEFING PERSIAPAN
+         FASE 1: STANDBY (KIRI: QR STATIS + MULAI, KANAN: VIDEO TATA CARA)
          ===================================================== -->
     <section id="viewStandby" class="phase-view">
       <div class="standby-layout">
-        <div class="token-showcase">
-          <span class="showcase-tag">Kinenta Assessment Stage</span>
 
-          <div class="token-mega-wrap">
-            <span class="token-mega-label">Token Akses Sesi</span>
-            <div id="stageTokenCode" class="token-mega-code">----</div>
+        <!-- PANEL KIRI: QR OTOMATIS + TOKEN + LIVE STANDBY + MULAI -->
+        <aside class="qr-panel">
+          <div class="qr-top-meta">
+            <span class="showcase-tag">Scan QR untuk Masuk</span>
             <div id="stageBatchLabel" class="batch-name-sub">Batch Asesmen</div>
+          </div>
+
+          <div class="qr-card-wrap">
+            <div id="qrMainFrame" class="qr-white-frame" title="Klik untuk memperbesar QR Code">
+              <div id="qrMainBox"></div>
+            </div>
+            <button type="button" id="btnZoomQr" class="btn-zoom-qr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+              <span>Perbesar QR</span>
+            </button>
+          </div>
+
+          <div class="token-strip">
+            <span class="token-strip-lbl">Token Akses Sesi</span>
+            <div id="stageTokenCode" class="token-mega-code">----</div>
           </div>
 
           <div class="waiting-counter-box">
             <div class="wc-left">
               <span class="pulse-dot"></span>
               <div>
-                <div class="wc-label">Peserta Siap di Ruang Tunggu</div>
-                <div id="standbySubCount" class="wc-sub">Menunggu peserta masuk menggunakan token ini</div>
+                <div class="wc-label">Peserta Siap (Standby)</div>
+                <div id="standbySubCount" class="wc-sub">Menunggu peserta masuk...</div>
               </div>
             </div>
             <div id="standbyWaitingNum" class="wc-num">0</div>
@@ -1077,64 +372,269 @@
           <button type="button" id="btnStartStage" class="btn btn-sky btn-start-mega">
             &#9654;&nbsp; Mulai Tes Sekarang
           </button>
-        </div>
+        </aside>
 
-        <div class="briefing-panel">
-          <div class="brief-head">
-            <h2>Persiapan Sebelum Memulai Asesmen</h2>
-            <p>Silakan login menggunakan <strong>Nama Lengkap</strong> dan <strong>Token 4 Digit</strong> di samping, lalu perhatikan poin persiapan berikut sambil menunggu aba-aba mulai:</p>
-          </div>
-
-          <div class="checklist-grid">
-            <div class="check-card">
-              <div class="check-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
-                </svg>
-              </div>
-              <h3>Jaringan Internet Stabil</h3>
-              <p>Pastikan sinyal Wi-Fi atau data seluler dalam kondisi baik agar proses sinkronisasi dan pengiriman hasil berjalan lancar.</p>
+        <!-- PANEL KANAN: HTML ANIMATED VIDEO PLAYER TATA CARA -->
+        <section class="video-shell" aria-label="Video Panduan Tata Cara Tes Kraepelin">
+          <div class="vp-header">
+            <div class="vp-title-wrap">
+              <span class="vp-live-pill">&#9654; Panduan</span>
+              <span id="vpSceneLabel" class="vp-scene-label">Adegan 1 / 3 — Cara Login &amp; Masuk</span>
             </div>
-
-            <div class="check-card">
-              <div class="check-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect>
-                  <line x1="22" y1="11" x2="22" y2="13"></line>
-                </svg>
-              </div>
-              <h3>Daya Baterai Mencukupi</h3>
-              <p>Pastikan baterai perangkat minimal 30% atau terhubung ke pengisi daya, serta aktifkan mode Jangan Ganggu (DND).</p>
-            </div>
-
-            <div class="check-card">
-              <div class="check-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-              </div>
-              <h3 id="briefDurationTitle">Durasi Tes 25 Menit</h3>
-              <p id="briefDurationDesc">Tes berlangsung selama 25 menit penuh tanpa jeda. Setiap 30 detik, sistem berpindah otomatis disertai aba-aba suara.</p>
-            </div>
-
-            <div class="check-card">
-              <div class="check-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-              </div>
-              <h3>Fokus &amp; Layar Tetap Aktif</h3>
-              <p>Jangan keluar dari browser, berpindah aplikasi, atau mengunci layar perangkat selama asesmen berlangsung.</p>
+            <div id="vpTabs" class="vp-tabs">
+              <button type="button" class="vp-tab active" data-jump-scene="0">1. Login</button>
+              <button type="button" class="vp-tab" data-jump-scene="1">2. Cara Hitung</button>
+              <button type="button" class="vp-tab" data-jump-scene="2">3. Aturan</button>
             </div>
           </div>
 
-          <div class="brief-footer-note">
-            <span>Status Sesi: <strong id="briefModeNote">Menunggu aba-aba tombol Mulai dari tim HR-Recruitment</strong></span>
+          <div class="vp-viewport">
+
+            <!-- ========== ADEGAN 1: CARA LOGIN & MASUK (0 - 14s) ========== -->
+            <div id="vpScene1" class="vp-scene active">
+              <div class="scene-split">
+                <!-- Mockup HP Scene 1 -->
+                <div class="phone-frame">
+                  <div class="phone-notch"></div>
+                  <div class="phone-screen">
+                    <div id="m1Finger" class="v-finger"></div>
+
+                    <!-- Sub 1: Scan QR -->
+                    <div id="m1SubQr" class="m-sub show">
+                      <div class="m-hdr-mini"><div class="s">Langkah 1</div><div class="t">Scan QR Proyektor</div></div>
+                      <div class="m1-qr-box">
+                        <div class="m1-qr-grid">
+                          <span></span><span></span><span class="w"></span><span></span>
+                          <span></span><span class="w"></span><span></span><span></span>
+                          <span class="w"></span><span></span><span class="w"></span><span></span>
+                          <span></span><span class="w"></span><span></span><span></span>
+                        </div>
+                        <div class="m1-laser"></div>
+                      </div>
+                      <div class="m1-qr-ok">&#10003; QR Terbaca — Token Otomatis</div>
+                    </div>
+
+                    <!-- Sub 2: Halaman Login Kinenta -->
+                    <div id="m1SubLogin" class="m-sub">
+                      <div class="m-hdr-mini"><div class="s">Kinenta Recruitment</div><div class="t">Tes Kraepelin Online</div></div>
+                      <div class="m-lbl"><span>Nama Lengkap</span></div>
+                      <div id="m1NameBox" class="m-inp"><span id="m1NameTyped"></span><span class="m-cursor"></span></div>
+                      <div class="m-lbl"><span>Token Akses</span><span style="color:var(--green);">&#10003; Otomatis</span></div>
+                      <div id="m1TokenBox" class="m-inp tok">----</div>
+                      <div id="m1MasukBtn" class="m-btn">Lakukan Tes Koneksi ↓</div>
+                      <div class="m-conn-row">
+                        <span id="m1ConnNote">Wajib cek koneksi dulu</span>
+                        <span id="m1TesBtn" class="m-tes-btn">Tes</span>
+                      </div>
+                      <div id="m1SpdPanel" class="m-spd-panel">
+                        <div id="m1SpdLabel" style="font-size:8.5px;color:#cbd5e1;font-weight:700;">Menguji respons jaringan...</div>
+                        <div class="m-spd-bar"><div id="m1SpdFill" class="m-spd-fill"></div></div>
+                        <div id="m1SpdOk" class="m-spd-ok">&#9679; Koneksi Optimal (24 ms)</div>
+                      </div>
+                    </div>
+
+                    <!-- Sub 3: Briefing -> Mulai -->
+                    <div id="m1SubBrief" class="m-sub">
+                      <div class="m-hdr-mini"><div class="s">Panduan Singkat</div><div class="t">Tes Ketelitian Kerja</div></div>
+                      <div class="m-brief-box">
+                        1. Mulai dari kolom paling kiri.<br>
+                        2. Jumlahkan <strong>2 angka tebal</strong>, ketik angka satuannya.<br>
+                        3. Jawaban langsung tercatat otomatis.
+                      </div>
+                      <div id="m1StartBtn" class="m-btn ready">Mulai Asesmen Sekarang</div>
+                    </div>
+
+                    <!-- Sub 4: Ruang Tunggu Serentak -->
+                    <div id="m1SubWait" class="m-sub" style="text-align:center;">
+                      <div class="m-wait-pill"><span class="pulse-dot" style="width:6px;height:6px;"></span>Ruang Tunggu</div>
+                      <div style="font-size:13px;font-weight:800;color:#fff;margin-bottom:6px;">Bersiap Memulai</div>
+                      <div style="font-size:9.5px;color:#cbd5e1;line-height:1.45;margin-bottom:12px;">Perangkat Anda sudah terhubung dengan sesi tes.</div>
+                      <div style="font-size:9.5px;font-weight:700;color:var(--sky-light);background:rgba(14,165,233,.1);border:1px dashed rgba(56,189,248,.4);border-radius:8px;padding:8px;">
+                        Menunggu aba-aba mulai dari tim HR-Recruitment...
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Narasi Besar Scene 1 -->
+                <div class="narration-col">
+                  <div>
+                    <div class="nar-kicker">Langkah Masuk ke Sistem</div>
+                    <h2 class="nar-heading">Ikuti 4 Langkah Berikut di HP Anda</h2>
+                  </div>
+
+                  <div class="nar-steps">
+                    <div id="s1Step0" class="nar-step active">
+                      <span class="nar-num">1</span>
+                      <span><strong>Scan QR Code</strong> di sebelah kiri layar — kode token otomatis terisi di halaman login.</span>
+                    </div>
+                    <div id="s1Step1" class="nar-step">
+                      <span class="nar-num">2</span>
+                      <span>Ketik <strong>Nama Lengkap</strong> Anda sesuai identitas pada kolom yang tersedia.</span>
+                    </div>
+                    <div id="s1Step2" class="nar-step">
+                      <span class="nar-num">3</span>
+                      <span>Tekan tombol <strong>Tes</strong> untuk cek jaringan hingga hasil muncul, lalu klik <strong>Masuk</strong>.</span>
+                    </div>
+                    <div id="s1Step3" class="nar-step">
+                      <span class="nar-num">4</span>
+                      <span>Klik <strong>Mulai Asesmen Sekarang</strong>, lalu tunggu di <strong>Ruang Tunggu</strong> hingga aba-aba mulai.</span>
+                    </div>
+                  </div>
+
+                  <div class="nar-alert">
+                    <span>&#9888;</span>
+                    <span>Jika mengalami kendala atau <strong>gagal login</strong>, segera sampaikan kepada pelaksana tes.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== ADEGAN 2: DEMO LIVE CARA HITUNG KRAEPELIN (14 - 29s) ========== -->
+            <div id="vpScene2" class="vp-scene">
+              <div class="scene-split">
+                <!-- Mockup HP Lembar Kraepelin Asli -->
+                <div class="phone-frame">
+                  <div class="phone-notch"></div>
+                  <div class="phone-screen">
+                    <div id="m2Finger" class="v-finger"></div>
+                    <div class="m2-wrap">
+                      <div class="m2-bar"><div class="m2-bar-fill"></div></div>
+                      <div class="m2-paper">
+                        <div class="m2-guide"></div>
+                        <div id="m2Bubble" class="m2-bubble">7+8 = <span class="strike">1</span><span class="hl">5</span></div>
+                        <div id="m2Sheet" class="m2-sheet">
+                          <!-- Kolom 1 (Aktif) -->
+                          <div class="m2-col act">
+                            <div class="m2-row">&nbsp;</div>
+                            <div id="m2r0" class="m2-row bold">7<span id="m2a0" class="m2-ans">5</span></div>
+                            <div id="m2r1" class="m2-row bold">8<span id="m2a1" class="m2-ans">2</span></div>
+                            <div id="m2r2" class="m2-row">4<span id="m2a2" class="m2-ans">7</span></div>
+                            <div id="m2r3" class="m2-row">3</div>
+                            <div id="m2r4" class="m2-row">9</div>
+                            <div class="m2-row">6</div>
+                            <div class="m2-row">5</div>
+                          </div>
+                          <!-- Kolom 2 (Antrean) -->
+                          <div class="m2-col dim">
+                            <div class="m2-row">&nbsp;</div>
+                            <div class="m2-row">6</div><div class="m2-row">2</div><div class="m2-row">9</div>
+                            <div class="m2-row">5</div><div class="m2-row">1</div><div class="m2-row">8</div><div class="m2-row">4</div>
+                          </div>
+                          <!-- Kolom 3 (Antrean) -->
+                          <div class="m2-col dim">
+                            <div class="m2-row">&nbsp;</div>
+                            <div class="m2-row">3</div><div class="m2-row">7</div><div class="m2-row">5</div>
+                            <div class="m2-row">8</div><div class="m2-row">4</div><div class="m2-row">2</div><div class="m2-row">9</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Numpad Mockup -->
+                      <div class="m2-pad">
+                        <div class="m2-key">1</div><div id="m2k2" class="m2-key">2</div><div class="m2-key">3</div>
+                        <div class="m2-key">4</div><div id="m2k5" class="m2-key">5</div><div class="m2-key">6</div>
+                        <div id="m2k7" class="m2-key">7</div><div class="m2-key">8</div><div class="m2-key">9</div>
+                        <div class="m2-key zero">0</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Narasi Besar Scene 2 -->
+                <div class="narration-col">
+                  <div>
+                    <div class="nar-kicker">Cara Kerja Tes Kraepelin</div>
+                    <h2 class="nar-heading">Jumlahkan 2 Angka yang Dicetak Tebal</h2>
+                  </div>
+
+                  <div id="s2EqHero" class="demo-eq-hero">
+                    <div id="s2EqTxt" class="demo-eq-txt">7 + 8 = <span class="st">1</span><span class="un">5</span></div>
+                    <span id="s2EqBadge" class="demo-eq-badge">Tekan angka 5</span>
+                  </div>
+
+                  <div class="nar-steps">
+                    <div id="s2Rule0" class="nar-step active">
+                      <span class="nar-num">1</span>
+                      <span>Jika hasil penjumlahan <strong>2 digit</strong> (10–18), cukup tekan <strong>angka satuannya</strong> saja.</span>
+                    </div>
+                    <div id="s2Rule1" class="nar-step">
+                      <span class="nar-num">2</span>
+                      <span>Jika hasil <strong>1 digit</strong> (2–9), langsung tekan angka hasil penjumlahan tersebut.</span>
+                    </div>
+                    <div id="s2Rule2" class="nar-step">
+                      <span class="nar-num">3</span>
+                      <span>Setiap jawaban langsung tercatat otomatis tanpa tombol Enter dan <strong>tidak dapat dikoreksi kembali</strong>.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== ADEGAN 3: PERSIAPAN & ATURAN TES (29 - 38s) ========== -->
+            <div id="vpScene3" class="vp-scene">
+              <div class="scene3-wrap">
+                <div>
+                  <div class="nar-kicker">Persiapan &amp; Tata Tertib Asesmen</div>
+                  <h2 class="nar-heading">Pastikan Perangkat Anda Siap Sebelum Dimulai</h2>
+                </div>
+
+                <div class="s3-grid">
+                  <div id="s3Card0" class="s3-card">
+                    <div class="s3-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"></path><path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path><line x1="12" y1="20" x2="12.01" y2="20"></line></svg></div>
+                    <div><h3>Jaringan Internet Stabil</h3><p>Pastikan Wi-Fi atau data seluler dalam kondisi baik hingga hasil tes selesai tersimpan.</p></div>
+                  </div>
+
+                  <div id="s3Card1" class="s3-card">
+                    <div class="s3-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect><line x1="22" y1="11" x2="22" y2="13"></line></svg></div>
+                    <div><h3>Baterai &amp; Mode Fokus</h3><p>Pastikan daya baterai minimal 30% atau terhubung charger, serta aktifkan mode Jangan Ganggu (DND).</p></div>
+                  </div>
+
+                  <div id="s3Card2" class="s3-card">
+                    <div class="s3-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                    <div><h3 id="s3DurationTitle">Durasi Tes 25 Menit</h3><p id="s3DurationDesc">Asesmen berlangsung selama 25 menit penuh tanpa jeda. Kerjakan cepat, teliti, dan konsisten.</p></div>
+                  </div>
+
+                  <div id="s3Card3" class="s3-card">
+                    <div class="s3-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+                    <div><h3>Layar Tetap Aktif</h3><p>Jangan keluar browser, berpindah aplikasi lain, atau mengunci layar HP selama tes berlangsung.</p></div>
+                  </div>
+                </div>
+
+                <div id="s3HelpBanner" class="nar-alert" style="opacity:.25;transition:opacity .4s ease;">
+                  <span>&#9888;</span>
+                  <span>Jika gagal login atau menemukan kendala teknis di perangkat Anda, segera angkat tangan dan sampaikan kepada pelaksana tes.</span>
+                </div>
+              </div>
+            </div>
+
           </div>
-        </div>
+
+          <!-- BAR KONTROL VIDEO PLAYER -->
+          <div class="vp-controls">
+            <button type="button" id="vpPlayBtn" class="vp-ctrl-btn" title="Pause / Play panduan">
+              <svg id="vpIconPause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+              <svg id="vpIconPlay" style="display:none;" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </button>
+            <button type="button" id="vpPrevBtn" class="vp-ctrl-btn" title="Adegan sebelumnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" id="vpNextBtn" class="vp-ctrl-btn" title="Adegan berikutnya">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+
+            <div id="vpTimeline" class="vp-timeline" title="Klik untuk lompat ke posisi waktu tertentu">
+              <div class="vp-track">
+                <div id="vpFill" class="vp-fill"></div>
+                <span class="vp-marker" style="left:36.84%;"></span>
+                <span class="vp-marker" style="left:76.31%;"></span>
+              </div>
+            </div>
+
+            <span id="vpTimeLabel" class="vp-time">00:00 / 00:38</span>
+          </div>
+        </section>
+
       </div>
     </section>
 
@@ -1157,32 +657,19 @@
     <section id="viewRunning" class="phase-view">
       <div class="running-stage">
         <div id="hudTimerFrame" class="hud-timer-frame">
-          <span class="hud-corner hc-tl"></span>
-          <span class="hud-corner hc-tr"></span>
-          <span class="hud-corner hc-bl"></span>
-          <span class="hud-corner hc-br"></span>
-
+          <span class="hud-corner hc-tl"></span><span class="hud-corner hc-tr"></span>
+          <span class="hud-corner hc-bl"></span><span class="hud-corner hc-br"></span>
           <div id="stopwatchDisplay" class="stopwatch-display">25:00</div>
-
-          <div class="run-progress-track">
-            <div id="runProgressFill" class="run-progress-fill"></div>
-          </div>
+          <div class="run-progress-track"><div id="runProgressFill" class="run-progress-fill"></div></div>
         </div>
 
         <div class="run-telemetry-row">
           <div class="telemetry-card">
-            <div>
-              <div class="tc-lbl">Peserta Aktif</div>
-              <div class="tc-sub">Terhubung pada sesi ini</div>
-            </div>
+            <div><div class="tc-lbl">Peserta Aktif</div><div class="tc-sub">Terhubung pada sesi ini</div></div>
             <div id="runActiveCount" class="tc-val sky">0</div>
           </div>
-
           <div class="telemetry-card">
-            <div>
-              <div class="tc-lbl">Selesai &amp; Tersimpan</div>
-              <div class="tc-sub">Data masuk real-time</div>
-            </div>
+            <div><div class="tc-lbl">Selesai &amp; Tersimpan</div><div class="tc-sub">Data masuk real-time</div></div>
             <div id="runDoneCount" class="tc-val green">0</div>
           </div>
         </div>
@@ -1190,43 +677,43 @@
     </section>
 
     <!-- =====================================================
-         FASE 4: LAYAR CLOSING (ANTI HUMAN ERROR — TANPA RESET DI TENGAH)
+         FASE 4: LAYAR CLOSING (BERSIH, TANPA TOMBOL STANDBY)
          ===================================================== -->
     <section id="viewClosing" class="phase-view">
       <div class="closing-card">
         <div class="closing-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
         </div>
-
         <h2 class="closing-title">Waktu Tes Telah Berakhir</h2>
-        <p class="closing-desc">
-          Terima kasih kepada seluruh peserta atas partisipasi dan fokus Anda selama mengikuti Tes Kraepelin Online. Pastikan layar perangkat Anda telah menampilkan konfirmasi <strong>Hasil Tersimpan</strong> sebelum menutup browser.
-        </p>
-
+        <p class="closing-desc">Terima kasih kepada seluruh peserta atas partisipasi dan fokus Anda selama mengikuti Tes Kraepelin Online. Pastikan layar perangkat Anda telah menampilkan konfirmasi <strong>Hasil Tersimpan</strong> sebelum menutup browser.</p>
         <div class="closing-stat-hero">
-          <div class="closing-statement">
-            <span id="closingDoneNum" class="num-hl">0</span> Orang selesai melakukan test.
-          </div>
+          <div class="closing-statement"><span id="closingDoneNum" class="num-hl">0</span> Orang selesai melakukan test.</div>
           <div class="closing-substats">
             <span>Token Sesi: <strong id="closingTokenCode">----</strong></span>
             <span>Total Peserta Aktif: <strong id="closingTotalActive">0</strong></span>
-            <span id="closingInProgressWrap" style="display: none;">Masih Menyelesaikan: <strong id="closingInProgressNum">0</strong></span>
+            <span id="closingInProgressWrap" style="display:none;">Masih Menyelesaikan: <strong id="closingInProgressNum">0</strong></span>
           </div>
         </div>
-
-        <div class="closing-actions">
-          <button type="button" id="btnClosingBack" class="btn btn-sky" style="padding: 13px 26px; font-size: 14px;">
-            Lihat Hasil di Dashboard Admin
-          </button>
+        <div style="margin-top:6px;">
+          <button type="button" id="btnClosingBack" class="btn btn-sky" style="padding:13px 26px;font-size:14px;">Lihat Hasil di Dashboard Admin</button>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- MODAL KONFIRMASI RESET SESI (DIAKSES LEWAT GULUNGAN KANAN ATAS) -->
+  <!-- MODAL ZOOM QR RAKSASA (UNTUK RUANGAN LUAS) -->
+  <div id="modalQrZoom" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box qr-zoom-box">
+      <span class="showcase-tag">Scan QR Code — Akses Tes Kraepelin</span>
+      <div class="qr-zoom-frame"><div id="qrZoomBox"></div></div>
+      <div id="qrZoomToken" class="qr-zoom-token">----</div>
+      <div id="qrZoomUrl" class="qr-zoom-url">-</div>
+      <button type="button" id="btnCloseQrZoom" class="btn btn-sky" style="padding:10px 26px;">Tutup Perbesar QR</button>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI RESET SESI -->
   <div id="modalReset" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <h3>Reset Layar ke Mode Standby?</h3>
@@ -1238,10 +725,11 @@
     </div>
   </div>
 
-  <!-- Firebase Compat SDK -->
+  <!-- Firebase Compat SDK & QRCodeJS -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-  <!-- Konfigurasi & Adapter Database V2.1 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Konfigurasi & Adapter Database -->
   <script src="config.js"></script>
 
   <script>
@@ -1250,21 +738,19 @@
     // =========================================================
     (function verifyAdminBridge() {
       if (sessionStorage.getItem("krp_admin_auth") === "true") return;
-
       const bridgeTs = Number(localStorage.getItem("krp_stage_auth_ts") || 0);
       if (bridgeTs && Date.now() - bridgeTs <= 20000) {
         sessionStorage.setItem("krp_admin_auth", "true");
         localStorage.removeItem("krp_stage_auth_ts");
         return;
       }
-
       window.location.replace("index.html");
     })();
 
     const params = new URLSearchParams(window.location.search);
     const TOKEN_CODE = (params.get("token") || "").trim();
 
-    // Elemen DOM
+    // DOM References
     const topSubtitle = document.getElementById("topSubtitle");
     const topControls = document.getElementById("topControls");
     const btnToggleControls = document.getElementById("btnToggleControls");
@@ -1288,6 +774,7 @@
     const standbyWaitingNum = document.getElementById("standbyWaitingNum");
     const standbySubCount = document.getElementById("standbySubCount");
     const btnStartStage = document.getElementById("btnStartStage");
+    const modalQrZoom = document.getElementById("modalQrZoom");
 
     const cinemaCircle = document.getElementById("cinemaCircle");
     const cinemaNumber = document.getElementById("cinemaNumber");
@@ -1304,7 +791,6 @@
     const closingTotalActive = document.getElementById("closingTotalActive");
     const closingInProgressWrap = document.getElementById("closingInProgressWrap");
     const closingInProgressNum = document.getElementById("closingInProgressNum");
-
     const modalReset = document.getElementById("modalReset");
 
     // Parameter Tes dari config.js
@@ -1314,15 +800,13 @@
     const TOTAL_MINUTES_LABEL = Number((TOTAL_DUR_SEC / 60).toFixed(1));
     const WARNING_MIN = Number(APP_CONFIG.TEST.stageWarningMin || 5);
 
-    document.getElementById("briefDurationTitle").textContent = `Durasi Tes ${TOTAL_MINUTES_LABEL} Menit`;
-    document.getElementById("briefDurationDesc").textContent =
-      `Tes berlangsung selama ${TOTAL_MINUTES_LABEL} menit penuh tanpa jeda. Setiap ${DETIK_SESI} detik, sistem otomatis berpindah kolom disertai aba-aba suara.`;
+    document.getElementById("s3DurationTitle").textContent = `Durasi Tes ${TOTAL_MINUTES_LABEL} Menit`;
+    document.getElementById("s3DurationDesc").textContent = `Asesmen berlangsung selama ${TOTAL_MINUTES_LABEL} menit penuh tanpa jeda. Kerjakan cepat, teliti, dan konsisten.`;
 
-    // State Global Stage
+    // State Global
     let currentTokenData = null;
     let tokenResults = [];
     let currentView = null;
-    let tickTimer = null;
     let lastCinemaTick = null;
     let lastColumnIdx = null;
     let colPulseTimeout = null;
@@ -1331,9 +815,326 @@
     let audioEnabled = true;
     let audioCtx = null;
     let wakeLockSentinel = null;
+    let qrRenderedFor = null;
 
     // =========================================================
-    // 2. AUDIO ENGINE (BIOSKOP 5..0, TONE TEGAS 30 DETIK, & CLOSING)
+    // 2. AUTO-GENERATE QR CODE + LINK AUTO-FILL TOKEN
+    // =========================================================
+    function buildLoginUrl(tokenCode) {
+      try {
+        const u = new URL("index.html", window.location.href);
+        u.searchParams.set("token", tokenCode);
+        return u.href;
+      } catch {
+        return `index.html?token=${encodeURIComponent(tokenCode)}`;
+      }
+    }
+
+    function renderQrCodes(tokenCode) {
+      if (!tokenCode || qrRenderedFor === tokenCode) return;
+      qrRenderedFor = tokenCode;
+
+      const loginUrl = buildLoginUrl(tokenCode);
+      const mainBox = document.getElementById("qrMainBox");
+      const zoomBox = document.getElementById("qrZoomBox");
+      document.getElementById("qrZoomToken").textContent = tokenCode;
+      document.getElementById("qrZoomUrl").textContent = loginUrl;
+      document.getElementById("m1TokenBox").textContent = tokenCode;
+
+      mainBox.innerHTML = "";
+      zoomBox.innerHTML = "";
+
+      if (typeof QRCode !== "undefined") {
+        new QRCode(mainBox, {
+          text: loginUrl,
+          width: 220,
+          height: 220,
+          colorDark: "#030711",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        new QRCode(zoomBox, {
+          text: loginUrl,
+          width: 340,
+          height: 340,
+          colorDark: "#030711",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        const fallback = `<div style="width:160px;height:160px;display:flex;align-items:center;justify-content:center;color:#0f172a;font-size:12px;font-weight:700;padding:10px;">QR membutuhkan internet.<br>Gunakan Token ${tokenCode}</div>`;
+        mainBox.innerHTML = fallback;
+        zoomBox.innerHTML = fallback;
+      }
+    }
+
+    function openQrZoom() { modalQrZoom.classList.add("open"); }
+    function closeQrZoom() { modalQrZoom.classList.remove("open"); }
+    document.getElementById("qrMainFrame").addEventListener("click", openQrZoom);
+    document.getElementById("btnZoomQr").addEventListener("click", openQrZoom);
+    document.getElementById("btnCloseQrZoom").addEventListener("click", closeQrZoom);
+    modalQrZoom.addEventListener("click", (e) => { if (e.target === modalQrZoom) closeQrZoom(); });
+
+    // =========================================================
+    // 3. ENGINE "VIDEO TATA CARA" BERBASIS TIMELINE (38 DETIK LOOP)
+    // =========================================================
+    const VIDEO_TOTAL_MS = 38000; // 0..14s Scene 1 | 14..29s Scene 2 | 29..38s Scene 3
+    const SCENE_STARTS = [0, 14000, 29000];
+    const SCENE_TITLES = [
+      "Adegan 1 / 3 — Cara Login & Masuk",
+      "Adegan 2 / 3 — Cara Kerja Tes Kraepelin",
+      "Adegan 3 / 3 — Persiapan & Aturan Tes"
+    ];
+
+    let vpPlaying = true;
+    let vpTimeMs = 0;
+    let vpLastFrameTs = null;
+    let vpActiveScene = -1;
+
+    // Elemen Video Player
+    const vpSceneLabel = document.getElementById("vpSceneLabel");
+    const vpTabs = Array.from(document.querySelectorAll("[data-jump-scene]"));
+    const vpScenes = [document.getElementById("vpScene1"), document.getElementById("vpScene2"), document.getElementById("vpScene3")];
+    const vpFill = document.getElementById("vpFill");
+    const vpTimeLabel = document.getElementById("vpTimeLabel");
+    const vpIconPause = document.getElementById("vpIconPause");
+    const vpIconPlay = document.getElementById("vpIconPlay");
+
+    // Elemen Animasi Scene 1
+    const m1Subs = [
+      document.getElementById("m1SubQr"),
+      document.getElementById("m1SubLogin"),
+      document.getElementById("m1SubBrief"),
+      document.getElementById("m1SubWait")
+    ];
+    const s1Steps = [0, 1, 2, 3].map((i) => document.getElementById(`s1Step${i}`));
+    const m1Finger = document.getElementById("m1Finger");
+    const m1NameBox = document.getElementById("m1NameBox");
+    const m1NameTyped = document.getElementById("m1NameTyped");
+    const m1MasukBtn = document.getElementById("m1MasukBtn");
+    const m1ConnNote = document.getElementById("m1ConnNote");
+    const m1TesBtn = document.getElementById("m1TesBtn");
+    const m1SpdPanel = document.getElementById("m1SpdPanel");
+    const m1SpdLabel = document.getElementById("m1SpdLabel");
+    const m1SpdFill = document.getElementById("m1SpdFill");
+    const m1SpdOk = document.getElementById("m1SpdOk");
+    const SAMPLE_NAME = "Budi Santoso";
+
+    // Elemen Animasi Scene 2
+    const m2Sheet = document.getElementById("m2Sheet");
+    const m2Bubble = document.getElementById("m2Bubble");
+    const m2Finger = document.getElementById("m2Finger");
+    const m2Rows = [0, 1, 2, 3, 4].map((i) => document.getElementById(`m2r${i}`));
+    const m2Ans = [0, 1, 2].map((i) => document.getElementById(`m2a${i}`));
+    const m2Keys = { 5: document.getElementById("m2k5"), 2: document.getElementById("m2k2"), 7: document.getElementById("m2k7") };
+    const s2EqTxt = document.getElementById("s2EqTxt");
+    const s2EqBadge = document.getElementById("s2EqBadge");
+    const s2Rules = [0, 1, 2].map((i) => document.getElementById(`s2Rule${i}`));
+
+    // Elemen Animasi Scene 3
+    const s3Cards = [0, 1, 2, 3].map((i) => document.getElementById(`s3Card${i}`));
+    const s3HelpBanner = document.getElementById("s3HelpBanner");
+
+    function setFinger(el, show, leftPct, topPct, tapping) {
+      el.classList.toggle("show", show);
+      if (show) {
+        el.style.left = leftPct + "%";
+        el.style.top = topPct + "%";
+        el.classList.toggle("tap", tapping);
+      } else {
+        el.classList.remove("tap");
+      }
+    }
+
+    function fmtClock(ms) {
+      const s = Math.floor(ms / 1000);
+      return `00:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderVideoFrame(t) {
+      // Progress bar & timestamp
+      const pct = Math.max(0, Math.min(100, (t / VIDEO_TOTAL_MS) * 100));
+      vpFill.style.width = `${pct.toFixed(2)}%`;
+      vpTimeLabel.textContent = `${fmtClock(t)} / 00:38`;
+
+      const sceneIdx = t < 14000 ? 0 : t < 29000 ? 1 : 2;
+      if (vpActiveScene !== sceneIdx) {
+        vpActiveScene = sceneIdx;
+        vpSceneLabel.textContent = SCENE_TITLES[sceneIdx];
+        vpScenes.forEach((el, i) => el.classList.toggle("active", i === sceneIdx));
+        vpTabs.forEach((btn, i) => btn.classList.toggle("active", i === sceneIdx));
+      }
+
+      // --- SCENE 1: CARA LOGIN & MASUK (0 - 14000ms) ---
+      if (sceneIdx === 0) {
+        const subIdx = t < 2600 ? 0 : t < 10300 ? 1 : t < 11900 ? 2 : 3;
+        m1Subs.forEach((el, i) => el.classList.toggle("show", i === subIdx));
+
+        const activeStep = t < 2600 ? 0 : t < 5600 ? 1 : t < 10300 ? 2 : 3;
+        s1Steps.forEach((el, i) => el.classList.toggle("active", i === activeStep));
+
+        // Ketikan nama otomatis (2600 - 5200ms)
+        if (t >= 2600 && t < 10300) {
+          const typeRatio = Math.max(0, Math.min(1, (t - 2800) / 2200));
+          const chars = Math.round(typeRatio * SAMPLE_NAME.length);
+          m1NameTyped.textContent = SAMPLE_NAME.slice(0, chars);
+          m1NameBox.classList.toggle("focused", t < 5500);
+
+          // Klik tombol Tes (5800 - 6600ms)
+          const testingStarted = t >= 6400;
+          const testDone = t >= 8300;
+          m1SpdPanel.classList.toggle("show", testingStarted);
+          if (testingStarted) {
+            const spdPct = testDone ? 100 : Math.round(((t - 6400) / 1900) * 100);
+            m1SpdFill.style.width = `${spdPct}%`;
+            m1SpdLabel.style.display = testDone ? "none" : "block";
+            m1SpdOk.classList.toggle("show", testDone);
+          }
+
+          m1TesBtn.classList.toggle("ok", testDone);
+          m1TesBtn.textContent = testDone ? "Tes Ulang" : "Tes";
+          m1ConnNote.textContent = testDone ? "✓ Koneksi siap (24 ms)" : "Wajib cek koneksi dulu";
+          m1ConnNote.style.color = testDone ? "#34d399" : "#94a3b8";
+
+          m1MasukBtn.classList.toggle("ready", testDone);
+          m1MasukBtn.textContent = testDone ? "Masuk" : "Lakukan Tes Koneksi ↓";
+
+          if (t >= 5600 && t < 6600) {
+            setFinger(m1Finger, true, 84, 71, t >= 6100);
+          } else if (t >= 9100 && t < 10150) {
+            setFinger(m1Finger, true, 50, 56, t >= 9600);
+          } else {
+            setFinger(m1Finger, false);
+          }
+        } else if (t >= 10300 && t < 11900) {
+          // Briefing -> ketuk Mulai Asesmen
+          if (t >= 10900 && t < 11800) {
+            setFinger(m1Finger, true, 50, 74, t >= 11300);
+          } else {
+            setFinger(m1Finger, false);
+          }
+        } else {
+          setFinger(m1Finger, false);
+        }
+        return;
+      }
+
+      // --- SCENE 2: DEMO LIVE KRAEPELIN (14000 - 29000ms) ---
+      if (sceneIdx === 1) {
+        const lt = t - 14000; // 0 .. 15000ms (3 contoh x 5000ms)
+        const stepIdx = lt < 5000 ? 0 : lt < 10000 ? 1 : 2;
+        const st = lt - stepIdx * 5000; // 0 .. 5000ms dalam 1 contoh
+
+        const demos = [
+          {
+            key: 5, fingerX: 50, fingerY: 72,
+            bubble: `7+8 = <span class="strike">1</span><span class="hl">5</span>`,
+            eqHtml: `7 + 8 = <span class="st">1</span><span class="un">5</span>`,
+            badge: "Tekan angka 5", ruleIdx: 0
+          },
+          {
+            key: 2, fingerX: 50, fingerY: 60,
+            bubble: `8+4 = <span class="strike">1</span><span class="hl">2</span>`,
+            eqHtml: `8 + 4 = <span class="st">1</span><span class="un">2</span>`,
+            badge: "Tekan angka 2", ruleIdx: 0
+          },
+          {
+            key: 7, fingerX: 18, fingerY: 83,
+            bubble: `4+3 = <span class="hl">7</span>`,
+            eqHtml: `4 + 3 = <span class="un">7</span>`,
+            badge: "Tekan angka 7", ruleIdx: 1
+          }
+        ];
+
+        const d = demos[stepIdx];
+        const answeredThisStep = st >= 2500;
+        const scrolledStepCount = stepIdx + (st >= 2700 ? 1 : 0);
+
+        // Geser kertas ke atas (setiap 1 baris = 29px)
+        m2Sheet.style.transform = `translateY(-${scrolledStepCount * 29}px)`;
+
+        // Sorot tepat 2 angka yang sedang aktif di tengah garis putus-putus
+        const activeTopRow = Math.min(3, scrolledStepCount);
+        m2Rows.forEach((r, idx) => r.classList.toggle("bold", idx === activeTopRow || idx === activeTopRow + 1));
+
+        // Cetak angka jawaban kecil di samping pasangan yang sudah dijawab
+        m2Ans[0].classList.toggle("show", stepIdx > 0 || (stepIdx === 0 && answeredThisStep));
+        m2Ans[1].classList.toggle("show", stepIdx > 1 || (stepIdx === 1 && answeredThisStep));
+        m2Ans[2].classList.toggle("show", stepIdx === 2 && answeredThisStep);
+
+        // Gelembung kalkulasi di kanan atas lembar soal
+        const showBubble = st >= 350 && st < 2850;
+        m2Bubble.innerHTML = d.bubble;
+        m2Bubble.classList.toggle("show", showBubble);
+
+        // Panel persamaan besar di kanan
+        s2EqTxt.innerHTML = d.eqHtml;
+        s2EqBadge.textContent = d.badge;
+        const activeRule = (stepIdx === 2 && st >= 2800) ? 2 : d.ruleIdx;
+        s2Rules.forEach((el, i) => el.classList.toggle("active", i === activeRule));
+
+        // Animasi jari virtual menekan numpad (1400 - 2550ms)
+        const showFinger = st >= 1300 && st < 2650;
+        const isTapping = st >= 1850 && st < 2450;
+        setFinger(m2Finger, showFinger, d.fingerX, d.fingerY, isTapping);
+
+        Object.entries(m2Keys).forEach(([k, el]) => {
+          el.classList.toggle("hit", isTapping && Number(k) === d.key);
+        });
+        return;
+      }
+
+      // --- SCENE 3: PERSIAPAN & ATURAN TES (29000 - 38000ms) ---
+      const lt3 = t - 29000; // 0 .. 9000ms
+      const revealTimes = [150, 1250, 2350, 3450];
+      let activeCard = -1;
+      for (let i = 0; i < revealTimes.length; i++) {
+        const vis = lt3 >= revealTimes[i];
+        s3Cards[i].classList.toggle("vis", vis);
+        if (vis) activeCard = i;
+      }
+      s3Cards.forEach((c, i) => c.classList.toggle("lit", i === activeCard && lt3 < 5200));
+      s3HelpBanner.style.opacity = lt3 >= 4400 ? "1" : "0.25";
+    }
+
+    function videoLoop(nowTs) {
+      if (vpLastFrameTs === null) vpLastFrameTs = nowTs;
+      const dt = Math.min(100, nowTs - vpLastFrameTs);
+      vpLastFrameTs = nowTs;
+
+      if (vpPlaying && currentView === viewStandby && !modalQrZoom.classList.contains("open")) {
+        vpTimeMs = (vpTimeMs + dt) % VIDEO_TOTAL_MS;
+        renderVideoFrame(vpTimeMs);
+      }
+      requestAnimationFrame(videoLoop);
+    }
+
+    function setVideoPlaying(state) {
+      vpPlaying = state;
+      vpIconPause.style.display = state ? "block" : "none";
+      vpIconPlay.style.display = state ? "none" : "block";
+    }
+
+    function jumpToScene(idx) {
+      const clamped = ((idx % SCENE_STARTS.length) + SCENE_STARTS.length) % SCENE_STARTS.length;
+      vpTimeMs = SCENE_STARTS[clamped];
+      renderVideoFrame(vpTimeMs);
+    }
+
+    document.getElementById("vpPlayBtn").addEventListener("click", () => setVideoPlaying(!vpPlaying));
+    document.getElementById("vpPrevBtn").addEventListener("click", () => jumpToScene((vpActiveScene < 0 ? 0 : vpActiveScene) - 1));
+    document.getElementById("vpNextBtn").addEventListener("click", () => jumpToScene((vpActiveScene < 0 ? 0 : vpActiveScene) + 1));
+    vpTabs.forEach((btn) => btn.addEventListener("click", () => jumpToScene(Number(btn.dataset.jumpScene))));
+
+    document.getElementById("vpTimeline").addEventListener("click", (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      vpTimeMs = ratio * VIDEO_TOTAL_MS;
+      renderVideoFrame(vpTimeMs);
+    });
+
+    // =========================================================
+    // 4. AUDIO ENGINE (BIOSKOP 5..0, TONE TEGAS 30 DETIK, CLOSING)
     // =========================================================
     function ensureAudio() {
       if (!audioEnabled) return;
@@ -1341,180 +1142,119 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx && !audioCtx) audioCtx = new Ctx();
         if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-      } catch {
-        // Abaikan
-      }
+      } catch {}
     }
 
     function playTone(freq, durationMs, volume = 0.16, type = "sine", delaySec = 0) {
       if (!audioEnabled || !audioCtx) return;
       try {
         const startAt = audioCtx.currentTime + delaySec;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, startAt);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, startAt);
         gain.gain.setValueAtTime(0.001, startAt);
         gain.gain.linearRampToValueAtTime(volume, startAt + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.001, startAt + durationMs / 1000);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(startAt);
-        osc.stop(startAt + durationMs / 1000 + 0.02);
-      } catch {
-        // Abaikan
-      }
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(startAt); osc.stop(startAt + durationMs / 1000 + 0.02);
+      } catch {}
     }
 
     function playCinemaBeep(num) {
       ensureAudio();
-      if (num > 0) {
-        playTone(620, 150, 0.16, "sine");
-      } else {
-        playTone(880, 180, 0.18, "triangle", 0);
-        playTone(1174, 340, 0.18, "triangle", 0.14);
-      }
+      if (num > 0) playTone(620, 150, 0.16, "sine");
+      else { playTone(880, 180, 0.18, "triangle", 0); playTone(1174, 340, 0.18, "triangle", 0.14); }
     }
 
-    // Tone tegas per 30 detik (pengganti aba-aba "Garis!" pada tes manual)
     function playColumnSwitchTone() {
       ensureAudio();
       playTone(988, 130, 0.22, "triangle", 0);
       playTone(1318, 190, 0.18, "sine", 0.09);
     }
 
-    function playWarningBeep() {
-      ensureAudio();
-      playTone(540, 180, 0.15, "sine", 0);
-      playTone(540, 180, 0.15, "sine", 0.24);
-    }
-
-    function playClosingChime() {
-      ensureAudio();
-      playTone(659, 220, 0.16, "triangle", 0);
-      playTone(523, 240, 0.16, "triangle", 0.22);
-      playTone(784, 420, 0.18, "triangle", 0.46);
-    }
+    function playWarningBeep() { ensureAudio(); playTone(540, 180, 0.15, "sine", 0); playTone(540, 180, 0.15, "sine", 0.24); }
+    function playClosingChime() { ensureAudio(); playTone(659, 220, 0.16, "triangle", 0); playTone(523, 240, 0.16, "triangle", 0.22); playTone(784, 420, 0.18, "triangle", 0.46); }
 
     async function acquireWakeLock() {
       try {
         if ("wakeLock" in navigator && !wakeLockSentinel) {
           wakeLockSentinel = await navigator.wakeLock.request("screen");
-          wakeLockSentinel.addEventListener("release", () => {
-            wakeLockSentinel = null;
-          });
+          wakeLockSentinel.addEventListener("release", () => { wakeLockSentinel = null; });
         }
-      } catch {
-        // Abaikan
-      }
+      } catch {}
     }
-
-    function releaseWakeLock() {
-      if (wakeLockSentinel) {
-        wakeLockSentinel.release().catch(() => {});
-        wakeLockSentinel = null;
-      }
-    }
+    function releaseWakeLock() { if (wakeLockSentinel) { wakeLockSentinel.release().catch(() => {}); wakeLockSentinel = null; } }
 
     // =========================================================
-    // 3. HELPER TAMPILAN & PERHITUNGAN PESERTA LIVE
+    // 5. FASE PROYEKTOR, STOPWATCH, & TELEMETRI REAL-TIME
     // =========================================================
     function switchPhase(targetView) {
       if (currentView === targetView) return;
-      [viewError, viewStandby, viewCountdown, viewRunning, viewClosing].forEach((v) => {
-        v.classList.remove("active");
-      });
+      [viewError, viewStandby, viewCountdown, viewRunning, viewClosing].forEach((v) => v.classList.remove("active"));
       targetView.classList.add("active");
       currentView = targetView;
 
+      if (targetView !== viewStandby) closeQrZoom();
       if (targetView !== viewRunning) {
         document.body.classList.remove("warning-mode");
         hudTimerFrame.classList.remove("col-pulse");
       }
-
-      const showResetBtn = targetView === viewCountdown || targetView === viewRunning || targetView === viewClosing;
-      btnOpenReset.style.display = showResetBtn ? "inline-flex" : "none";
+      const showReset = targetView === viewCountdown || targetView === viewRunning || targetView === viewClosing;
+      btnOpenReset.style.display = showReset ? "inline-flex" : "none";
     }
 
     function triggerColumnPulseVisual() {
       hudTimerFrame.classList.add("col-pulse");
       clearTimeout(colPulseTimeout);
-      colPulseTimeout = setTimeout(() => {
-        hudTimerFrame.classList.remove("col-pulse");
-      }, 420);
+      colPulseTimeout = setTimeout(() => hudTimerFrame.classList.remove("col-pulse"), 420);
     }
 
     function formatMMSS(totalSec) {
-      const clamped = Math.max(0, Math.ceil(totalSec));
-      const m = Math.floor(clamped / 60);
-      const s = clamped % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function computeLiveStats() {
-      const participantsObj = (currentTokenData && currentTokenData.participants) || {};
-      const participantList = Object.values(participantsObj);
-
-      const waitingCount = participantList.filter((p) => p.status === "waiting").length;
-      const testingCount = participantList.filter((p) => p.status === "testing").length;
-      const finishedCount = tokenResults.length;
-
-      const uniqueNames = new Set();
-      participantList.forEach((p) => uniqueNames.add(AppUtils.normalizeName(p.nama)));
-      tokenResults.forEach((r) => uniqueNames.add(AppUtils.normalizeName(r.nama)));
-      const totalActive = uniqueNames.size;
-
-      return { waitingCount, testingCount, finishedCount, totalActive };
+      const c = Math.max(0, Math.ceil(totalSec));
+      return `${String(Math.floor(c / 60)).padStart(2, "0")}:${String(c % 60).padStart(2, "0")}`;
     }
 
     function updateParticipantCountersUI() {
-      const stats = computeLiveStats();
+      const participantsObj = (currentTokenData && currentTokenData.participants) || {};
+      const list = Object.values(participantsObj);
+      const waitingCount = list.filter((p) => p.status === "waiting").length;
+      const testingCount = list.filter((p) => p.status === "testing").length;
+      const finishedCount = tokenResults.length;
 
-      standbyWaitingNum.textContent = stats.waitingCount;
-      if (stats.waitingCount === 0 && stats.testingCount === 0) {
-        standbySubCount.textContent = "Menunggu peserta masuk menggunakan token ini";
-      } else if (stats.testingCount > 0) {
-        standbySubCount.textContent = `${stats.waitingCount} menunggu • ${stats.testingCount} sedang berjalan`;
-      } else {
-        standbySubCount.textContent = `${stats.waitingCount} peserta sudah siap menerima aba-aba mulai`;
-      }
+      const uniqueNames = new Set();
+      list.forEach((p) => uniqueNames.add(AppUtils.normalizeName(p.nama)));
+      tokenResults.forEach((r) => uniqueNames.add(AppUtils.normalizeName(r.nama)));
+      const totalActive = uniqueNames.size;
 
-      runActiveCount.textContent = stats.totalActive;
-      runDoneCount.textContent = stats.finishedCount;
+      standbyWaitingNum.textContent = waitingCount;
+      standbySubCount.textContent = waitingCount === 0 && testingCount === 0
+        ? "Menunggu peserta masuk..."
+        : testingCount > 0 ? `${waitingCount} standby • ${testingCount} berjalan` : `${waitingCount} peserta siap mulai`;
 
-      closingDoneNum.textContent = stats.finishedCount;
-      closingTotalActive.textContent = stats.totalActive;
+      runActiveCount.textContent = totalActive;
+      runDoneCount.textContent = finishedCount;
+      closingDoneNum.textContent = finishedCount;
+      closingTotalActive.textContent = totalActive;
 
-      const stillWorking = Math.max(0, stats.testingCount);
-      if (stillWorking > 0) {
+      if (testingCount > 0) {
         closingInProgressWrap.style.display = "inline";
-        closingInProgressNum.textContent = stillWorking;
+        closingInProgressNum.textContent = testingCount;
       } else {
         closingInProgressWrap.style.display = "none";
       }
     }
 
-    // =========================================================
-    // 4. SINKRONISASI REAL-TIME FASE PROYEKTOR & TONE 30 DETIK
-    // =========================================================
     function evaluateStageTick() {
       if (!currentTokenData) return;
-
       const stage = AppUtils.getTokenStage(currentTokenData);
       const now = AppDB.now();
 
-      // Fase 1: Standby
       if (!stage || stage.status === "idle" || !stage.testStartAt || !stage.testEndAt) {
-        lastCinemaTick = null;
-        lastColumnIdx = null;
-        warningChimePlayed = false;
-        finishMarkedForRun = false;
+        lastCinemaTick = null; lastColumnIdx = null; warningChimePlayed = false; finishMarkedForRun = false;
         releaseWakeLock();
         switchPhase(viewStandby);
         return;
       }
 
-      // Fase 4: Closing (Waktu Habis)
       if (stage.status === "finished" || now >= stage.testEndAt) {
         releaseWakeLock();
         if (!finishMarkedForRun) {
@@ -1529,36 +1269,26 @@
         return;
       }
 
-      // Fase 2: Countdown Bioskop (5, 4, 3, 2, 1, 0)
       if (now < stage.testStartAt) {
         acquireWakeLock();
         switchPhase(viewCountdown);
         lastColumnIdx = 0;
 
-        const countdownMax = Number(stage.countdownSec || APP_CONFIG.TEST.stageCountdownSec || 5);
-        const msUntilStart = stage.testStartAt - now;
-        const displayNum = Math.max(0, Math.min(countdownMax, Math.ceil(msUntilStart / 1000) - 1));
-
+        const maxCd = Number(stage.countdownSec || APP_CONFIG.TEST.stageCountdownSec || 5);
+        const displayNum = Math.max(0, Math.min(maxCd, Math.ceil((stage.testStartAt - now) / 1000) - 1));
         if (lastCinemaTick !== displayNum) {
           lastCinemaTick = displayNum;
           cinemaNumber.textContent = displayNum;
           cinemaNumber.classList.toggle("is-zero", displayNum === 0);
-          cinemaSub.textContent = displayNum === 0
-            ? "MULAI KERJAKAN SEKARANG!"
-            : "Fokus pada layar perangkat Anda...";
-
-          cinemaNumber.classList.remove("pop");
-          cinemaCircle.classList.remove("pulse-ring");
+          cinemaSub.textContent = displayNum === 0 ? "MULAI KERJAKAN SEKARANG!" : "Fokus pada layar perangkat Anda...";
+          cinemaNumber.classList.remove("pop"); cinemaCircle.classList.remove("pulse-ring");
           void cinemaNumber.offsetWidth;
-          cinemaNumber.classList.add("pop");
-          cinemaCircle.classList.add("pulse-ring");
-
+          cinemaNumber.classList.add("pop"); cinemaCircle.classList.add("pulse-ring");
           playCinemaBeep(displayNum);
         }
         return;
       }
 
-      // Fase 3: Stopwatch Utama Berjalan (25:00 -> 00:00)
       acquireWakeLock();
       switchPhase(viewRunning);
 
@@ -1566,35 +1296,21 @@
       const remainingMs = Math.max(0, stage.testEndAt - now);
       const elapsedMs = Math.max(0, now - stage.testStartAt);
 
-      const remainingSec = remainingMs / 1000;
-      const pctRemaining = Math.max(0, Math.min(100, (remainingMs / totalMs) * 100));
+      stopwatchDisplay.textContent = formatMMSS(remainingMs / 1000);
+      runProgressFill.style.width = `${Math.max(0, Math.min(100, (remainingMs / totalMs) * 100))}%`;
 
-      stopwatchDisplay.textContent = formatMMSS(remainingSec);
-      runProgressFill.style.width = `${pctRemaining}%`;
-
-      // Deteksi perpindahan kolom tiap 30 detik -> bunyikan tone tegas + pulse HUD
-      const currentColIdx = Math.floor(elapsedMs / (DETIK_SESI * 1000));
-      if (lastColumnIdx === null) {
-        lastColumnIdx = currentColIdx;
-      } else if (currentColIdx > lastColumnIdx && currentColIdx < TOTAL_SESI) {
-        lastColumnIdx = currentColIdx;
+      const curCol = Math.floor(elapsedMs / (DETIK_SESI * 1000));
+      if (lastColumnIdx === null) lastColumnIdx = curCol;
+      else if (curCol > lastColumnIdx && curCol < TOTAL_SESI) {
+        lastColumnIdx = curCol;
         playColumnSwitchTone();
         triggerColumnPulseVisual();
       }
 
-      // Ambang merah: 5 menit terakhir (atau 20% akhir untuk trial pendek)
-      const totalDurationSec = totalMs / 1000;
-      const warningThresholdMs = totalDurationSec > WARNING_MIN * 60
-        ? WARNING_MIN * 60 * 1000
-        : Math.round(totalMs * 0.2);
-
-      const isWarning = remainingMs <= warningThresholdMs;
-      document.body.classList.toggle("warning-mode", isWarning);
-
-      if (isWarning && !warningChimePlayed) {
-        warningChimePlayed = true;
-        playWarningBeep();
-      }
+      const warnMs = (totalMs / 1000) > WARNING_MIN * 60 ? WARNING_MIN * 60 * 1000 : Math.round(totalMs * 0.2);
+      const isWarn = remainingMs <= warnMs;
+      document.body.classList.toggle("warning-mode", isWarn);
+      if (isWarn && !warningChimePlayed) { warningChimePlayed = true; playWarningBeep(); }
     }
 
     function applyTokenData(data) {
@@ -1614,17 +1330,14 @@
       stageBatchLabel.textContent = label;
       topSubtitle.textContent = `${label} • Token ${TOKEN_CODE}`;
       closingTokenCode.textContent = TOKEN_CODE;
+      renderQrCodes(TOKEN_CODE);
 
       if (mode === "serentak") {
         topModeText.textContent = "Mode Serentak";
         topModePill.classList.remove("is-mandiri");
-        document.getElementById("briefModeNote").textContent =
-          "Menunggu aba-aba tombol Mulai dari tim HR-Recruitment";
       } else {
         topModeText.textContent = "Mode Mandiri";
         topModePill.classList.add("is-mandiri");
-        document.getElementById("briefModeNote").textContent =
-          "Token sedang dalam Mode Mandiri (klik Mulai untuk beralih ke Serentak)";
       }
 
       updateParticipantCountersUI();
@@ -1632,11 +1345,11 @@
     }
 
     // =========================================================
-    // 5. EVENT LISTENERS (COLLAPSIBLE '<', MULAI, FULLSCREEN, RESET)
+    // 6. EVENT LISTENERS (TOPBAR, MULAI, FULLSCREEN, RESET)
     // =========================================================
     btnToggleControls.addEventListener("click", () => {
-      const isOpen = topControls.classList.toggle("expanded");
-      btnToggleControls.setAttribute("aria-expanded", String(isOpen));
+      const open = topControls.classList.toggle("expanded");
+      btnToggleControls.setAttribute("aria-expanded", String(open));
     });
 
     btnStartStage.addEventListener("click", async () => {
@@ -1644,18 +1357,10 @@
       ensureAudio();
       btnStartStage.disabled = true;
       btnStartStage.textContent = "Memulai Sesi Serentak...";
-
       try {
-        lastCinemaTick = null;
-        lastColumnIdx = 0;
-        warningChimePlayed = false;
-        finishMarkedForRun = false;
+        lastCinemaTick = null; lastColumnIdx = 0; warningChimePlayed = false; finishMarkedForRun = false;
         await AppDB.startTokenStage(TOKEN_CODE);
-
-        if (!AppDB.isOnline()) {
-          const fresh = await AppDB.getToken(TOKEN_CODE);
-          applyTokenData(fresh);
-        }
+        if (!AppDB.isOnline()) applyTokenData(await AppDB.getToken(TOKEN_CODE));
       } catch (err) {
         alert("Gagal memulai sesi: " + err.message);
       } finally {
@@ -1667,51 +1372,38 @@
     btnToggleAudio.addEventListener("click", () => {
       audioEnabled = !audioEnabled;
       btnToggleAudio.textContent = audioEnabled ? "Suara: ON" : "Suara: OFF";
-      if (audioEnabled) {
-        ensureAudio();
-        playTone(720, 90, 0.12, "sine");
-      }
+      if (audioEnabled) { ensureAudio(); playTone(720, 90, 0.12, "sine"); }
     });
 
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
-        document.exitFullscreen?.().catch(() => {});
-      }
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     }
 
     btnFullscreen.addEventListener("click", toggleFullscreen);
-
     document.addEventListener("fullscreenchange", () => {
-      const isFs = Boolean(document.fullscreenElement);
-      fsIconExpand.style.display = isFs ? "none" : "block";
-      fsIconCompress.style.display = isFs ? "block" : "none";
-      btnFullscreen.title = isFs ? "Keluar Full Screen (Esc / F)" : "Full Screen (tekan F)";
+      const fs = Boolean(document.fullscreenElement);
+      fsIconExpand.style.display = fs ? "none" : "block";
+      fsIconCompress.style.display = fs ? "block" : "none";
+      btnFullscreen.title = fs ? "Keluar Full Screen (Esc / F)" : "Full Screen (tekan F)";
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "f" || e.key === "F") {
-        if (!modalReset.classList.contains("open")) {
-          toggleFullscreen();
-        }
+      if (e.key === "Escape" && modalQrZoom.classList.contains("open")) { closeQrZoom(); return; }
+      if (modalReset.classList.contains("open") || modalQrZoom.classList.contains("open")) return;
+      if (e.key === "f" || e.key === "F") toggleFullscreen();
+      if (currentView === viewStandby) {
+        if (e.key === "ArrowRight") jumpToScene((vpActiveScene < 0 ? 0 : vpActiveScene) + 1);
+        else if (e.key === "ArrowLeft") jumpToScene((vpActiveScene < 0 ? 0 : vpActiveScene) - 1);
+        else if (e.code === "Space") { e.preventDefault(); setVideoPlaying(!vpPlaying); }
       }
     });
 
-    // Reset Sesi (hanya lewat menu gulungan kanan atas)
-    function openResetModal() {
-      modalReset.classList.add("open");
-    }
-
-    function closeResetModal() {
-      modalReset.classList.remove("open");
-    }
-
+    const openResetModal = () => modalReset.classList.add("open");
+    const closeResetModal = () => modalReset.classList.remove("open");
     btnOpenReset.addEventListener("click", openResetModal);
     document.getElementById("btnCancelReset").addEventListener("click", closeResetModal);
-    modalReset.addEventListener("click", (e) => {
-      if (e.target === modalReset) closeResetModal();
-    });
+    modalReset.addEventListener("click", (e) => { if (e.target === modalReset) closeResetModal(); });
 
     document.getElementById("btnConfirmReset").addEventListener("click", async () => {
       try {
@@ -1719,41 +1411,33 @@
         closeResetModal();
         topControls.classList.remove("expanded");
         btnToggleControls.setAttribute("aria-expanded", "false");
-        if (!AppDB.isOnline()) {
-          const fresh = await AppDB.getToken(TOKEN_CODE);
-          applyTokenData(fresh);
-        }
+        if (!AppDB.isOnline()) applyTokenData(await AppDB.getToken(TOKEN_CODE));
       } catch (err) {
         alert("Gagal mereset sesi: " + err.message);
       }
     });
 
-    function goBackToAdmin() {
-      releaseWakeLock();
-      window.location.href = "admin.html";
-    }
-
+    function goBackToAdmin() { releaseWakeLock(); window.location.href = "admin.html"; }
     btnBackAdmin.addEventListener("click", goBackToAdmin);
     document.getElementById("btnClosingBack").addEventListener("click", goBackToAdmin);
 
     // =========================================================
-    // 6. STARTUP LISTENER REAL-TIME
+    // 7. STARTUP LISTENER & VIDEO LOOP
     // =========================================================
+    renderVideoFrame(0);
+    requestAnimationFrame(videoLoop);
+
     if (!TOKEN_CODE) {
       document.getElementById("errTitle").textContent = "Parameter Token Kosong";
       document.getElementById("errDesc").textContent = "Buka halaman ini melalui tombol Proyektor pada kartu token di Dashboard Admin.";
       switchPhase(viewError);
     } else {
-      AppDB.listenToken(TOKEN_CODE, (data) => {
-        applyTokenData(data);
-      });
-
+      AppDB.listenToken(TOKEN_CODE, (data) => applyTokenData(data));
       AppDB.listenResultsByToken(TOKEN_CODE, (list) => {
         tokenResults = list || [];
         updateParticipantCountersUI();
       });
-
-      tickTimer = setInterval(evaluateStageTick, 100);
+      setInterval(evaluateStageTick, 100);
     }
   </script>
 </body>
